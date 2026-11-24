@@ -341,6 +341,16 @@ def create_auth_token(user_dict: dict) -> str:
     return f"pztr.{raw}.{sig}"
 
 
+def _ensure_revoked_tokens_table(conn):
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS revoked_tokens (
+            jti TEXT PRIMARY KEY,
+            expires_at INTEGER NOT NULL,
+            created_at INTEGER NOT NULL
+        )
+    ''')
+
+
 def revoke_auth_token(token: str) -> bool:
     """Adds a signed token to the revocation list so logout really invalidates it."""
     payload = verify_auth_token(token, check_revocation=False)
@@ -348,6 +358,7 @@ def revoke_auth_token(token: str) -> bool:
         return False
     try:
         conn = get_db()
+        _ensure_revoked_tokens_table(conn)
         conn.execute(
             "INSERT OR REPLACE INTO revoked_tokens (jti, expires_at, created_at) VALUES (?, ?, ?)",
             (payload["jti"], int(payload.get("exp") or 0), int(time.time())),
@@ -386,6 +397,7 @@ def verify_auth_token(token: str, check_revocation: bool = True) -> dict:
         if check_revocation and payload.get("jti"):
             conn = get_db()
             try:
+                _ensure_revoked_tokens_table(conn)
                 row = conn.execute("SELECT 1 FROM revoked_tokens WHERE jti = ?", (payload["jti"],)).fetchone()
                 if row:
                     return None
@@ -4449,7 +4461,7 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_json(400, {"error": "Email, password, and full name are required."})
                 return
 
-            cursor.execute("SELECT id FROM users WHERE email = ?", (email,))
+            cursor.execute("SELECT id FROM users WHERE LOWER(email) = ?", (email,))
             if cursor.fetchone():
                 conn.close()
                 self.send_json(400, {"error": "An account with this email already exists."})
@@ -4504,7 +4516,7 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
                 })
                 return
 
-            cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
+            cursor.execute("SELECT * FROM users WHERE LOWER(email) = ?", (email,))
             user = cursor.fetchone()
 
             stored_hash = dict(user).get('password_hash', '') if user else ''
@@ -4606,7 +4618,7 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
             is_whitelisted = (email in ADMIN_EMAILS) or email.endswith('@pozitron.market')
             assigned_role = 'admin' if is_whitelisted else 'customer'
 
-            cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
+            cursor.execute("SELECT * FROM users WHERE LOWER(email) = ?", (email,))
             user = cursor.fetchone()
 
             if user:
@@ -4655,14 +4667,15 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
                 return
 
             # Security: Client cannot elevate itself to admin via sync without admin privileges
-            if role == 'admin' and not self.require_admin():
+            caller = self.get_current_user()
+            if role == 'admin' and (not caller or caller.get('role') != 'admin'):
                 role = 'customer'
 
-            cursor.execute("SELECT id FROM users WHERE email = ?", (email,))
+            cursor.execute("SELECT id FROM users WHERE LOWER(email) = ?", (email,))
             user = cursor.fetchone()
 
             if user:
-                cursor.execute("UPDATE users SET provider = ?, full_name = ? WHERE email = ?", (provider, full_name, email))
+                cursor.execute("UPDATE users SET provider = ?, full_name = ? WHERE id = ?", (provider, full_name, user['id']))
                 conn.commit()
             else:
                 user_id = str(uuid.uuid4())

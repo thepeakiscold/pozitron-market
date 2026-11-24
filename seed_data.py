@@ -438,13 +438,12 @@ def seed_database():
     conn = get_db()
     cursor = conn.cursor()
 
-    # Clear existing data safely
+    # Clear existing catalog data safely (preserve registered users)
     cursor.execute("PRAGMA foreign_keys = OFF;")
     cursor.execute("DELETE FROM reviews")
     cursor.execute("DELETE FROM orders")
     cursor.execute("DELETE FROM products")
     cursor.execute("DELETE FROM categories")
-    cursor.execute("DELETE FROM users")
     cursor.execute("PRAGMA foreign_keys = ON;")
 
     # Insert Categories
@@ -659,7 +658,7 @@ def seed_database():
     ]
 
     cursor.executemany('''
-        INSERT INTO users (id, email, password_hash, full_name, avatar_url, provider, role, phone, address, city, country, created_at)
+        INSERT OR IGNORE INTO users (id, email, password_hash, full_name, avatar_url, provider, role, phone, address, city, country, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ''', demo_users)
 

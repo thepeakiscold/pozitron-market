@@ -2472,6 +2472,9 @@ class PozitronApp {
         return;
       }
       if (res.ok && data.success && data.user) {
+        if (data.token) {
+          try { localStorage.setItem('pozitron_token', data.token); } catch(e) {}
+        }
         this.clearLoginFailure(email);
         if (err) err.style.display = 'none';
         this.loginWithUser(data.user);
@@ -2626,6 +2629,16 @@ class PozitronApp {
           full_name: newUser.full_name,
           avatar_url: newUser.avatar_url
         })
+      }).then(async res => {
+        if (res.ok) {
+          const regData = await res.json().catch(() => null);
+          if (regData && regData.token) {
+            try { localStorage.setItem('pozitron_token', regData.token); } catch(e) {}
+          }
+          if (regData && regData.user) {
+            this.loginWithUser(regData.user);
+          }
+        }
       }).catch(() => {});
     } catch(e) {}
 
@@ -2641,6 +2654,7 @@ class PozitronApp {
   handleLogout() {
     this.user = null;
     localStorage.removeItem('pozitron_user');
+    localStorage.removeItem('pozitron_token');
     try {
       document.cookie = "pozitron_user_backup=; max-age=0; path=/; SameSite=Lax";
     } catch(e) {}

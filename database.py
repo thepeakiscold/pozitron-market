@@ -233,6 +233,16 @@ def init_db():
         )
     ''')
 
+    # Revoked Auth Tokens Table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS revoked_tokens (
+            jti TEXT PRIMARY KEY,
+            expires_at INTEGER NOT NULL,
+            created_at INTEGER NOT NULL
+        )
+    ''')
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_revoked_tokens_exp ON revoked_tokens(expires_at)")
+
     # Reviews Table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS reviews (
@@ -654,7 +664,9 @@ def init_db():
 
     # Ensure Reddit agent is disabled per user request
     cursor.execute("UPDATE subagents_config SET is_enabled = 0 WHERE subagent_id = 'subagent_2_reddit'")
-    cursor.execute("UPDATE reddit_agent_config SET is_autonomous_enabled = 0 WHERE id = 1")
+    cursor.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reddit_agent_config'")
+    if cursor.fetchone():
+        cursor.execute("UPDATE reddit_agent_config SET is_autonomous_enabled = 0 WHERE id = 1")
 
     # Procurement & Replenishment Order Plans Table (Subagent 8)
     cursor.execute('''

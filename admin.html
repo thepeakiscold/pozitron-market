@@ -1615,6 +1615,50 @@
       return false;
     }
 
+    function hasValidAdminSessionToken(user) {
+      const adminKey = (localStorage.getItem('pozitron_admin_key') || '').trim();
+      if (adminKey) return true;
+
+      const rawToken = (localStorage.getItem('pozitron_token') || (user && user.token) || '').trim();
+      if (!rawToken) return false;
+
+      if (rawToken.startsWith('pztr.')) {
+        const parts = rawToken.split('.');
+        if (parts.length !== 3) return false;
+        const payload = parseJwt(rawToken);
+        if (!payload || payload.role !== 'admin') return false;
+        if (payload.exp && (payload.exp * 1000 <= Date.now() + 5000)) {
+          return false;
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function showAdminAuthGuard(reasonHtml) {
+      const guard = document.getElementById('admin-auth-guard');
+      const app = document.getElementById('admin-app');
+      const errEl = document.getElementById('admin-login-err');
+      if (guard) guard.style.display = 'flex';
+      if (app) app.style.display = 'none';
+      if (errEl) {
+        if (reasonHtml) {
+          errEl.innerHTML = reasonHtml;
+          errEl.style.display = 'block';
+        } else {
+          errEl.style.display = 'none';
+        }
+      }
+    }
+
+    function reauthenticateAdminSession(reasonHtml) {
+      localStorage.removeItem('pozitron_token');
+      localStorage.removeItem('pozitron_admin_key');
+      showAdminAuthGuard(
+        reasonHtml || '<strong>Oturum Doğrulaması Gerekli:</strong> Yönetici API oturumunuzun süresi dolmuş veya doğrulanamamış. Kayıtlı kullanıcıları ve canlı verileri görüntülemek için lütfen Google ile yeniden giriş yapın.'
+      );
+    }
+
     function checkAdminAuth() {
       const guard = document.getElementById('admin-auth-guard');
       const app = document.getElementById('admin-app');
@@ -1632,12 +1676,17 @@
       } catch(e) {}
 
       if (user && isUserAdmin(user)) {
+        // Require an active backend session token or admin key so protected
+        // /api/admin/* calls do not silently fail with HTTP 401.
+        if (!hasValidAdminSessionToken(user)) {
+          reauthenticateAdminSession(
+            '<strong>Oturum Yenileme Gerekli:</strong> Yönetici API oturumunuz eksik veya süresi dolmuş. Kayıtlı kullanıcıları ve canlı yönetim verilerini görmek için lütfen Google ile yeniden giriş yapın.'
+          );
+          return false;
+        }
+
         user.role = 'admin';
         localStorage.setItem('pozitron_user', JSON.stringify(user));
-
-        // The admin session is established ONLY by a real Google sign-in
-        // (handleAdminGoogleLogin sends the verified ID token). Never silently
-        // mint a server session from a client-supplied e-mail.
 
         if (guard) guard.style.display = 'none';
         if (app) app.style.display = 'block';
@@ -1649,8 +1698,7 @@
         if (nameEl) nameEl.textContent = (user.full_name || user.email || 'Pozitron Admin').split(' ')[0];
         return true;
       } else {
-        if (guard) guard.style.display = 'flex';
-        if (app) app.style.display = 'none';
+        showAdminAuthGuard();
         return false;
       }
     }
@@ -1659,6 +1707,7 @@
       try {
         var base64Url = token.split('.')[1];
         var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
         var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
           return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
         }).join(''));
@@ -1678,7 +1727,7 @@
         
         if (!isUserAdmin({ email })) {
           if (errEl) {
-            errEl.innerHTML = `<strong>Yetkisiz Erişim:</strong> "${payload.email}" hesabı yetkili yönetici listesinde bulunmamaktadır.`;
+            errEl.innerHTML = `<strong>Yetkisiz Erişim:</strong> "${escapeHtml(payload.email)}" hesabı yetkili yönetici listesinde bulunmamaktadır.`;
             errEl.style.display = 'block';
           }
           return;
@@ -1686,32 +1735,48 @@
 
         if (errEl) errEl.style.display = 'none';
 
-        const adminUser = {
-          id: "usr_admin_google_" + Date.now().toString(36),
-          email: email,
-          full_name: payload.name || email.split('@')[0],
-          avatar_url: payload.picture || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(payload.name || email)}`,
-          role: "admin",
-          provider: "google",
-          created_at: new Date().toISOString()
-        };
-
-        localStorage.setItem('pozitron_user', JSON.stringify(adminUser));
-
         // Establish the server session from the Google ID token (verified server-side)
+        let authData = null;
+        let authStatus = 0;
         try {
           const authRes = await fetch('/api/auth/google', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ credential: response.credential })
           });
-          if (authRes.ok) {
-            const authData = await authRes.json();
-            if (authData && authData.token) {
-              localStorage.setItem('pozitron_token', authData.token);
+          authStatus = authRes.status;
+          authData = await authRes.json().catch(() => null);
+          if (!authRes.ok || !authData || !authData.token) {
+            localStorage.removeItem('pozitron_token');
+            if (errEl) {
+              const reason = (authData && authData.error) ? escapeHtml(authData.error) : `HTTP ${authStatus || 'Hata'}`;
+              errEl.innerHTML = `<strong>Yönetici Oturumu Doğrulanamadı:</strong> ${reason}`;
+              errEl.style.display = 'block';
             }
+            return;
           }
-        } catch(e) {}
+        } catch(netErr) {
+          localStorage.removeItem('pozitron_token');
+          if (errEl) {
+            errEl.innerHTML = `<strong>API Sunucusuna Ulaşılamadı:</strong> Yönetici girişi için sunucu doğrulaması gereklidir (${escapeHtml(netErr.message || 'Bağlantı hatası')}).`;
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+
+        const serverUser = (authData && authData.user) ? authData.user : {};
+        const adminUser = {
+          id: serverUser.id || ("usr_admin_google_" + Date.now().toString(36)),
+          email: serverUser.email || email,
+          full_name: serverUser.full_name || payload.name || email.split('@')[0],
+          avatar_url: serverUser.avatar_url || payload.picture || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(payload.name || email)}`,
+          role: "admin",
+          provider: serverUser.provider || "google",
+          created_at: serverUser.created_at || new Date().toISOString()
+        };
+
+        localStorage.setItem('pozitron_token', authData.token);
+        localStorage.setItem('pozitron_user', JSON.stringify(adminUser));
 
         if (checkAdminAuth()) {
           showToast(`Hoş geldiniz, ${adminUser.full_name}! Yönetim paneli açıldı.`, 'success');
@@ -1725,6 +1790,7 @@
     function handleAdminLogout() {
       localStorage.removeItem('pozitron_user');
       localStorage.removeItem('pozitron_token');
+      localStorage.removeItem('pozitron_admin_key');
       checkAdminAuth();
       showToast('Yönetici oturumu kapatıldı.', 'info');
     }
@@ -3628,6 +3694,7 @@
     // Registered Users & Customer Manager (Dynamically Synchronized)
     // -------------------------------------------------------------
     let _cachedUsers = [];
+    let _lastUsersFetchState = { ok: false, status: 0, authError: false, error: null };
     const FORBIDDEN_DEMO_EMAILS = [
       'test_pilot@example.com',
       'demo.pilot@gmail.com',
@@ -3638,6 +3705,7 @@
 
     async function getAdminUsersList() {
       let users = [];
+      _lastUsersFetchState = { ok: false, status: 0, authError: false, error: null };
 
       // 1. Purge legacy demo users from localStorage if any exist
       try {
@@ -3656,15 +3724,24 @@
       let backendReachable = false;
       // 2. Try backend SQLite API
       try {
-        const res = await fetch('/api/admin/users');
+        const res = await fetch('/api/admin/users', { cache: 'no-store' });
+        _lastUsersFetchState.status = res.status;
         if (res.ok) {
           backendReachable = true;
+          _lastUsersFetchState.ok = true;
           const data = await res.json();
           if (data && Array.isArray(data.users)) {
             users = data.users;
           }
+        } else if (res.status === 401 || res.status === 403) {
+          _lastUsersFetchState.authError = true;
+          _lastUsersFetchState.error = `HTTP ${res.status} - Yönetici oturumu doğrulanamadı.`;
+        } else {
+          _lastUsersFetchState.error = `HTTP ${res.status}`;
         }
-      } catch(e) {}
+      } catch(e) {
+        _lastUsersFetchState.error = e && e.message ? e.message : 'Sunucu bağlantı hatası';
+      }
 
       // 3. Fallback / Merge with client-side registered database & sync to backend
       try {
@@ -3750,6 +3827,10 @@
       if (manualEl) manualEl.textContent = _cachedUsers.filter(u => u.provider !== 'google' && u.provider !== 'gmail').length;
       if (adminsEl) adminsEl.textContent = _cachedUsers.filter(u => u.role === 'admin' || u.role === 'superadmin').length;
 
+      if (_lastUsersFetchState.authError) {
+        showToast('Kullanıcıları görüntülemek için Google ile yönetici oturumunuzu yenileyin.', 'error');
+      }
+
       renderAdminUsersTable(_cachedUsers);
     }
 
@@ -3757,12 +3838,39 @@
       const tbody = document.getElementById('users-table-body');
       if (!tbody) return;
 
+      let noticeRow = '';
+      if (_lastUsersFetchState.authError) {
+        noticeRow = `
+          <tr>
+            <td colspan="7" style="padding:14px 18px; background:#fef2f2; border-bottom:1px solid #fecaca; color:#991b1b;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <strong>Yönetici API Oturumu Doğrulanamadı (HTTP ${escapeHtml(_lastUsersFetchState.status || 401)}):</strong>
+                  Sunucudaki kayıtlı kullanıcıları yüklemek için lütfen Google hesabınızla yeniden giriş yapın.
+                </div>
+                <button type="button" class="admin-btn-primary" style="background:#dc2626; border-color:#dc2626;" onclick="reauthenticateAdminSession()">
+                  Google ile Yeniden Giriş Yap
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else if (!_lastUsersFetchState.ok && _lastUsersFetchState.error) {
+        noticeRow = `
+          <tr>
+            <td colspan="7" style="padding:12px 18px; background:#fffbeb; border-bottom:1px solid #fde68a; color:#92400e;">
+              <strong>API Uyarısı:</strong> Sunucudan kullanıcı listesi alınamadı (${escapeHtml(_lastUsersFetchState.error)}). Yalnızca yerel önbellek gösteriliyor.
+            </td>
+          </tr>
+        `;
+      }
+
       if (!users || users.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:40px; color:#64748b;">Kayıtlı kullanıcı bulunamadı.</td></tr>';
+        tbody.innerHTML = noticeRow + '<tr><td colspan="7" style="text-align:center; padding:40px; color:#64748b;">Kayıtlı kullanıcı bulunamadı.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = users.map(u => {
+      tbody.innerHTML = noticeRow + users.map(u => {
         const avatar = getRobotAvatar(u);
         const isGoogle = u.provider === 'google' || u.provider === 'gmail';
         const isAdmin = u.role === 'admin' || u.role === 'superadmin';
@@ -3937,6 +4045,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: userId, email: userEmail, role: newRole })
         });
+        if (res.status === 401 || res.status === 403) {
+          showToast('Yönetici oturumunuzun süresi dolmuş. Lütfen yeniden giriş yapın.', 'error');
+          reauthenticateAdminSession();
+          return;
+        }
         const result = await res.json();
         if (!res.ok || !result.success) {
           showToast(result.error || 'Rol güncellenirken bir hata oluştu.', 'error');
@@ -3981,11 +4094,21 @@
 
       // 1. Try Backend API
       try {
-        await fetch('/api/admin/users/delete', {
+        const res = await fetch('/api/admin/users/delete', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: userId, email: userEmail })
         });
+        if (res.status === 401 || res.status === 403) {
+          showToast('Yönetici oturumunuzun süresi dolmuş. Lütfen yeniden giriş yapın.', 'error');
+          reauthenticateAdminSession();
+          return;
+        }
+        const delData = await res.json().catch(() => null);
+        if (!res.ok) {
+          showToast((delData && delData.error) || 'Kullanıcı silinirken bir hata oluştu.', 'error');
+          return;
+        }
       } catch(e) {}
 
       // 2. Client-side update
@@ -4057,6 +4180,12 @@
             password: password
           })
         });
+        if (res.status === 401 || res.status === 403) {
+          showToast('Yönetici oturumunuzun süresi dolmuş. Lütfen yeniden giriş yapın.', 'error');
+          closeAddUserModal();
+          reauthenticateAdminSession();
+          return;
+        }
         const data = await res.json();
         if (res.ok && data.success) {
           showToast(`"${fullName}" kullanıcısı başarıyla oluşturuldu!`, 'success');
