@@ -3,5 +3,10 @@ Disallow: /api/
 Disallow: /nfc/
 Allow: /nfc/bitki/tanitim
 Allow: /nfc/bitki/img/
+Allow: /nfc/tasma/$
+Allow: /nfc/tasma/index.html
+Allow: /nfc/tasma/styles.css
+Allow: /nfc/tasma/app.js
+Allow: /nfc/tasma/preview.png
 
 Sitemap: https://pozitronmarket.com/sitemap.xml
