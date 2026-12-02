@@ -1,5 +1,7 @@
 User-agent: *
 Disallow: /api/
 Disallow: /nfc/
+Allow: /nfc/bitki/tanitim
+Allow: /nfc/bitki/img/
 
 Sitemap: https://pozitronmarket.com/sitemap.xml
