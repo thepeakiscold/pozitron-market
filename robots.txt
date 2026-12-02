@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /api/
+Disallow: /nfc/
 
 Sitemap: https://pozitronmarket.com/sitemap.xml

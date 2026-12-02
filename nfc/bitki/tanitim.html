@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>🌿 Pozitron · Bitki Kimliği — NFC Akıllı Yaprak</title>
+<meta name="description" content="Yeni çift renkli Pozitron Bitki Kimliği! 8 cm sivri sapıyla saksına dik, ((NFC)) madalyonuna dokundur — 300 bitki türüne özel sulama & gübre çizelgesi anında açılsın.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --g1:#0e4022;--g2:#186a38;--g3:#2d9e56;--g-pale:#e9f8ef;
+  --aqua1:#0284c7;--aqua2:#0ea5e9;--aqua3:#38bdf8;
+  --yellow:#facc15;--bg:#f3faf6;--card:#fff;--text:#162b1e;--muted:#5b7865;--border:#dceee2;
+  --r:24px;--sh:0 10px 30px rgba(14,64,34,.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;padding-bottom:92px}
+
+/* ── HERO ────────────────────────── */
+.hero{position:relative;background:linear-gradient(160deg,#092b17 0%,#14582e 52%,#1f8247 100%);padding:28px 18px 42px;text-align:center;color:#fff;overflow:hidden;border-radius:0 0 38px 38px}
+.bg-leaves{position:absolute;inset:0;pointer-events:none}
+.bg-leaf{position:absolute;font-size:2rem;opacity:.11;animation:lfloat 7s ease-in-out infinite}
+@keyframes lfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(10deg)}}
+
+.hero-inner{position:relative;z-index:2;max-width:520px;margin:0 auto}
+.brand-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand-logo{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:.9rem;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);padding:6px 13px;border-radius:50px;border:1px solid rgba(255,255,255,.2)}
+.brand-share{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 13px;border-radius:50px;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+
+.friend-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(250,204,21,.2);border:1.5px solid rgba(250,204,21,.55);color:#fef08a;padding:7px 16px;border-radius:50px;font-size:.8rem;font-weight:800;margin-bottom:14px;backdrop-filter:blur(8px)}
+.hero h1{font-size:2.05rem;font-weight:900;line-height:1.14;margin-bottom:10px;letter-spacing:-.3px}
+.hero h1 span{color:#fde047}
+.hero-sub{font-size:.94rem;color:rgba(255,255,255,.86);line-height:1.5;max-width:440px;margin:0 auto 20px;font-weight:600}
+
+/* Product Showcase Photo Card */
+.photo-hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 22px 54px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.22);margin-bottom:16px;aspect-ratio:4/3.6;background:#123821}
+.photo-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,36,19,.84) 0%,rgba(8,36,19,.1) 46%,transparent 100%)}
+.photo-badges{position:absolute;bottom:14px;left:12px;right:12px;z-index:2;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.pbadge{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.32);color:#fff;padding:6px 12px;border-radius:50px;font-size:.74rem;font-weight:800}
+
+.hero-cta-row{display:flex;gap:10px}
+.btn-gold{flex:1.25;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:15px 16px;border-radius:50px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#162b1e;font-size:.95rem;font-weight:900;text-decoration:none;box-shadow:0 8px 24px rgba(250,204,21,.35);transition:transform .18s}
+.btn-gold:active{transform:scale(.97)}
+.btn-ghost{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:15px 14px;border-radius:50px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:.88rem;font-weight:800;text-decoration:none}
+
+/* ── MAIN CONTAINER ──────────────── */
+.wrap{max-width:540px;margin:0 auto;padding:24px 18px 20px}
+.sec-eyebrow{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.9px;color:var(--g3);margin-bottom:4px}
+.sec-h{font-size:1.35rem;font-weight:900;color:var(--g1);line-height:1.2;margin-bottom:6px}
+.sec-p{font-size:.88rem;color:var(--muted);font-weight:600;line-height:1.48;margin-bottom:14px}
+
+/* ── INTERACTIVE PLANT SIMULATOR ─── */
+.sim-card{background:#fff;border-radius:28px;padding:18px 16px 18px;box-shadow:var(--sh);border:1.5px solid var(--border);margin-bottom:28px}
+.sim-search{position:relative;margin-bottom:10px}
+.sim-search input{width:100%;padding:11px 16px 11px 40px;border-radius:50px;border:1.5px solid var(--border);background:#f7fcf9;font-family:inherit;font-size:.86rem;font-weight:700;outline:none;color:var(--text)}
+.sim-search input:focus{border-color:var(--g3);background:#fff}
+.sim-search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.85rem}
+.search-drop{display:none;background:#fff;border:1.5px solid var(--border);border-radius:18px;margin-top:6px;max-height:200px;overflow-y:auto;box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.search-drop.open{display:block}
+.sd-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eef6f0;cursor:pointer;font-size:.84rem;font-weight:800}
+.sd-item:last-child{border-bottom:none}
+.sd-item:hover{background:#f0faf4}
+.sd-item small{color:#0284c7;font-weight:800;font-size:.74rem}
+
+.plant-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.plant-chips::-webkit-scrollbar{display:none}
+.pchip{flex-shrink:0;padding:7px 13px;border-radius:50px;border:1.5px solid var(--border);background:#f7fcf9;font-family:inherit;font-size:.78rem;font-weight:800;color:#2c4a37;cursor:pointer;transition:all .18s}
+.pchip.active{background:linear-gradient(135deg,var(--g2),var(--g3));border-color:var(--g2);color:#fff;box-shadow:0 4px 12px rgba(24,106,56,.25)}
+
+/* Live Preview Stage */
+.stage{border-radius:22px;padding:16px 14px 14px;text-align:center;transition:background .35s;margin-bottom:12px;border:1.5px solid rgba(0,0,0,.04)}
+.stage.m-thirsty{background:linear-gradient(165deg,#dbeafe,#f0f9ff)}
+.stage.m-happy{background:linear-gradient(165deg,#dcfce7,#f0fdf4)}
+.stage.m-over{background:linear-gradient(165deg,#ffedd5,#e0f2fe)}
+
+.demo-speech{background:#fff;border-radius:18px;padding:9px 14px;font-size:.85rem;font-weight:800;box-shadow:0 5px 16px rgba(0,0,0,.07);display:inline-block;margin-bottom:6px;position:relative;animation:pop .3s ease;max-width:100%}
+.demo-speech::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid #fff}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+.mascot-box{width:170px;height:164px;margin:2px auto 4px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;user-select:none}
+.mascot-aura{position:absolute;width:144px;height:144px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-48%);border:3px solid #0ea5e9;background:rgba(255,255,255,.68);transition:border-color .35s}
+.mascot-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.mascot-inner.poke{animation:squish .4s ease}
+@keyframes squish{0%{transform:scale(1)}35%{transform:scale(1.12,.88)}70%{transform:scale(.94,1.06)}100%{transform:scale(1)}}
+.m-happy .mascot-inner{animation:hbounce 2.6s ease-in-out infinite}
+@keyframes hbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.m-thirsty .mascot-crown{transform:rotate(-11deg) translateY(5px);filter:saturate(.75)}
+.m-over .mascot-inner{animation:owob 1.9s ease-in-out infinite}
+@keyframes owob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.mascot-crown{font-size:4.1rem;line-height:1;margin-bottom:-18px;transition:transform .4s}
+.mascot-svg{width:120px;height:88px}
+
+.sim-plant-name{font-size:1.05rem;font-weight:900;color:var(--text);margin-top:2px}
+.sim-care-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;text-align:left}
+.sc-box{background:rgba(255,255,255,.88);border-radius:14px;padding:9px 11px;border:1px solid rgba(0,0,0,.05)}
+.sc-box.full{grid-column:1/-1}
+.sc-box small{display:block;font-size:.66rem;font-weight:900;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}
+.sc-box strong{font-size:.82rem;color:var(--text);line-height:1.3;display:block;margin-top:2px}
+
+/* Demo mood controls — with animated aqua water button! */
+.demo-controls{display:flex;gap:7px}
+.demo-btn{flex:1;padding:11px 8px;border-radius:50px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:.78rem;font-weight:900;color:#274432;cursor:pointer;position:relative;overflow:hidden;transition:all .2s}
+.demo-btn.btn-water-demo{background:linear-gradient(135deg,#0284c7,#0ea5e9,#38bdf8);border-color:#38bdf8;color:#fff;box-shadow:0 6px 18px rgba(14,165,233,.35)}
+.demo-btn.active-thirsty{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
+.demo-btn.active-over{background:linear-gradient(135deg,#ea580c,#f97316);border-color:#ea580c;color:#fff}
+
+/* ── BEFORE vs AFTER COMPARISON ──── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.cmp-card{border-radius:22px;padding:16px 14px;box-shadow:var(--sh)}
+.cmp-card.old{background:#fff5f5;border:1.5px solid #fecaca}
+.cmp-card.new{background:linear-gradient(160deg,#ecfdf5,#f0f9ff);border:1.5px solid #86efac}
+.cmp-head{font-size:.84rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.cmp-card.old .cmp-head{color:#b91c1c}
+.cmp-card.new .cmp-head{color:#14532d}
+.cmp-list{list-style:none;display:grid;gap:8px}
+.cmp-list li{font-size:.78rem;font-weight:700;line-height:1.38;display:flex;align-items:flex-start;gap:6px}
+.cmp-card.old li{color:#7f1d1d}
+.cmp-card.new li{color:#14532d}
+
+/* ── 3-STEP REAL PHOTO GALLERY ───── */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:28px}
+.step-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);border:1.5px solid var(--border);display:flex;flex-direction:column}
+.step-img{aspect-ratio:3/3.6;position:relative;overflow:hidden;background:#123821}
+.step-img img{width:100%;height:100%;object-fit:cover;display:block}
+.step-num{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(2,132,199,.45)}
+.step-body{padding:10px 9px 12px;text-align:center}
+.step-body strong{display:block;font-size:.78rem;color:var(--g1);font-weight:900;line-height:1.25;margin-bottom:3px}
+.step-body span{font-size:.7rem;color:var(--muted);font-weight:700;line-height:1.3;display:block}
+
+/* ── DESIGN SPEC PILLS ───────────── */
+.spec-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.spec-pill{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 4px 12px rgba(14,64,34,.05)}
+.spec-pill b{display:block;font-size:.86rem;font-weight:900;color:var(--g1)}
+.spec-pill small{display:block;font-size:.66rem;font-weight:800;color:var(--muted);margin-top:2px;line-height:1.2}
+
+/* ── SHOWCASE + SPECS ────────────── */
+.window-photo{border-radius:24px;overflow:hidden;box-shadow:var(--sh);margin-bottom:14px;aspect-ratio:4/3.2;position:relative}
+.window-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.window-cap{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(12,42,24,.78);backdrop-filter:blur(8px);color:#fff;padding:10px 14px;border-radius:16px;font-size:.8rem;font-weight:800;line-height:1.35}
+
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.feat{background:#fff;border-radius:20px;padding:15px 14px;box-shadow:var(--sh);border:1px solid var(--border)}
+.feat .fi{font-size:1.65rem;display:block;margin-bottom:6px}
+.feat strong{display:block;font-size:.88rem;color:var(--g1);margin-bottom:3px}
+.feat p{font-size:.77rem;color:var(--muted);font-weight:600;line-height:1.38}
+
+/* ── WHO IS IT FOR ───────────────── */
+.use-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.upill{background:#fff;border:1.5px solid var(--border);border-radius:50px;padding:9px 14px;font-size:.8rem;font-weight:800;color:#1e462d;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+
+/* ── FAQ ACCORDION ───────────────── */
+.faq-list{display:grid;gap:8px;margin-bottom:28px}
+.faq-item{background:#fff;border-radius:18px;border:1.5px solid var(--border);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:14px 16px;font-family:inherit;font-size:.88rem;font-weight:800;color:var(--g1);text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq-q span.arr{transition:transform .25s;font-size:.8rem;color:var(--muted)}
+.faq-item.open .faq-q span.arr{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 16px 14px;font-size:.82rem;color:var(--muted);font-weight:600;line-height:1.48}
+.faq-item.open .faq-a{display:block}
+
+/* ── FINAL CTA ───────────────────── */
+.cta-box{background:linear-gradient(145deg,#0b351d,#186a38);border-radius:28px;padding:26px 20px;text-align:center;color:#fff;box-shadow:0 16px 40px rgba(14,64,34,.26)}
+.cta-box h2{font-size:1.42rem;font-weight:900;margin-bottom:6px}
+.cta-box p{font-size:.88rem;color:rgba(255,255,255,.84);margin-bottom:18px;font-weight:600;line-height:1.45}
+.cta-row{display:flex;gap:8px;margin-top:10px}
+.cta-sec{flex:1;padding:13px 10px;border-radius:50px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.32);color:#fff;font-family:inherit;font-size:.82rem;font-weight:800;text-decoration:none;cursor:pointer;text-align:center}
+
+/* ── STICKY BOTTOM BAR ───────────── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 16px 18px;z-index:100;display:flex;justify-content:center}
+.sticky-inner{width:100%;max-width:520px;display:flex;gap:8px;align-items:center}
+.sticky-buy{flex:1;padding:14px 16px;border-radius:50px;background:linear-gradient(135deg,#0284c7,#0ea5e9,#38bdf8);color:#fff;font-size:.94rem;font-weight:900;text-decoration:none;text-align:center;box-shadow:0 6px 20px rgba(14,165,233,.36)}
+.sticky-share{padding:14px 16px;border-radius:50px;border:1.5px solid var(--border);background:#f3faf6;color:var(--g1);font-family:inherit;font-size:.86rem;font-weight:900;cursor:pointer}
+
+.footer{text-align:center;margin-top:20px;font-size:.78rem;color:var(--muted);font-weight:700}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.cp{position:absolute;width:9px;height:9px;animation:cfall 1.25s ease-out forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(75vh) rotate(540deg)}}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(30px);background:#14532d;color:#fff;padding:11px 22px;border-radius:50px;font-weight:800;font-size:.85rem;opacity:0;transition:all .28s;z-index:9999;white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="bg-leaves" id="bg-leaves"></div>
+  <div class="hero-inner">
+    <div class="brand-row">
+      <a class="brand-logo" href="/nfc/bitki/">🌿 Pozitron Market</a>
+      <button class="brand-share" onclick="sharePage()">📤 Paylaş</button>
+    </div>
+
+    <div class="friend-pill" id="friend-pill">✨ Yeni Seri · Zengin Botanik Damarlı · Gizli NFC Çip</div>
+    <h1>Pozitron <span>Bitki Kimliği</span>:<br>Saksındaki Yaprak Konuşsun!</h1>
+    <p class="hero-sub">Zengin botanik damarlı, mat adaçayı yeşili ve krem kabartmalı yeni tasarım! <strong>8 cm sivri sapıyla</strong> saksına dik, ortasındaki <strong>((NFC)) halkasına</strong> telefonunu dokundur — <strong>300 bitkiye özel</strong> bakım takvimi anında açılsın.</p>
+
+    <div class="photo-hero">
+      <img src="/nfc/bitki/img/leaf_stake.jpg?v=4" alt="Yeni v4 zengin damarlı çift renkli Pozitron Bitki Kimliği NFC Yaprak">
+      <div class="photo-badges">
+        <span class="pbadge">📡 ((NFC)) Hedefli Madalyon</span>
+        <span class="pbadge">💧 İçine Mühürlü Çip</span>
+        <span class="pbadge">🔋 Pilsiz · Uygulamasız</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-row">
+      <a class="btn-gold" href="https://pozitronmarket.com" target="_blank" rel="noopener">🛒 Ürünü İncele</a>
+      <a class="btn-ghost" href="#canli-dene">🎮 Canlı Dene ↓</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ══ 3-STEP REAL PHOTO FLOW ══ -->
+  <section>
+    <div class="sec-eyebrow">⚡ 3 SANİYEDE HAZIR</div>
+    <h2 class="sec-h">Dik · Dokundur · Sula</h2>
+    <p class="sec-p">Yeni Pozitron Bitki Kimliği'nin üzerindeki yuvarlak <strong>((NFC)) madalyonunun tam altında</strong> gizli NTAG215 çipi bulunur — telefonu yaklaştırdığın an çalışır:</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-img">
+          <img src="/nfc/bitki/img/leaf_stake.jpg?v=4" alt="Toprağa dikilen v4 Pozitron Bitki Kimliği">
+          <div class="step-num">1</div>
+        </div>
+        <div class="step-body">
+          <strong>Toprağa Dik</strong>
+          <span>8 cm sivri sap kolayca saplanır</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-img">
+          <img src="/nfc/bitki/img/leaf_tap.jpg?v=4" alt="Telefonu v4 NFC halkasına dokundurma">
+          <div class="step-num">2</div>
+        </div>
+        <div class="step-body">
+          <strong>((NFC)) Dokundur</strong>
+          <span>Uygulama yok, anında açılır</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-img">
+          <img src="/nfc/bitki/img/leaf_water.jpg?v=4" alt="Su geçirmez v4 Pozitron Bitki Kimliği sulama">
+          <div class="step-num">3</div>
+        </div>
+        <div class="step-body">
+          <strong>Keyifle Sula</strong>
+          <span>Su geçirmez, ömür boyu pilsiz</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ INTERACTIVE PLANT-SPECIFIC SIMULATOR ══ -->
+  <section id="canli-dene">
+    <div class="sec-eyebrow">🎮 KENDİ BİTKİNLE CANLI DENE</div>
+    <h2 class="sec-h">Her Bitkinin İhtiyacı Farklıdır!</h2>
+    <p class="sec-p">Kaktüs 21 günde bir, Fesleğen 2 günde bir, Orkide ise özel orkide besiniyle bakılır. Aşağıdan kendi bitkini seç ve Yaprak NFC'nin sana nasıl özel çizelge çıkardığını hemen dene:</p>
+
+    <div class="sim-card">
+      <div class="sim-search">
+        <input type="text" id="sim-q" placeholder="300 bitki içinde ara... (orkide, kaktüs, paşa kılıcı, fesleğen...)" oninput="searchSim(this.value)">
+        <div class="search-drop" id="search-drop"></div>
+      </div>
+
+      <div class="plant-chips" id="plant-chips"></div>
+
+      <div class="stage m-thirsty" id="demo-stage">
+        <div class="demo-speech" id="demo-speech">🥺 Susadım ya... Bir yudum su yok mu? 💧</div>
+        <div class="mascot-box" onclick="pokeDemo()">
+          <div class="mascot-aura" id="demo-aura"></div>
+          <div class="mascot-inner" id="demo-inner">
+            <div class="mascot-crown" id="demo-crown">🌿</div>
+            <svg class="mascot-svg" id="demo-svg" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+        <div class="sim-plant-name" id="sim-plant-name">Monstera (Deve Tabanı)</div>
+
+        <div class="sim-care-strip" id="sim-care-strip">
+          <div class="sc-box"><small>💧 Sulama Sıklığı</small><strong id="sc-water">7 günde bir</strong></div>
+          <div class="sc-box"><small>☀️ Işık İhtiyacı</small><strong id="sc-light">Parlak dolaylı ışık</strong></div>
+          <div class="sc-box full"><small>🌱 Özel Gübre & Besin</small><strong id="sc-fert">30 günde bir · Yeşil bitki sıvı besini</strong></div>
+        </div>
+      </div>
+
+      <div class="demo-controls">
+        <button class="demo-btn active-thirsty" id="btn-thirsty" onclick="setDemoMode('thirsty')">🥺 Susadı</button>
+        <button class="demo-btn btn-water-demo" id="btn-happy" onclick="setDemoMode('happy')">💧 Şimdi Sula!</button>
+        <button class="demo-btn" id="btn-over" onclick="setDemoMode('over')">🌊 Fazla Su</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LOGICAL COMPARISON ══ -->
+  <section>
+    <div class="sec-eyebrow">🧠 NEDEN YAPRAK NFC?</div>
+    <h2 class="sec-h">Kafadan Tahmin Etmek Yok</h2>
+    <p class="sec-p">Ev bitkilerinin çoğu ya unutulup kuruduğu için ya da fazla sulanıp kökleri çürüdüğü için ölür. Yaprak NFC iki sorunu da bitirir:</p>
+
+    <div class="compare-grid">
+      <div class="cmp-card old">
+        <div class="cmp-head">❌ Eskiden</div>
+        <ul class="cmp-list">
+          <li><span>•</span><span>"En son ne zaman sulamıştım?" diye tahmin etmek</span></li>
+          <li><span>•</span><span>Kaktüsü de fesleğeni de aynı gün sulayıp çürütmek</span></li>
+          <li><span>•</span><span>Telefon uygulaması indirip 3 gün sonra unutmak</span></li>
+          <li><span>•</span><span>Hangi bitkiye hangi gübre verileceğini bilmemek</span></li>
+        </ul>
+      </div>
+      <div class="cmp-card new">
+        <div class="cmp-head">✅ Yaprak NFC ile</div>
+        <ul class="cmp-list">
+          <li><span>✓</span><span>Telefonu yaprağa dokundur → son sulama anında ekranda</span></li>
+          <li><span>✓</span><span>300 Türkiye bitkisine özel sulama & gübre takvimi</span></li>
+          <li><span>✓</span><span>Erken sulamaya kalkarsan "Boğuluyorum!" uyarısı</span></li>
+          <li><span>✓</span><span>Uygulama yok, pil yok — çıkarıp başka saksıya bile tak!</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PHYSICAL PRODUCT & SPECS ══ -->
+  <section>
+    <div class="sec-eyebrow">🪴 ZENGİN DAMARLI 3D BASKI TASARIM</div>
+    <h2 class="sec-h">Gerçek Yaprak Gibi Doğal ve Şık</h2>
+    <p class="sec-p">Dallanan kabartmalı yaprak damarları, tam merkezdeki <strong>((NFC)) madalyonu</strong>, kompakt <strong>POZITRON · BİTKİ KİMLİĞİ</strong> imzası ve çift renkli mat yeşil-krem dokusuyla tüm saksılarına doğal bir şıklık katar.</p>
+
+    <div class="window-photo">
+      <img src="/nfc/bitki/img/leaf_window.jpg?v=4" alt="Monstera, Orkide ve Sukulent saksılarında yeni v4 zengin damarlı Pozitron Bitki Kimliği">
+      <div class="window-cap">✨ Dallanan botanik damarlı yeni tasarım — 17 cm uzun boyuyla yaprakların arasında kaybolmaz, saksının doğal bir parçası gibi durur.</div>
+    </div>
+
+    <div class="spec-strip">
+      <div class="spec-pill"><b>17 cm</b><small>Toplam Boy</small></div>
+      <div class="spec-pill"><b>8 cm</b><small>Sivri Omurgalı Sap</small></div>
+      <div class="spec-pill"><b>NTAG215</b><small>Gizli 25mm Çip</small></div>
+      <div class="spec-pill"><b>300+</b><small>Türkiye Bitkisi</small></div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat">
+        <span class="fi">📡</span>
+        <strong>Hedefli ((NFC)) Madalyon</strong>
+        <p>25 mm NTAG215 çipi tam ön yüzdeki yuvarlak ((NFC)) halkasının arkasına hizalanmıştır — tek seferde hızlı okur.</p>
+      </div>
+      <div class="feat">
+        <span class="fi">🛡️</span>
+        <strong>İçine Mühürlü & Su Geçirmez</strong>
+        <p>Çip 3D baskı sırasında gövdenin içine tamamen kapatılır; günlük sulamadan, nemden ve topraktan etkilenmez.</p>
+      </div>
+      <div class="feat">
+        <span class="fi">🗡️</span>
+        <strong>Sivri Omurgalı Sap</strong>
+        <p>8 cm uzunluğundaki sivri uçlu ve omurga kaburgalı sapı sert saksı toprağına bile kırılmadan, dik şekilde saplanır.</p>
+      </div>
+      <div class="feat">
+        <span class="fi">🔄</span>
+        <strong>Pilsiz & Sınırsız Değiştir</strong>
+        <p>Şarj veya pil gerektirmez. Bitkini değiştirirsen çıkarıp yeni saksına tak ve 300 bitki arasından tek tıkla güncelle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GIFT / USE CASES ══ -->
+  <section>
+    <div class="sec-eyebrow">🎁 HARİKA BİR HEDİYE FİKRİ</div>
+    <h2 class="sec-h">Kimler Bayılıyor?</h2>
+    <div class="use-pills">
+      <span class="upill">😅 "Elimde kaktüs bile kurur" diyenler</span>
+      <span class="upill">🌸 Çiçek hediye ederken yanına eklemek isteyenler</span>
+      <span class="upill">🏢 Ofis masasında bitki bakanlar</span>
+      <span class="upill">🏡 Yeni eve taşınan arkadaşlar</span>
+      <span class="upill">🪴 Evde 5+ saksısı olup sırayı karıştıranlar</span>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ══ -->
+  <section>
+    <div class="sec-eyebrow">❓ AKLINDAKİ SORULAR</div>
+    <h2 class="sec-h">Sık Sorulan Sorular</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">Uygulama indirmem veya üye olmam gerekiyor mu?<span class="arr">▼</span></button>
+        <div class="faq-a">Hayır! Telefonunu yaprağa yaklaştırdığında ekranında bildirim çıkar, dokunduğun anda tarayıcıda direkt bitkinin sayfası açılır. Üyelik veya şifre gerekmez.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Yaprak NFC'yi çıkarıp başka bir bitkiye takabilir miyim?<span class="arr">▼</span></button>
+        <div class="faq-a">Evet! Sağ üstteki "Bitki Değiştir" butonuna basıp 300 bitki arasından yenisini seçmen yeterli. NFC'nin linkini yeniden yazman gerekmez, aynı link otomatik yeni bitkine geçer.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Sularken ıslanırsa NFC çipi bozulur mu?<span class="arr">▼</span></button>
+        <div class="faq-a">Bozulmaz. NFC çipi 3D baskı sırasında yaprağın tam içine kapatılarak mühürlenmiştir. Günlük sulamaya ve saksı toprağına karşı dayanıklıdır.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Evdeki herkes aynı bitkiyi takip edebilir mi?<span class="arr">▼</span></button>
+        <div class="faq-a">Evet! Evde veya ofiste kim telefonunu yaprağa dokundurursa bitkinin en son ne zaman sulandığını görür — böylece "biri zaten sulamış, bir daha sulamayayım" diyerek çürümeyi önlersiniz.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FINAL CTA ══ -->
+  <section class="cta-box">
+    <h2>Bitkilerin Seni Sevsin 🌿💧</h2>
+    <p>3D baskı Yaprak NFC'ni şimdi edin — kendi bitkilerini kurtar ya da sevdiklerine unutulmaz bir hediye ver.</p>
+    <a class="btn-gold" style="width:100%" href="https://pozitronmarket.com" target="_blank" rel="noopener">🛒 Pozitron Market'te Hemen İncele</a>
+    <div class="cta-row">
+      <a class="cta-sec" href="/nfc/bitki/">🪴 300 Bitki Kataloğu</a>
+      <button class="cta-sec" onclick="sharePage()">📤 Arkadaşına Gönder</button>
+    </div>
+  </section>
+
+  <div class="footer">pozitronmarket.com · Pozitron Bitki Kimliği Serisi · <a href="mailto:pozitronkurumsal@gmail.com?subject=Pozitron%20Bitki%20Kimli%C4%9Fi%20Destek" style="color:#5b7865;text-decoration:underline">Destek</a></div>
+</main>
+
+<!-- Sticky bottom CTA -->
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <a class="sticky-buy" href="https://pozitronmarket.com" target="_blank" rel="noopener">🛒 Pozitron Market'ten Sipariş Ver</a>
+    <button class="sticky-share" onclick="sharePage()">📤 Paylaş</button>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<div id="toast"></div>
+
+<script>
+// Floating hero leaves
+const lWrap = document.getElementById('bg-leaves');
+['🌿','🍃','🌱','💧','🪴','✨'].forEach((em) => {
+  for (let j = 0; j < 2; j++) {
+    const d = document.createElement('div');
+    d.className = 'bg-leaf';
+    d.textContent = em;
+    d.style.cssText = `left:${Math.random()*94}%;top:${Math.random()*90}%;animation-delay:${Math.random()*5}s;animation-duration:${5+Math.random()*4}s`;
+    lWrap.appendChild(d);
+  }
+});
+
+// Personalized friend banner from ?bitki=...
+const params = new URLSearchParams(location.search);
+const sharedPlant = (params.get('bitki') || '').trim().slice(0, 30);
+if (sharedPlant) {
+  document.getElementById('friend-pill').textContent = `🎁 Arkadaşın "${sharedPlant}" için Pozitron Bitki Kimliği kullanıyor!`;
+}
+
+// Catalog & Live Plant Simulator
+const FEATURED_KEYS = ['monstera', 'orchid', 'cactus', 'sansevieria', 'spathiphyllum', 'basil', 'teraryum_kapali'];
+let PLANTS = {
+  monstera: { name: 'Monstera (Deve Tabanı)', emoji: '🌿', category: 'salon', water_interval: 7, light: 'Parlak dolaylı ışık', fertilizer: '30 günde bir · Yeşil bitki sıvı besini (Nisan–Eylül)' },
+  orchid: { name: 'Orkide (Phalaenopsis)', emoji: '🌸', category: 'cicekli', water_interval: 10, light: 'Parlak dolaylı ışık', fertilizer: '21 günde bir · Yarım doz özel Orkide besini' },
+  cactus: { name: 'Kaktüs (Genel)', emoji: '🌵', category: 'kaktus_sukulent', water_interval: 21, light: 'Tam güneş', fertilizer: '45–60 günde bir · Kaktüs besini (sadece yazın)' },
+  sansevieria: { name: 'Paşa Kılıcı', emoji: '🗡️', category: 'salon', water_interval: 14, light: 'Düşük–parlak dolaylı', fertilizer: '45–60 günde bir · Yarım doz besin (kışın yok)' },
+  spathiphyllum: { name: 'Barış Çiçeği', emoji: '🕊️', category: 'salon', water_interval: 5, light: 'Orta–düşük dolaylı ışık', fertilizer: '21–30 günde bir · Çiçekli bitki besini' },
+  basil: { name: 'Fesleğen / Reyhan', emoji: '🌿', category: 'aromatik', water_interval: 2, light: 'Bol güneş (5+ saat)', fertilizer: '21 günde bir · Organik sıvı sebze/ot besini' },
+  teraryum_kapali: { name: 'Kapalı Teraryum', emoji: '🔮', category: 'buket_teraryum', water_interval: 21, light: 'Parlak dolaylı ışık', fertilizer: 'Gübre gerekmez!' },
+};
+
+let activeKey = 'monstera';
+let curMode = 'thirsty';
+
+function normTR(s) {
+  return (s || '').toLowerCase()
+    .replace(/ı/g,'i').replace(/İ/g,'i').replace(/ğ/g,'g')
+    .replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').trim();
+}
+
+async function loadAllPlants() {
+  try {
+    const res = await fetch('/nfc/bitki/catalog.json');
+    const data = await res.json();
+    if (data && data.plants) {
+      PLANTS = data.plants;
+      renderChips();
+      updateSim();
+    }
+  } catch (e) {}
+}
+
+function renderChips() {
+  const keys = [...FEATURED_KEYS];
+  if (!keys.includes(activeKey) && PLANTS[activeKey]) keys.unshift(activeKey);
+  document.getElementById('plant-chips').innerHTML = keys
+    .filter(k => PLANTS[k])
+    .map(k => {
+      const p = PLANTS[k];
+      const shortName = p.name.split(' (')[0];
+      return `<button class="pchip${k === activeKey ? ' active' : ''}" onclick="selectSimPlant('${k}')">${p.emoji} ${shortName} (${p.water_interval}g)</button>`;
+    }).join('');
+}
+
+function searchSim(val) {
+  const drop = document.getElementById('search-drop');
+  const q = normTR(val);
+  if (!q) {
+    drop.classList.remove('open');
+    return;
+  }
+  const matches = Object.entries(PLANTS)
+    .filter(([k, p]) => normTR(`${p.name} ${k} ${p.aliases || ''}`).includes(q))
+    .slice(0, 8);
+  if (!matches.length) {
+    drop.innerHTML = '<div class="sd-item" style="color:#6c8b76">Bitki bulunamadı</div>';
+  } else {
+    drop.innerHTML = matches.map(([k, p]) => `
+      <div class="sd-item" onclick="pickFromSearch('${k}')">
+        <span>${p.emoji} ${p.name}</span>
+        <small>💧 ${p.water_interval}g</small>
+      </div>
+    `).join('');
+  }
+  drop.classList.add('open');
+}
+
+function pickFromSearch(k) {
+  document.getElementById('sim-q').value = '';
+  document.getElementById('search-drop').classList.remove('open');
+  selectSimPlant(k);
+}
+
+function selectSimPlant(k) {
+  activeKey = k;
+  renderChips();
+  updateSim();
+}
+
+function getMoodSVG(mode) {
+  let potMain, potRim, potShadow, face, extra = '';
+  if (mode === 'happy') {
+    potMain = '#e07a5f'; potRim = '#eb8f74'; potShadow = '#c76147';
+    face = `
+      <path d="M52 67 Q59 58 66 67" fill="none" stroke="#2c1810" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M94 67 Q101 58 108 67" fill="none" stroke="#2c1810" stroke-width="4.2" stroke-linecap="round"/>
+      <ellipse cx="47" cy="76" rx="8" ry="4.5" fill="#ff7aa2" opacity=".55"/>
+      <ellipse cx="113" cy="76" rx="8" ry="4.5" fill="#ff7aa2" opacity=".55"/>
+      <path d="M67 74 Q80 91 93 74 Z" fill="#2c1810"/>
+      <path d="M73 82 Q80 87 87 82" fill="none" stroke="#ff7aa2" stroke-width="3.5" stroke-linecap="round"/>`;
+  } else if (mode === 'over') {
+    potMain = '#d97745'; potRim = '#ea8c5c'; potShadow = '#b85b2c';
+    face = `
+      <circle cx="59" cy="66" r="7.5" fill="none" stroke="#2c1810" stroke-width="3"/><circle cx="59" cy="66" r="3" fill="#2c1810"/>
+      <circle cx="101" cy="66" r="7.5" fill="none" stroke="#2c1810" stroke-width="3"/><circle cx="101" cy="66" r="3" fill="#2c1810"/>
+      <ellipse cx="47" cy="77" rx="8" ry="5" fill="#7dd3fc" opacity=".65"/>
+      <ellipse cx="113" cy="77" rx="8" ry="5" fill="#7dd3fc" opacity=".65"/>
+      <path d="M66 82 Q73 76 80 82 Q87 88 94 82" fill="none" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>`;
+    extra = `
+      <path d="M22 33 Q40 24 58 33 T94 33 T138 33 L134 45 L26 45 Z" fill="#38bdf8" opacity=".82"/>
+      <circle cx="38" cy="22" r="5" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="122" cy="18" r="4" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>`;
+  } else {
+    potMain = '#b88367'; potRim = '#c99579'; potShadow = '#9a684e';
+    face = `
+      <path d="M49 57 L66 53" stroke="#2c1810" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M111 57 L94 53" stroke="#2c1810" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="59" cy="67" r="6" fill="#2c1810"/><circle cx="61.5" cy="64.5" r="2.3" fill="#fff"/>
+      <circle cx="101" cy="67" r="6" fill="#2c1810"/><circle cx="103.5" cy="64.5" r="2.3" fill="#fff"/>
+      <path d="M51 74 Q47 83 51 86 Q55 83 51 74 Z" fill="#60c5ff"/>
+      <path d="M116 55 Q112 63 116 66 Q120 63 116 55 Z" fill="#60c5ff"/>
+      <path d="M68 86 Q80 76 92 86" fill="none" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  return `
+    <ellipse cx="80" cy="26" rx="54" ry="12" fill="#5c3d2e"/>
+    <path d="M28 36 L40 101 Q42 110 52 110 L108 110 Q118 110 120 101 L132 36 Z" fill="${potMain}"/>
+    <path d="M112 36 L104 110 L108 110 Q118 110 120 101 L132 36 Z" fill="${potShadow}" opacity=".35"/>
+    <path d="M40 46 L46 96" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".25"/>
+    <rect x="20" y="22" width="120" height="20" rx="10" fill="${potRim}"/>
+    ${extra}${face}`;
+}
+
+function getSpeechForPlant(p, mode) {
+  const short = p.name.split(' (')[0];
+  const isDesert = p.category === 'kaktus_sukulent' || p.water_interval >= 14;
+  if (mode === 'happy') {
+    return `✨ Harika! ${short} sulandı — ${p.water_interval} gün boyunca suya gerek yok 😎`;
+  }
+  if (mode === 'over') {
+    if (isDesert) return `🌊 Dur! Ben ${short}, akvaryum değilim! ${p.water_interval} günde bir su yeter 😵‍💫`;
+    return `🌊 GLUK GLUK! Çok su verdin, köklerim çürüyebilir — birkaç gün bekle! 😵‍💫`;
+  }
+  if (activeKey === 'orchid' || activeKey === 'mini_orchid') {
+    return `🥺 Köklerim gümüşleşti! Daldırma zamanı geldi 💧`;
+  }
+  if (activeKey === 'kesme_buket') {
+    return `🥺 Vazo suyum eskidi! Suyu tazeleyip saplarımı keser misin? 💐`;
+  }
+  return `🥺 ${p.water_interval} gün doldu! Bir yudum su yok mu? 💧`;
+}
+
+function updateSim() {
+  const p = PLANTS[activeKey] || PLANTS.monstera;
+  const stage = document.getElementById('demo-stage');
+  stage.className = 'stage ' + (curMode === 'happy' ? 'm-happy' : curMode === 'over' ? 'm-over' : 'm-thirsty');
+  document.getElementById('demo-aura').style.borderColor =
+    curMode === 'happy' ? '#2d9e56' : curMode === 'over' ? '#f97316' : '#0ea5e9';
+  document.getElementById('demo-crown').textContent = p.emoji;
+  document.getElementById('demo-svg').innerHTML = getMoodSVG(curMode);
+  document.getElementById('sim-plant-name').textContent = p.name;
+  document.getElementById('sc-water').textContent = `${p.water_interval} günde bir`;
+  document.getElementById('sc-light').textContent = p.light || 'Parlak dolaylı ışık';
+  document.getElementById('sc-fert').textContent = p.fertilizer || '30 günde bir · Dengeli bitki besini';
+  setSpeech(getSpeechForPlant(p, curMode));
+
+  document.getElementById('btn-thirsty').className = 'demo-btn' + (curMode === 'thirsty' ? ' active-thirsty' : '');
+  document.getElementById('btn-happy').className   = 'demo-btn btn-water-demo';
+  document.getElementById('btn-over').className    = 'demo-btn' + (curMode === 'over' ? ' active-over' : '');
+}
+
+function setDemoMode(mode) {
+  curMode = mode;
+  updateSim();
+  if (mode === 'happy') burstConfetti();
+}
+
+function setSpeech(txt) {
+  const s = document.getElementById('demo-speech');
+  s.textContent = txt;
+  s.style.animation = 'none';
+  void s.offsetWidth;
+  s.style.animation = 'pop .3s ease';
+}
+
+function pokeDemo() {
+  const el = document.getElementById('demo-inner');
+  el.classList.remove('poke');
+  void el.offsetWidth;
+  el.classList.add('poke');
+  const p = PLANTS[activeKey] || PLANTS.monstera;
+  if (curMode === 'happy') setSpeech(`💚 Çok iyi bakıyorsun! ${p.water_interval} gün keyfim yerinde!`);
+  else if (curMode === 'over') setSpeech(`🫧 Dokunma midem bulanıyor, biraz kurumamı bekle!`);
+  else setSpeech(`😢 Okşamakla doymuyorum, mavi "Şimdi Sula!" butonuna bas!`);
+}
+
+function toggleFaq(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+
+function burstConfetti() {
+  const wrap = document.getElementById('confetti');
+  const cols = ['#2d9e56','#facc15','#0ea5e9','#f472b6','#a855f7'];
+  for (let i = 0; i < 22; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'cp';
+      p.style.cssText = `left:${15+Math.random()*70}%;top:22%;background:${cols[i%cols.length]};border-radius:${i%2?'50%':'2px'}`;
+      wrap.appendChild(p);
+      setTimeout(() => p.remove(), 1400);
+    }, i * 20);
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+async function sharePage() {
+  const url = `${location.origin}/nfc/bitki/tanitim`;
+  const text = '🌿 Saksıya dikilen 3D baskı Yaprak NFC ile bitkilerin artık konuşuyor! 300 bitkiye özel sulama ve gübre takvimi var, şuna bir bak:';
+  if (navigator.share) {
+    try { await navigator.share({ title: '🌿 Yaprak NFC Bitki — Pozitron Market', text, url }); return; } catch(e) {}
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('📋 Tanıtım linki kopyalandı!');
+  } catch(e) {
+    showToast(url);
+  }
+}
+
+renderChips();
+updateSim();
+loadAllPlants();
+</script>
+</body>
+</html>

@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>🌿 Bitki Bakım</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* ── RESET ─────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow-x:hidden;overscroll-behavior:none}
+body{font-family:'Nunito',system-ui,sans-serif;background:#f4faf6;color:#1a2e21;min-height:100vh}
+
+/* ── TOKENS ────────────────────────── */
+:root{
+  --g1:#1e7a40;--g2:#2d9e56;--g3:#5fcc82;
+  --yellow:#f9c846;--blue:#4aa8f0;--red:#e05c5c;
+  --card:#fff;--bg:#f4faf6;--muted:#7a9a84;--border:#dff0e5;
+  --r:22px;--sh:0 6px 28px rgba(0,0,0,.09);
+}
+
+/* ── SCREENS ───────────────────────── */
+.screen{display:none;min-height:100vh;flex-direction:column;animation:fadeIn .35s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ── LOADING ───────────────────────── */
+#s-loading{background:linear-gradient(160deg,#0d3d20,#1e7a40);align-items:center;justify-content:center;gap:16px}
+.ld-leaf{font-size:3.5rem;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-txt{color:#fff;font-size:1rem;font-weight:700;opacity:.8}
+
+/* ── ERROR ─────────────────────────── */
+#s-error{background:linear-gradient(160deg,#2a0d0d,#7a2020);align-items:center;justify-content:center;padding:32px;text-align:center;gap:16px}
+.err-emoji{font-size:3rem}
+.err-title{color:#fff;font-size:1.3rem;font-weight:900}
+.err-msg{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.5;max-width:300px}
+.err-btn{margin-top:8px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);color:#fff;padding:12px 28px;border-radius:50px;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+
+/* ── WELCOME ───────────────────────── */
+#s-welcome{background:linear-gradient(160deg,#0d3d20 0%,#1e7a40 55%,#2bac59 100%);align-items:center;justify-content:center;padding:40px 28px;text-align:center;gap:12px;position:relative;overflow:hidden}
+.welcome-leaves{position:absolute;inset:0;pointer-events:none}
+.welcome-leaf{position:absolute;font-size:2.2rem;opacity:.12;animation:wfloat 7s ease-in-out infinite}
+@keyframes wfloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.wlc-logo{font-size:5rem;position:relative;z-index:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.3));animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wlc-badge{position:relative;z-index:1;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:50px;padding:5px 18px;font-size:.8rem;font-weight:800;letter-spacing:.5px}
+.wlc-h1{position:relative;z-index:1;color:#fff;font-size:2rem;font-weight:900;line-height:1.2}
+.wlc-sub{position:relative;z-index:1;color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.5;max-width:280px}
+.wlc-btn{position:relative;z-index:1;margin-top:10px;background:linear-gradient(135deg,var(--yellow),#f4a01a);color:#1a2e21;padding:18px 48px;border-radius:50px;border:none;font-family:inherit;font-size:1.1rem;font-weight:900;cursor:pointer;box-shadow:0 8px 28px rgba(249,200,70,.4);transition:transform .2s,box-shadow .2s,opacity .2s;display:flex;align-items:center;gap:8px}
+.wlc-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(249,200,70,.55)}
+.wlc-btn.locked{opacity:.58;box-shadow:none}
+.wlc-legal{position:relative;z-index:1;margin-top:14px;max-width:330px;width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(8px);border-radius:16px;padding:11px 14px;text-align:left;display:flex;align-items:flex-start;gap:10px;transition:transform .2s,border-color .2s}
+.wlc-legal.shake{animation:lshake .36s ease;border-color:#fde047}
+@keyframes lshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wlc-legal input[type=checkbox]{width:19px;height:19px;margin-top:2px;accent-color:#facc15;flex-shrink:0;cursor:pointer}
+.wlc-legal label{font-size:.77rem;line-height:1.42;color:rgba(255,255,255,.88);font-weight:700;cursor:pointer}
+.wlc-legal a{color:#fef08a;text-decoration:underline;font-weight:800}
+.legal-scroll{max-height:54vh;overflow-y:auto;text-align:left;background:#f7fbf8;border:1px solid #dceee2;border-radius:16px;padding:14px 15px;margin-bottom:16px;font-size:.79rem;line-height:1.55;color:#2f4739}
+.legal-scroll h4{font-size:.83rem;font-weight:900;color:#14532d;margin:12px 0 4px}
+.legal-scroll h4:first-child{margin-top:0}
+.legal-scroll p{margin-bottom:6px;font-weight:600}
+.dash-legal-foot{text-align:center;margin:8px 20px 10px;font-size:.72rem;color:#7a9a84;font-weight:700}
+.dash-legal-foot a{color:#5d8169;text-decoration:underline;cursor:pointer}
+.sup-field{width:100%;padding:11px 14px;border-radius:14px;border:1.5px solid var(--border);background:#f8fcf9;font-family:inherit;font-size:.86rem;font-weight:700;color:#1a2e21;outline:none;margin-bottom:9px}
+.sup-field:focus{border-color:var(--g2);background:#fff}
+.sup-ta{min-height:92px;resize:vertical;line-height:1.45}
+.sup-mailto{display:inline-block;margin-top:8px;font-size:.74rem;color:#6c8b76;font-weight:700;text-decoration:underline}
+
+/* ── PLANT PICKER ──────────────────── */
+#s-pick{background:#f4faf6;flex-direction:column}
+.pick-header{background:linear-gradient(135deg,var(--g1),var(--g2));padding:44px 24px 28px;position:relative;overflow:hidden}
+.pick-header-bg{position:absolute;inset:0;font-size:4rem;opacity:.07;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;pointer-events:none}
+.pick-top-row{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;margin-bottom:8px}
+.pick-back-btn{display:none;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);color:#fff;padding:6px 14px;border-radius:50px;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
+.pick-back-btn.show{display:inline-flex;align-items:center;gap:4px}
+.pick-h1{color:#fff;font-size:1.5rem;font-weight:900;position:relative}
+.pick-sub{color:rgba(255,255,255,.7);font-size:.9rem;margin-top:4px;position:relative}
+.pick-search{margin:16px 24px 0;position:relative}
+.pick-search input{width:100%;padding:13px 20px 13px 46px;border-radius:50px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:.95rem;outline:none;color:var(--text,#1a2e21)}
+.pick-search::before{content:'🔍';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:.9rem}
+.cat-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 24px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{flex-shrink:0;padding:8px 14px;border-radius:50px;border:2px solid var(--border);background:#fff;color:#3d5a47;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px}
+.cat-tab.active{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:var(--g2);color:#fff;box-shadow:0 4px 12px rgba(30,122,64,.25)}
+.cat-count{font-size:.7rem;opacity:.75;font-weight:700}
+.pick-meta{padding:10px 24px 0;font-size:.78rem;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.empty-grid{grid-column:1 / -1;text-align:center;padding:36px 16px;color:var(--muted);font-weight:700;font-size:.92rem}
+.nickname-section{padding:16px 24px 0}
+.nickname-label{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:8px}
+.nickname-field{width:100%;padding:13px 20px;border-radius:50px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:1rem;font-weight:700;outline:none;color:#1a2e21;transition:border-color .2s}
+.nickname-field:focus{border-color:var(--g2)}
+.lw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.lw-opt{padding:12px 10px;border-radius:16px;border:2px solid var(--border);background:#f7fcf9;color:#1b3b28;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;transition:all .16s}
+.lw-opt:hover,.lw-opt:active{border-color:#0ea5e9;background:#e0f2fe;color:#0369a1;transform:scale(.98)}
+.lw-opt.primary{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#0ea5e9;color:#fff;box-shadow:0 4px 14px rgba(14,165,233,.28)}
+.lw-custom-row{display:flex;gap:8px;margin-bottom:10px}
+.lw-date-input{flex:1;padding:10px 14px;border-radius:14px;border:2px solid #bae6fd;background:#fff;font-family:inherit;font-size:.86rem;font-weight:700;color:#1a2e21;outline:none}
+.lw-date-go{padding:10px 16px;border-radius:14px;border:none;background:#0ea5e9;color:#fff;font-family:inherit;font-size:.84rem;font-weight:900;cursor:pointer}
+.plant-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px 100px;overflow-y:auto}
+.pcard{background:#fff;border:2.5px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.pcard::after{content:'';position:absolute;inset:0;background:rgba(45,158,86,0);transition:background .22s}
+.pcard.sel{border-color:var(--g2);background:linear-gradient(145deg,#e8f8ef,#f4faf6);box-shadow:0 0 0 3px rgba(45,158,86,.2)}
+.pcard.sel::after{background:transparent}
+.pcard.sel .pcheck{opacity:1;transform:scale(1)}
+.pcheck{position:absolute;top:10px;right:10px;width:22px;height:22px;background:var(--g2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:900;opacity:0;transform:scale(0.4);transition:all .22s}
+.pem{font-size:2.6rem;display:block;margin-bottom:8px}
+.pname{font-weight:900;font-size:.88rem;color:#1a2e21;line-height:1.2}
+.pwater{font-size:.75rem;color:var(--muted);margin-top:5px;font-weight:600}
+.pick-cta{position:fixed;bottom:0;left:0;right:0;padding:14px 24px 28px;background:linear-gradient(to top,rgba(244,250,246,1) 65%,rgba(244,250,246,0))}
+.pick-btn{width:100%;padding:17px;border-radius:50px;border:none;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-family:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(30,122,64,.3);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pick-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pick-btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(30,122,64,.4)}
+
+/* ── DASHBOARD ─────────────────────── */
+#s-dash{flex-direction:column;background:#f4faf6;padding-bottom:126px}
+
+/* Top bar */
+.dash-topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0;position:relative;z-index:3;gap:10px}
+.share-promo-btn{background:linear-gradient(135deg,#ffffff,#e8f8ef);backdrop-filter:blur(10px);border:1.5px solid rgba(30,122,64,.22);color:#14532d;border-radius:50px;padding:7px 14px;font-family:inherit;font-size:.78rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(30,122,64,.12);transition:transform .18s,box-shadow .18s}
+.share-promo-btn:active{transform:scale(.95)}
+.change-plant-btn{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1.5px solid rgba(26,46,33,.1);color:#1a2e21;border-radius:50px;padding:7px 14px;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 12px rgba(0,0,0,.06);transition:transform .18s,background .18s}
+.change-plant-btn:active{transform:scale(.95)}
+
+/* Mood hero */
+.mood-hero{padding:0 20px 26px;text-align:center;position:relative;overflow:hidden;border-radius:0 0 34px 34px}
+.mood-bg-blobs{position:absolute;inset:0;pointer-events:none}
+.mood-blob{position:absolute;border-radius:50%;filter:blur(42px);opacity:.22}
+
+/* Speech bubble */
+.speech-wrap{position:relative;z-index:2;margin:14px auto 6px;max-width:320px}
+.speech-bubble{display:inline-block;background:#fff;color:#1a2e21;padding:11px 18px;border-radius:20px;font-size:.92rem;font-weight:800;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.09);position:relative;border:2px solid rgba(0,0,0,.04);animation:bubblePop .35s cubic-bezier(.34,1.56,.64,1)}
+.speech-bubble::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #fff}
+@keyframes bubblePop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Big Interactive Plant Mascot */
+.mascot-stage{position:relative;z-index:2;width:236px;height:228px;margin:8px auto 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;user-select:none}
+.mascot-aura{position:absolute;width:196px;height:196px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-48%);border:3.5px solid transparent;background:rgba(255,255,255,.52);box-shadow:0 12px 40px rgba(0,0,0,.06);animation:mood-pulse 2.6s ease-in-out infinite}
+@keyframes mood-pulse{0%,100%{transform:translate(-50%,-48%) scale(1);opacity:.75}50%{transform:translate(-50%,-48%) scale(1.06);opacity:1}}
+.mascot-ambient{position:absolute;inset:0;pointer-events:none;z-index:4}
+.amb-item{position:absolute;font-size:1.35rem;animation:ambFloat 3.2s ease-in-out infinite}
+@keyframes ambFloat{0%,100%{transform:translateY(0) scale(1);opacity:.85}50%{transform:translateY(-10px) scale(1.12);opacity:1}}
+.mascot-body{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.mascot-body.poke{animation:pokeSquish .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pokeSquish{0%{transform:scale(1)}30%{transform:scale(1.12,.88)}65%{transform:scale(.94,1.08)}100%{transform:scale(1)}}
+.mascot-crown{font-size:5.4rem;line-height:1;margin-bottom:-24px;position:relative;z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.16));transition:transform .5s ease}
+.mascot-pot-svg{width:154px;height:112px;position:relative;z-index:3;filter:drop-shadow(0 10px 18px rgba(0,0,0,.14))}
+.mascot-tap-hint{font-size:.7rem;font-weight:800;color:var(--muted);opacity:.7;margin-top:2px;position:relative;z-index:2}
+
+/* Mood-specific mascot motion */
+.mood-happy .mascot-body{animation:happyBounce 2.8s ease-in-out infinite}
+@keyframes happyBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.02)}}
+.mood-okay .mascot-crown{animation:gentleSway 3.4s ease-in-out infinite}
+@keyframes gentleSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.mood-thirsty .mascot-crown{transform:rotate(-10deg) translateY(5px);filter:saturate(.78) drop-shadow(0 6px 10px rgba(0,0,0,.14))}
+.mood-thirsty .mascot-body{animation:thirstyDroop 2.4s ease-in-out infinite}
+@keyframes thirstyDroop{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.mood-dying .mascot-crown{transform:rotate(-18deg) translateY(9px);filter:saturate(.5) drop-shadow(0 5px 8px rgba(0,0,0,.14))}
+.mood-dying .mascot-body{animation:dyingShiver .65s ease-in-out infinite}
+@keyframes dyingShiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5px)}75%{transform:translateX(2.5px)}}
+.mood-overwatered .mascot-body{animation:wobble 2s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-4px)}}
+
+.mood-title{font-size:1.7rem;font-weight:900;line-height:1.15;margin-top:4px;position:relative;z-index:2}
+.mood-species{font-size:.82rem;font-weight:800;color:var(--muted);margin-top:2px;position:relative;z-index:2}
+.mood-last{margin-top:10px;font-size:.82rem;color:#3d5a47;font-weight:800;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:50px;padding:6px 16px;display:inline-block;position:relative;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+
+/* Hydration meter */
+.hydration-box{max-width:340px;margin:14px auto 0;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-radius:18px;padding:11px 15px;position:relative;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.hyd-top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:800;margin-bottom:7px;color:#355240}
+.hyd-track{height:11px;border-radius:50px;background:rgba(0,0,0,.08);overflow:hidden;position:relative}
+.hyd-fill{height:100%;border-radius:50px;transition:width .6s cubic-bezier(.34,1.56,.64,1),background .4s}
+
+/* Floating poke reaction */
+.poke-float{position:fixed;pointer-events:none;z-index:9999;font-size:1.7rem;animation:pokeRise .95s ease-out forwards}
+@keyframes pokeRise{0%{opacity:1;transform:translate(-50%,0) scale(.7)}40%{opacity:1;transform:translate(-50%,-36px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-82px) scale(.9)}}
+
+/* Stats row */
+.stats-row{display:flex;gap:10px;padding:0 24px;margin-top:4px}
+.stat-box{flex:1;background:#fff;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:var(--sh)}
+.stat-val{font-size:1.4rem;font-weight:900;line-height:1}
+.stat-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-top:4px}
+
+/* Section */
+.sec{padding:20px 24px 0}
+.sec-title{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+
+/* 7-day timeline */
+.timeline-wrap{padding:16px 20px}
+.tl-days{display:flex;gap:6px}
+.tl-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.tl-day-label{font-size:.68rem;font-weight:800;color:var(--muted)}
+.tl-day-label.today{color:var(--g2)}
+.tl-dot-stack{display:flex;flex-direction:column;gap:3px;align-items:center;min-height:28px;justify-content:flex-end}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;border:2px solid var(--border);background:#fff;transition:all .3s}
+.tl-dot.water{background:linear-gradient(135deg,#4aa8f0,#67c4f5);border-color:#4aa8f0;color:#fff}
+.tl-dot.fertilize{background:linear-gradient(135deg,#5fcc82,#3fa85a);border-color:#3fa85a;color:#fff}
+.tl-dot.other{background:linear-gradient(135deg,#c8a86b,#e0b87a);border-color:#c8a86b;color:#fff}
+.tl-day.today-col .tl-dot-stack .tl-dot:not(.water):not(.fertilize):not(.other){background:#f4faf6;border-style:dashed}
+.tl-today-line{width:100%;height:3px;border-radius:3px;background:var(--g2);margin-top:2px;opacity:0}
+.tl-day.today-col .tl-today-line{opacity:1}
+.tl-day-num{font-size:.72rem;font-weight:800;color:#1a2e21;width:28px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:50px}
+.tl-day.today-col .tl-day-num{background:var(--g2);color:#fff}
+
+/* Task list */
+.task-item{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid var(--border)}
+.task-item:last-child{border-bottom:none}
+.task-left{position:relative}
+.task-icon-wrap{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.task-urgency{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.task-body{flex:1}
+.task-name{font-weight:800;font-size:.93rem}
+.task-desc{font-size:.78rem;color:var(--muted);margin-top:2px;font-weight:600}
+.task-btn{padding:8px 16px;border-radius:50px;border:none;font-family:inherit;font-weight:800;font-size:.78rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+
+/* Water button (bottom fixed — animated aqua liquid style) */
+.water-cta{position:fixed;bottom:0;left:0;right:0;padding:12px 24px 28px;background:linear-gradient(to top,#f4faf6 60%,rgba(244,250,246,0));z-index:50}
+.water-main-btn{width:100%;padding:19px 22px;border-radius:50px;border:2px solid rgba(255,255,255,.35);font-family:inherit;font-size:1.08rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s;color:#fff;isolation:isolate}
+.water-main-btn > .wb-content{position:relative;z-index:3;display:inline-flex;align-items:center;gap:9px;text-shadow:0 1px 6px rgba(0,40,80,.28)}
+.water-main-btn #water-icon{display:inline-block;font-size:1.3rem;animation:dropBob 2s ease-in-out infinite}
+@keyframes dropBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3.5px) scale(1.12)}}
+
+/* Shimmering liquid wave layers inside button */
+.wb-wave,.wb-wave2{position:absolute;left:-50%;width:200%;height:200%;border-radius:42%;pointer-events:none;z-index:1}
+.wb-wave{top:46%;background:rgba(255,255,255,.16);animation:waveSpin 6.5s linear infinite}
+.wb-wave2{top:54%;background:rgba(186,230,253,.18);border-radius:38%;animation:waveSpin 9.5s linear infinite reverse}
+@keyframes waveSpin{0%{transform:translateX(0) rotate(0deg)}100%{transform:translateX(0) rotate(360deg)}}
+
+/* Rising mini water bubbles inside button */
+.wb-bubbles{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.wb-bubbles span{position:absolute;bottom:-12px;border-radius:50%;background:rgba(255,255,255,.38);animation:btnBubble 3.2s ease-in infinite}
+.wb-bubbles span:nth-child(1){left:14%;width:9px;height:9px;animation-delay:0s;animation-duration:2.8s}
+.wb-bubbles span:nth-child(2){left:34%;width:6px;height:6px;animation-delay:.9s;animation-duration:3.4s}
+.wb-bubbles span:nth-child(3){left:68%;width:10px;height:10px;animation-delay:1.5s;animation-duration:2.9s}
+.wb-bubbles span:nth-child(4){left:84%;width:7px;height:7px;animation-delay:.4s;animation-duration:3.6s}
+@keyframes btnBubble{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:.85}100%{transform:translateY(-76px) scale(1.15);opacity:0}}
+
+/* Glossy water light sweep */
+.water-main-btn::after{content:'';position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);animation:waterSheen 3.8s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes waterSheen{0%,55%{left:-80%}100%{left:140%}}
+
+.water-main-btn:active{transform:scale(.97)}
+.water-main-btn.chill{background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 52%,#38bdf8 100%);box-shadow:0 8px 26px rgba(14,165,233,.36)}
+.water-main-btn.happy{background:linear-gradient(135deg,#0369a1 0%,#0ea5e9 50%,#22d3ee 100%);box-shadow:0 10px 30px rgba(14,165,233,.45)}
+.water-main-btn.urgent{background:linear-gradient(135deg,#1d4ed8 0%,#0284c7 48%,#06b6d4 100%);box-shadow:0 10px 32px rgba(2,132,199,.52);animation:urgentPulse 1.7s ease-in-out infinite}
+.water-main-btn.urgent .wb-wave{animation-duration:3.6s}
+.water-main-btn.warn{background:linear-gradient(135deg,#d9531e,#f58220);box-shadow:0 8px 28px rgba(234,88,12,.38)}
+@keyframes urgentPulse{0%,100%{box-shadow:0 10px 30px rgba(14,165,233,.48);transform:translateY(0)}50%{box-shadow:0 14px 40px rgba(6,182,212,.75);transform:translateY(-2px)}}
+.water-main-btn.splash-anim{animation:splash .55s ease}
+@keyframes splash{0%{transform:scale(1)}30%{transform:scale(1.07)}65%{transform:scale(.95)}100%{transform:scale(1)}}
+
+/* Share modal link box */
+.share-link-box{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:16px;padding:12px 14px;font-size:.82rem;font-weight:800;color:#0369a1;word-break:break-all;margin-bottom:16px}
+
+/* Mood themes */
+.mood-happy .mascot-aura{border-color:var(--g2)}
+.mood-okay .mascot-aura{border-color:var(--yellow)}
+.mood-thirsty .mascot-aura{border-color:#4aa8f0;animation-duration:1.4s}
+.mood-dying .mascot-aura{border-color:var(--red);animation-duration:1s}
+.mood-overwatered .mascot-aura{border-color:#f97316;animation-duration:1.1s}
+.mood-happy{background:linear-gradient(165deg,#d8f5e5 0%,#effaf3 60%,#f4faf6 100%)}
+.mood-okay{background:linear-gradient(165deg,#fef3c7 0%,#fefce8 60%,#f4faf6 100%)}
+.mood-thirsty{background:linear-gradient(165deg,#dbeafe 0%,#eff6ff 60%,#f4faf6 100%)}
+.mood-dying{background:linear-gradient(165deg,#fee2e2 0%,#fff1f2 60%,#f4faf6 100%)}
+.mood-overwatered{background:linear-gradient(165deg,#ffedd5 0%,#e0f2fe 65%,#f4faf6 100%)}
+
+/* Overwater warning banner */
+.ow-banner{display:none;margin:0 24px 16px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fb923c;border-radius:var(--r);padding:16px 18px;box-shadow:0 6px 24px rgba(249,115,22,.16);animation:fadeIn .35s ease}
+.ow-banner.show{display:block}
+.ow-banner-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.98rem;color:#9a3412;margin-bottom:6px}
+.ow-banner-text{font-size:.84rem;color:#7c2d12;line-height:1.45;font-weight:600}
+.ow-undo-btn{margin-top:10px;background:#fff;border:1.5px solid #fdba74;color:#c2410c;padding:7px 14px;border-radius:50px;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .2s}
+.ow-undo-btn:hover{background:#ffedd5}
+
+/* Overwater confirmation modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,30,22,.55);backdrop-filter:blur(6px);z-index:10000;display:none;align-items:flex-end;justify-content:center;padding:16px;animation:modalBgIn .2s ease}
+.modal-backdrop.open{display:flex}
+@keyframes modalBgIn{from{opacity:0}to{opacity:1}}
+.modal-sheet{background:#fff;border-radius:28px;padding:28px 24px 24px;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:sheetUp .28s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal-emoji{font-size:3.4rem;margin-bottom:10px;display:block}
+.modal-title{font-size:1.25rem;font-weight:900;color:#9a3412;margin-bottom:8px;line-height:1.25}
+.modal-body{font-size:.9rem;color:#4b5563;line-height:1.5;font-weight:600;margin-bottom:20px}
+.modal-actions{display:flex;flex-direction:column;gap:10px}
+.modal-btn-safe{width:100%;padding:15px;border-radius:50px;border:none;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(30,122,64,.3)}
+.modal-btn-force{width:100%;padding:13px;border-radius:50px;border:2px solid #fed7aa;background:#fff7ed;color:#c2410c;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+
+/* Confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.cp{position:absolute;width:9px;height:9px;border-radius:2px;animation:cfall 1.4s ease-out forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(-10px) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(540deg)}}
+
+/* Toast */
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(30px);background:#1a2e21;color:#fff;padding:11px 24px;border-radius:50px;font-weight:800;font-size:.88rem;z-index:9998;transition:transform .3s,opacity .3s;opacity:0;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Drops particles */
+.drop{position:fixed;pointer-events:none;z-index:9997;font-size:1.4rem;animation:dropfall .9s ease-in forwards}
+@keyframes dropfall{0%{opacity:1;transform:translateY(-30px)}100%{opacity:0;transform:translateY(80px)}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="s-loading" class="screen active">
+  <div class="ld-leaf">🌿</div>
+  <div class="ld-txt">Yükleniyor...</div>
+</div>
+
+<!-- ERROR -->
+<div id="s-error" class="screen">
+  <div class="err-emoji">⚠️</div>
+  <div class="err-title">Bağlantı Hatası</div>
+  <div class="err-msg" id="err-msg">Bitki kataloğu yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.</div>
+  <button class="err-btn" onclick="init()">🔄 Tekrar Dene</button>
+</div>
+
+<!-- WELCOME -->
+<div id="s-welcome" class="screen">
+  <div class="welcome-leaves" id="wleaves"></div>
+  <div class="wlc-logo">🌿</div>
+  <div class="wlc-badge" id="wlc-badge">🌿 NFC Bitki #?</div>
+  <h1 class="wlc-h1">Bitkini Tanıt!</h1>
+  <p class="wlc-sub">Pozitron Bitki Kimliği'nden geldiysen doğru yerdesin. Bitkini seç, bakımını keyifle takip et 🌱</p>
+  <div class="wlc-legal" id="wlc-legal-box">
+    <input type="checkbox" id="legal-check" onchange="syncLegalBtn()">
+    <label for="legal-check">
+      <a href="#" onclick="openLegalModal();return false;">KVKK Aydınlatma Metni</a>, Gizlilik Politikası ve <a href="#" onclick="openLegalModal();return false;">Kullanım Koşulları</a>'nı okudum, kabul ediyorum.
+    </label>
+  </div>
+  <button class="wlc-btn locked" id="wlc-start-btn" onclick="startSetup()">
+    <span>🌱</span><span>Hadi Başlayalım</span>
+  </button>
+</div>
+
+<!-- PLANT PICKER -->
+<div id="s-pick" class="screen">
+  <div class="pick-header">
+    <div class="pick-header-bg" id="pick-bg-anim"></div>
+    <div class="pick-top-row">
+      <div class="pick-h1">🌿 Bitkini Seç</div>
+      <button class="pick-back-btn" id="pick-back-btn" onclick="cancelChangePlant()">← İptal</button>
+    </div>
+    <div class="pick-sub" id="pick-sub-count">Türkiye'deki tüm saksı bitkileri burada!</div>
+  </div>
+  <div class="pick-search">
+    <input type="text" placeholder="Bitki ara... (paşa kılıcı, orkide, fesleğen...)" id="search-input" oninput="applyPlantFilter()">
+  </div>
+  <div class="cat-tabs" id="cat-tabs"></div>
+  <div class="nickname-section">
+    <div class="nickname-label">✨ Bitkine bir isim ver (isteğe bağlı)</div>
+    <input type="text" class="nickname-field" id="nickname-input" placeholder="örn: Monsti, Dikenci, Yeşilim..." maxlength="30">
+  </div>
+  <div class="pick-meta">
+    <span id="pick-shown-count"></span>
+    <span>💧 Doğru sulama aralıkları</span>
+  </div>
+  <div class="plant-grid" id="plant-grid"></div>
+  <div class="pick-cta">
+    <button class="pick-btn" id="pick-btn" disabled onclick="openLastWaterModal()">
+      <span>🌿</span><span id="pick-btn-label">Önce bir bitki seç</span>
+    </button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="s-dash" class="screen">
+
+  <!-- Mood Hero -->
+  <div class="mood-hero" id="mood-hero">
+    <div class="mood-bg-blobs" id="mood-blobs"></div>
+
+    <!-- Top bar: Share Promo + Change Plant -->
+    <div class="dash-topbar">
+      <button class="share-promo-btn" onclick="openShareModal()">🎁 Arkadaşına Paylaş</button>
+      <button class="change-plant-btn" onclick="openChangeModal()">🔄 Bitki Değiştir</button>
+    </div>
+
+    <!-- Playful speech bubble -->
+    <div class="speech-wrap">
+      <div class="speech-bubble" id="mood-speech">Merhaba! 🌱</div>
+    </div>
+
+    <!-- Big Interactive Expressive Mascot -->
+    <div class="mascot-stage" id="mascot-stage" onclick="pokePlant(event)">
+      <div class="mascot-aura" id="mood-ring"></div>
+      <div class="mascot-ambient" id="mascot-ambient"></div>
+      <div class="mascot-body" id="mascot-body">
+        <div class="mascot-crown" id="mood-plant">🌿</div>
+        <svg class="mascot-pot-svg" id="mascot-pot-svg" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+    <div class="mascot-tap-hint">👆 Bitkiye dokun, tepkisini gör!</div>
+
+    <div class="mood-title" id="mood-title">Bitkimiz</div>
+    <div class="mood-species" id="mood-species"></div>
+    <div class="mood-last" id="mood-last"></div>
+
+    <!-- Visual Hydration Meter -->
+    <div class="hydration-box">
+      <div class="hyd-top">
+        <span id="hyd-label">💧 Su Durumu</span>
+        <span id="hyd-pct">%100</span>
+      </div>
+      <div class="hyd-track">
+        <div class="hyd-fill" id="hyd-fill" style="width:100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overwater Warning Banner -->
+  <div class="ow-banner" id="ow-banner">
+    <div class="ow-banner-head"><span>⚠️</span><span>Fazla Sulama Uyarısı!</span></div>
+    <div class="ow-banner-text" id="ow-banner-text"></div>
+    <button class="ow-undo-btn" onclick="undoLastWater()">↩️ Yanlışlıkla bastım, son sulamayı geri al</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-val" id="st-streak">0 🔥</div>
+      <div class="stat-lbl">Seri</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="st-total">0 💧</div>
+      <div class="stat-lbl">Toplam</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="st-next">— gün</div>
+      <div class="stat-lbl">Sonraki</div>
+    </div>
+  </div>
+
+  <!-- 7-day timeline -->
+  <div class="sec">
+    <div class="sec-title">📅 Önümüzdeki 7 Gün</div>
+    <div class="card">
+      <div class="timeline-wrap">
+        <div class="tl-days" id="tl-days"></div>
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+          <span style="font-size:.72rem;font-weight:700;color:var(--muted)">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4aa8f0;vertical-align:middle;margin-right:4px"></span>Sulama
+          </span>
+          <span style="font-size:.72rem;font-weight:700;color:var(--muted)">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#5fcc82;vertical-align:middle;margin-right:4px"></span>Gübre
+          </span>
+          <span style="font-size:.72rem;font-weight:700;color:var(--muted)">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c8a86b;vertical-align:middle;margin-right:4px"></span>Diğer
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Care tasks -->
+  <div class="sec">
+    <div class="sec-title">🗓️ Bakım Görevleri</div>
+    <div class="card" id="task-list"></div>
+  </div>
+
+  <!-- Plant info -->
+  <div class="sec">
+    <div class="sec-title">🌡️ Bilgiler</div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)" id="info-grid"></div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="sec">
+    <div class="sec-title">💡 Bakım İpuçları</div>
+    <div class="card" id="tips-card"></div>
+  </div>
+
+  <!-- Water history mini chart -->
+  <div class="sec">
+    <div class="sec-title">📊 Son 30 Gün</div>
+    <div class="card" style="padding:16px 20px">
+      <div style="display:flex;align-items:flex-end;gap:3px;height:52px" id="history-bars"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px">
+        <span style="font-size:.65rem;color:var(--muted);font-weight:700">30 gün önce</span>
+        <span style="font-size:.65rem;color:var(--muted);font-weight:700">Bugün</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-legal-foot">
+    Pozitron Market · <a onclick="openSupportModal()">Destek</a>
+  </div>
+
+  <!-- Water button (fixed bottom) -->
+  <div class="water-cta">
+    <button class="water-main-btn happy" id="water-btn" onclick="doWater()">
+      <span class="wb-wave"></span>
+      <span class="wb-wave2"></span>
+      <span class="wb-bubbles"><span></span><span></span><span></span><span></span></span>
+      <span class="wb-content">
+        <span id="water-icon">💧</span>
+        <span id="water-label">Suladım!</span>
+      </span>
+    </button>
+  </div>
+</div>
+
+<!-- Overlays -->
+<div id="confetti"></div>
+<div id="toast"></div>
+
+<!-- Share Promo Modal -->
+<div class="modal-backdrop" id="share-modal" onclick="if(event.target===this)closeShareModal()">
+  <div class="modal-sheet">
+    <span class="modal-emoji">🌿🎁</span>
+    <div class="modal-title" style="color:#14532d">Arkadaşına Pozitron Bitki Kimliği'ni Göster!</div>
+    <div class="modal-body">
+      Kendi bitkinin özel paneli sende gizli kalır — arkadaşınla paylaşacağın bu link onu yeni <b>Pozitron Bitki Kimliği Tanıtım Sayfasına</b> götürür!
+    </div>
+    <div class="share-link-box" id="share-link-preview">pozitronmarket.com/nfc/bitki/tanitim</div>
+    <div class="modal-actions">
+      <button class="modal-btn-safe" onclick="sharePromoNative()">📤 Arkadaşına Gönder</button>
+      <button class="modal-btn-force" style="border-color:#bae6fd;background:#f0f9ff;color:#0369a1" onclick="copyPromoLink()">📋 Tanıtım Linkini Kopyala</button>
+      <a id="share-preview-link" href="/nfc/bitki/tanitim" style="display:block;padding:10px;font-size:.84rem;font-weight:800;color:#4b6b57;text-decoration:none">👀 Tanıtım sayfasını önizle →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Change Plant Confirmation Modal -->
+<div class="modal-backdrop" id="change-modal" onclick="if(event.target===this)closeChangeModal()">
+  <div class="modal-sheet">
+    <span class="modal-emoji">🪴🔄</span>
+    <div class="modal-title" style="color:#1a5c33">Başka bitkiye mi takıyorsun?</div>
+    <div class="modal-body">
+      Bu yaprak NFC'yi çıkarıp farklı bir bitkiye takabilirsin! Yeni bitkiyi seçtiğinde sulama geçmişi o yeni bitki için temizden başlar — NFC linkin aynı kalır.
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-safe" onclick="confirmChangePlant()">🌱 Evet, yeni bitki seç</button>
+      <button class="modal-btn-force" style="border-color:var(--border);background:#f4faf6;color:#3d5a47" onclick="closeChangeModal()">Vazgeç</button>
+    </div>
+  </div>
+</div>
+
+<!-- Last Watered Setup Modal (asks right after picking plant!) -->
+<div class="modal-backdrop" id="lastwater-modal" onclick="if(event.target===this)closeLastWaterModal()">
+  <div class="modal-sheet">
+    <span class="modal-emoji" id="lw-modal-emoji">💧</span>
+    <div class="modal-title" style="color:#0c4a6e">En son ne zaman suladın?</div>
+    <div class="modal-body" id="lw-modal-sub">Bitkin zaten sulandıysa sulama takvimini ona göre doğru başlatalım!</div>
+    <div class="lw-grid">
+      <button type="button" class="lw-opt primary" onclick="finishSetupWithWater(0)">💧 Bugün suladım</button>
+      <button type="button" class="lw-opt" onclick="finishSetupWithWater(1)">📅 Dün suladım</button>
+      <button type="button" class="lw-opt" onclick="finishSetupWithWater(2)">2 gün önce</button>
+      <button type="button" class="lw-opt" onclick="finishSetupWithWater(3)">3 gün önce</button>
+      <button type="button" class="lw-opt" onclick="finishSetupWithWater(5)">5 gün önce</button>
+      <button type="button" class="lw-opt" onclick="finishSetupWithWater(7)">1 hafta önce</button>
+    </div>
+    <div class="lw-custom-row">
+      <input type="date" class="lw-date-input" id="lw-date-input">
+      <button type="button" class="lw-date-go" onclick="finishSetupWithCustomDate()">Tarihi Seç</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-force" style="border-color:var(--border);background:#f4faf6;color:#355641" onclick="finishSetupWithWater(null)">🤷 Hatırlamıyorum / Henüz sulamadım</button>
+    </div>
+  </div>
+</div>
+
+<!-- KVKK & Legal Modal -->
+<div class="modal-backdrop" id="legal-modal" onclick="if(event.target===this)closeLegalModal()">
+  <div class="modal-sheet" style="max-width:440px">
+    <div class="modal-title" style="color:#14532d;font-size:1.08rem;margin-bottom:10px">KVKK Aydınlatma Metni ve Kullanım Koşulları</div>
+    <div class="legal-scroll">
+      <h4>1. Veri Sorumlusu (6698 Sayılı KVKK)</h4>
+      <p>Bu uygulama <b>Pozitron Market</b> (pozitronmarket.com) tarafından sunulan Pozitron Bitki Kimliği hizmeti kapsamında işletilmektedir.</p>
+
+      <h4>2. İşlenen Veriler ve Amaç</h4>
+      <p>Hizmetimiz üyelik gerektirmez; ad-soyad, telefon, e-posta veya T.C. kimlik numarası talep edilmez. Yalnızca seçilen bitki türü, isteğe bağlı bitki takma adı, sulama/bakım kayıtları, onay zaman damgası ve 5651 sayılı Kanun kapsamındaki teknik erişim kayıtları (IP/tarih) hizmetin sunulması ve güvenliği amacıyla işlenir.</p>
+
+      <h4>3. Bağlantı Gizliliği ve Takma Ad</h4>
+      <p>Bitki sayfaları arama motorlarına kapalıdır (noindex/nofollow). Ancak ilgili NFC etiketine veya bağlantısına sahip kişiler sayfaya erişebilir; bu nedenle bitki takma adı alanına kişisel veri girilmemelidir.</p>
+
+      <h4>4. Çerezler ve Paylaşım</h4>
+      <p>Reklam veya üçüncü taraf takip çerezi kullanılmaz. Veriler pazarlama amacıyla paylaşılmaz; yalnızca kanuni zorunluluk halinde yetkili mercilere sunulabilir.</p>
+
+      <h4>5. Bakım Önerileri ve Sorumluluk Reddi</h4>
+      <p>Sulama ve gübre takvimleri genel bilgilendirme amaçlıdır. Ortam ışığı, nem, sıcaklık, saksı ve toprak koşullarına göre bitki ihtiyaçları farklılık gösterebilir; olası bitki zararlarından Pozitron Market sorumlu tutulamaz.</p>
+
+      <h4>6. Dijital Hizmet Süresi ve Çalışma Garantisi</h4>
+      <p>Pozitron Bitki Kimliği dijital web takip sistemi, ürünün ilk kurulum ve etkinleştirme tarihinden itibaren asgari 1 (bir) yıl süreyle çalışma garantisi kapsamındadır. 1 (bir) yıllık garanti süresinin ardından Pozitron Market, dijital altyapıyı sürdürme, güncelleme, değiştirme veya web hizmetini sonlandırma hakkını saklı tutar; fiziksel NFC etiketi donanımsal olarak kullanılmaya devam edilebilir.</p>
+
+      <h4>7. KVKK Madde 11 Hakları ve İletişim</h4>
+      <p>6698 sayılı Kanun’un 11. maddesi kapsamındaki bilgi talep etme, düzeltme ve silme başvurularınızı <b>pozitronkurumsal@gmail.com</b> üzerinden iletebilirsiniz.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-safe" onclick="acceptAndCloseLegal()">✓ Okudum, Onaylıyorum</button>
+      <button class="modal-btn-force" style="border-color:var(--border);background:#f4faf6;color:#3d5a47" onclick="closeLegalModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- Discreet Support Modal (emails pozitronkurumsal@gmail.com) -->
+<div class="modal-backdrop" id="support-modal" onclick="if(event.target===this)closeSupportModal()">
+  <div class="modal-sheet" style="max-width:420px">
+    <span class="modal-emoji" style="font-size:2.4rem">💬</span>
+    <div class="modal-title" style="color:#14532d;font-size:1.12rem">Destek & İletişim</div>
+    <div class="modal-body" style="margin-bottom:12px">Bir sorun mu yaşadın veya yeni bir bitki mi önermek istiyorsun? Mesajın doğrudan ekibimize ulaşır.</div>
+    <div style="text-align:left">
+      <select class="sup-field" id="sup-topic">
+        <option value="NFC Okuma / Teknik Sorun">NFC Okuma / Teknik Sorun</option>
+        <option value="Bitki Türü Önerisi">Bitki Türü Önerisi</option>
+        <option value="Sipariş / Ürün Desteği">Sipariş / Ürün Desteği</option>
+        <option value="Diğer">Diğer</option>
+      </select>
+      <input type="text" class="sup-field" id="sup-contact" placeholder="E-posta veya telefonun (geri dönüş için, isteğe bağlı)" maxlength="120">
+      <textarea class="sup-field sup-ta" id="sup-msg" placeholder="Mesajını buraya yaz..." maxlength="2000"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-safe" id="sup-send-btn" onclick="submitSupport()">✉️ Mesajı Gönder</button>
+      <button type="button" class="modal-btn-force" style="border-color:var(--border);background:#f4faf6;color:#3d5a47" onclick="closeSupportModal()">Kapat</button>
+    </div>
+    <a class="sup-mailto" id="sup-mailto-link" href="mailto:pozitronkurumsal@gmail.com?subject=Pozitron%20Bitki%20Kimli%C4%9Fi%20Destek">veya doğrudan e-posta gönder: pozitronkurumsal@gmail.com</a>
+  </div>
+</div>
+
+<!-- Overwatering Confirmation Modal -->
+<div class="modal-backdrop" id="ow-modal" onclick="if(event.target===this)closeOverwaterModal(false)">
+  <div class="modal-sheet">
+    <span class="modal-emoji" id="ow-modal-emoji">🫧</span>
+    <div class="modal-title" id="ow-modal-title">Dur! Şu an suya gerek yok!</div>
+    <div class="modal-body" id="ow-modal-body"></div>
+    <div class="modal-actions">
+      <button class="modal-btn-safe" onclick="closeOverwaterModal(true)">Tamam, sulamıyorum 😅</button>
+      <button class="modal-btn-force" onclick="confirmForceWater()">Yine de suladım 💧</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   GLOBALS
+═══════════════════════════════════════ */
+const BASE       = '/nfc/bitki';
+const urlParams  = new URLSearchParams(location.search);
+const pathParts  = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+const lastPart   = pathParts[pathParts.length - 1] || '';
+const PLANT_ID   = (
+  urlParams.get('id') ||
+  (lastPart && !['app', 'app.html', 'bitki', 'index', 'index.html'].includes(lastPart) ? lastPart : '')
+).replace(/[^a-zA-Z0-9_-]/g, '');
+if (!PLANT_ID) {
+  location.replace(BASE + '/');
+} else if (urlParams.has('id') && history.replaceState) {
+  try { history.replaceState(null, '', `${BASE}/${encodeURIComponent(PLANT_ID)}`); } catch (e) {}
+}
+let   STATE      = {};
+let   selectedKey= null;
+let   CATALOG    = {};
+let   CATEGORIES = [];
+let   activeCat  = 'all';
+
+/* ═══════════════════════════════════════
+   STATIC LOCAL STORAGE ADAPTER (GitHub Pages)
+═══════════════════════════════════════ */
+const STORAGE_KEY = `pozitron_nfc_bitki_v1_${PLANT_ID}`;
+let _catalogCache = null;
+
+function _nowIso() {
+  return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+function _trDateParts(dateObj) {
+  const trMs = dateObj.getTime() + 3 * 3600 * 1000;
+  const d = new Date(trMs);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
+}
+
+function _calendarDaysSince(isoStr) {
+  if (!isoStr) return null;
+  const last = new Date(isoStr);
+  if (isNaN(last.getTime())) return null;
+  const nowP = _trDateParts(new Date());
+  const lastP = _trDateParts(last);
+  const nowUtc = Date.UTC(nowP.y, nowP.m, nowP.d);
+  const lastUtc = Date.UTC(lastP.y, lastP.m, lastP.d);
+  return Math.max(0, Math.round((nowUtc - lastUtc) / 86400000));
+}
+
+function _daysUntil(lastDoneIso, intervalDays) {
+  if (!lastDoneIso) return 0;
+  const elapsed = _calendarDaysSince(lastDoneIso);
+  if (elapsed === null) return 0;
+  return Math.max(intervalDays - elapsed, 0);
+}
+
+function _isoFromSetupWatering(daysAgo, dateStr) {
+  const nowP = _trDateParts(new Date());
+  const todayUtc = Date.UTC(nowP.y, nowP.m, nowP.d);
+  let targetUtc = null;
+
+  if (dateStr) {
+    const m = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+      const candidate = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (candidate <= todayUtc) targetUtc = candidate;
+    }
+  } else if (daysAgo !== null && daysAgo !== undefined && String(daysAgo) !== '') {
+    const n = parseInt(daysAgo, 10);
+    if (!isNaN(n) && n >= 0 && n <= 365) {
+      targetUtc = todayUtc - n * 86400000;
+    }
+  }
+
+  if (targetUtc === null) return null;
+  if (targetUtc === todayUtc) return _nowIso();
+  // TR 12:00 noon = 09:00 UTC
+  return new Date(targetUtc + 9 * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+async function loadCatalogData() {
+  if (_catalogCache) return _catalogCache;
+  const res = await fetch(`${BASE}/catalog.json`, { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  _catalogCache = await res.json();
+  return _catalogCache;
+}
+
+function _readRecord() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    plant_id: PLANT_ID,
+    plant_key: null,
+    plant_name: null,
+    nickname: null,
+    setup_done: false,
+    legal_accepted_at: null,
+    schedule: [],
+    waterings: []
+  };
+}
+
+function _writeRecord(rec) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(rec));
+}
+
+async function localGetState() {
+  const cat = await loadCatalogData();
+  const rec = _readRecord();
+  const plants = cat.plants || {};
+  const info = (rec.plant_key && plants[rec.plant_key]) ? plants[rec.plant_key] : null;
+  const schedule = (rec.schedule || []).map(item => ({
+    ...item,
+    days_remaining: _daysUntil(item.last_done_at, item.interval_days)
+  }));
+  return {
+    plant_id: PLANT_ID,
+    setup_done: Boolean(rec.setup_done && info),
+    plant_key: rec.plant_key,
+    plant_name: rec.plant_name,
+    nickname: rec.nickname,
+    catalog: !(rec.setup_done && info) ? plants : null,
+    categories: !(rec.setup_done && info) ? (cat.categories || []) : null,
+    info,
+    schedule,
+    waterings: (rec.waterings || []).slice(0, 30)
+  };
+}
+
+async function localSaveSetup(payload) {
+  const cat = await loadCatalogData();
+  const plants = cat.plants || {};
+  const plantKey = payload.plant_key || '';
+  const info = plants[plantKey];
+  if (!info) return { ok: false, error: 'Geçersiz bitki türü' };
+
+  const rec = _readRecord();
+  const nickname = (payload.nickname || '').trim() || null;
+  const initialWaterTs = _isoFromSetupWatering(payload.last_watered_days_ago, payload.last_watered_date);
+  const tasks = Array.isArray(info.tasks) ? info.tasks : [];
+
+  rec.plant_key = plantKey;
+  rec.plant_name = info.name;
+  rec.nickname = nickname;
+  rec.setup_done = true;
+  if (payload.legal_accepted && !rec.legal_accepted_at) {
+    rec.legal_accepted_at = _nowIso();
+  }
+  rec.waterings = initialWaterTs ? [initialWaterTs] : [];
+  rec.schedule = tasks.map(([task, interval], idx) => ({
+    id: idx + 1,
+    plant_id: PLANT_ID,
+    task,
+    interval_days: interval,
+    last_done_at: (initialWaterTs && task === 'Sulama') ? initialWaterTs : null
+  }));
+  _writeRecord(rec);
+  return { ok: true, initial_watered_at: initialWaterTs };
+}
+
+function localRecordWater() {
+  const rec = _readRecord();
+  const ts = _nowIso();
+  rec.waterings = [ts, ...(rec.waterings || [])].slice(0, 30);
+  rec.schedule = (rec.schedule || []).map(item =>
+    item.task === 'Sulama' ? { ...item, last_done_at: ts } : item
+  );
+  _writeRecord(rec);
+  return { ok: true, watered_at: ts };
+}
+
+function localUndoWater() {
+  const rec = _readRecord();
+  if (rec.waterings && rec.waterings.length > 0) {
+    rec.waterings = rec.waterings.slice(1);
+    const prevTs = rec.waterings.length > 0 ? rec.waterings[0] : null;
+    rec.schedule = (rec.schedule || []).map(item =>
+      item.task === 'Sulama' ? { ...item, last_done_at: prevTs } : item
+    );
+    _writeRecord(rec);
+  }
+  return { ok: true };
+}
+
+function localCompleteTask(taskId) {
+  const rec = _readRecord();
+  const ts = _nowIso();
+  rec.schedule = (rec.schedule || []).map(item =>
+    Number(item.id) === Number(taskId) ? { ...item, last_done_at: ts } : item
+  );
+  _writeRecord(rec);
+  return { ok: true };
+}
+
+/* ═══════════════════════════════════════
+   SCREEN ROUTER
+═══════════════════════════════════════ */
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
+  const el = document.getElementById(id);
+  el.style.display = 'flex';
+  requestAnimationFrame(() => el.classList.add('active'));
+  window.scrollTo(0, 0);
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+async function init() {
+  goTo('s-loading');
+  try {
+    STATE = await localGetState();
+    CATALOG = STATE.catalog || {};
+    CATEGORIES = STATE.categories || [];
+
+    if (!STATE.setup_done) {
+      buildWelcome();
+      goTo('s-welcome');
+    } else {
+      buildDashboard();
+      goTo('s-dash');
+    }
+  } catch (e) {
+    document.getElementById('err-msg').innerHTML =
+      `Bitki kataloğu yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.<br><br>` +
+      `<small style="opacity:.6">${e.message}</small>`;
+    goTo('s-error');
+  }
+}
+
+/* ═══════════════════════════════════════
+   WELCOME
+═══════════════════════════════════════ */
+function buildWelcome() {
+  document.getElementById('wlc-badge').textContent = `🌿 NFC Bitki #${PLANT_ID}`;
+  const wrap = document.getElementById('wleaves');
+  wrap.innerHTML = '';
+  ['🌿','🍃','🌱','🪴','🌾','🍀'].forEach((em, i) => {
+    const d = document.createElement('div');
+    d.className = 'welcome-leaf';
+    d.textContent = em;
+    d.style.cssText = `left:${5+Math.random()*90}%;top:${5+Math.random()*90}%;animation-delay:${i*0.8}s;animation-duration:${5+Math.random()*4}s`;
+    wrap.appendChild(d);
+  });
+}
+
+/* ═══════════════════════════════════════
+   PLANT PICKER
+═══════════════════════════════════════ */
+function normTR(s) {
+  return (s || '')
+    .toLowerCase()
+    .replace(/ı/g, 'i')
+    .replace(/İ/g, 'i')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .trim();
+}
+
+function buildPlantPicker() {
+  const entries = Object.entries(CATALOG);
+  const bg = document.getElementById('pick-bg-anim');
+  bg.innerHTML = entries.slice(0, 18).map(([, p]) => p.emoji).join(' ');
+  document.getElementById('pick-sub-count').textContent =
+    `${entries.length} farklı bitki · Doğru sulama takvimiyle`;
+
+  buildCategoryTabs(entries);
+  applyPlantFilter();
+}
+
+function buildCategoryTabs(entries) {
+  const wrap = document.getElementById('cat-tabs');
+  if (!CATEGORIES.length) {
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.innerHTML = CATEGORIES.map(c => {
+    const count = c.key === 'all'
+      ? entries.length
+      : entries.filter(([, p]) => p.category === c.key).length;
+    return `
+      <button class="cat-tab${c.key === activeCat ? ' active' : ''}" onclick="setCategory('${c.key}')">
+        <span>${c.emoji}</span>
+        <span>${c.label}</span>
+        <span class="cat-count">${count}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function setCategory(catKey) {
+  activeCat = catKey;
+  buildCategoryTabs(Object.entries(CATALOG));
+  applyPlantFilter();
+}
+
+function applyPlantFilter() {
+  const q = normTR(document.getElementById('search-input')?.value || '');
+  const entries = Object.entries(CATALOG).filter(([k, p]) => {
+    if (activeCat !== 'all' && p.category !== activeCat) return false;
+    if (!q) return true;
+    const hay = normTR(`${p.name} ${k} ${p.aliases || ''}`);
+    return hay.includes(q);
+  });
+  renderPlantGrid(entries);
+}
+
+function renderPlantGrid(entries) {
+  const grid = document.getElementById('plant-grid');
+  document.getElementById('pick-shown-count').textContent = `${entries.length} bitki listeleniyor`;
+  grid.innerHTML = '';
+  if (!entries.length) {
+    grid.innerHTML = '<div class="empty-grid">🔍 Aradığın bitki bulunamadı.<br>Başka bir isimle veya "Tümü" sekmesinde dene!</div>';
+    return;
+  }
+  entries.forEach(([key, plant]) => {
+    const div = document.createElement('div');
+    div.className = 'pcard' + (key === selectedKey ? ' sel' : '');
+    div.dataset.key = key;
+    div.innerHTML = `
+      <div class="pcheck">✓</div>
+      <span class="pem">${plant.emoji}</span>
+      <div class="pname">${plant.name}</div>
+      <div class="pwater">💧 ${plant.water_interval} günde bir</div>
+    `;
+    div.addEventListener('click', () => pickPlant(key));
+    grid.appendChild(div);
+  });
+}
+
+function pickPlant(key) {
+  selectedKey = key;
+  document.querySelectorAll('.pcard').forEach(c => {
+    c.classList.toggle('sel', c.dataset.key === key);
+  });
+  const plant = CATALOG[key];
+  const btn = document.getElementById('pick-btn');
+  btn.disabled = false;
+  document.getElementById('pick-btn-label').textContent = `${plant.emoji} ${plant.name} Seçildi!`;
+  if (navigator.vibrate) navigator.vibrate(25);
+  // Scroll into view
+  document.querySelector('.pcard.sel')?.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function openLastWaterModal() {
+  if (!selectedKey) return;
+  const plant = CATALOG[selectedKey];
+  document.getElementById('lw-modal-emoji').textContent = (plant?.emoji || '🌿') + '💧';
+  document.getElementById('lw-modal-sub').innerHTML =
+    `<b>${plant?.name || 'Bitkin'}</b> normalde <b>${plant?.water_interval || 7} günde bir</b> sulanır. Zaten sulandıysa takvimi doğru günden başlatalım:`;
+  const inp = document.getElementById('lw-date-input');
+  if (inp) {
+    const today = new Date();
+    const maxStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    inp.max = maxStr;
+    inp.value = maxStr;
+  }
+  document.getElementById('lastwater-modal').classList.add('open');
+}
+
+function closeLastWaterModal() {
+  document.getElementById('lastwater-modal').classList.remove('open');
+}
+
+function finishSetupWithWater(daysAgo) {
+  closeLastWaterModal();
+  doSetup(daysAgo, null);
+}
+
+function finishSetupWithCustomDate() {
+  const dt = document.getElementById('lw-date-input')?.value;
+  if (!dt) {
+    showToast('📆 Lütfen bir tarih seç');
+    return;
+  }
+  closeLastWaterModal();
+  doSetup(null, dt);
+}
+
+function resetLastWaterPicker() {
+  closeLastWaterModal();
+}
+
+/* ═══════════════════════════════════════
+   SETUP SUBMIT
+═══════════════════════════════════════ */
+async function doSetup(daysAgo = null, customDate = null) {
+  if (!selectedKey) return;
+  const btn = document.getElementById('pick-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳</span><span id="pick-btn-label">Kaydediliyor...</span>';
+
+  const nickname = document.getElementById('nickname-input').value.trim();
+  const payload = { plant_key: selectedKey, nickname, legal_accepted: true };
+  if (customDate) {
+    payload.last_watered_date = customDate;
+  } else if (daysAgo !== null && daysAgo !== undefined) {
+    payload.last_watered_days_ago = daysAgo;
+  }
+
+  try {
+    const data = await localSaveSetup(payload);
+    if (data.ok) {
+      launchConfetti(28);
+      showToast('🎉 Bitkin kaydedildi!');
+      setTimeout(async () => {
+        STATE = await localGetState();
+        btn.disabled = true;
+        btn.innerHTML = '<span>🌿</span><span id="pick-btn-label">Önce bir bitki seç</span>';
+        buildDashboard();
+        goTo('s-dash');
+      }, 900);
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = '<span>🌿</span><span id="pick-btn-label">Kaydet</span>';
+      showToast('❌ ' + (data.error || 'Hata — tekrar dene'));
+    }
+  } catch (e) {
+    btn.disabled = false;
+    btn.innerHTML = '<span>🌿</span><span id="pick-btn-label">Kaydet</span>';
+    showToast('❌ Hata — tekrar dene');
+  }
+}
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+function buildDashboard() {
+  const info     = STATE.info || {};
+  const waterings= STATE.waterings || [];
+  const schedule = STATE.schedule  || [];
+  const nickname = STATE.nickname  || STATE.plant_name || 'Bitkim';
+  const interval = info.water_interval || 7;
+
+  /* ── Mood ── */
+  const status = calcWaterStatus(waterings, interval);
+  const { days_elapsed, days_remaining, urgency } = status;
+  applyMood(status, info.emoji || '🌿', nickname, interval);
+
+  /* ── Stats ── */
+  document.getElementById('st-streak').textContent = calcStreak(waterings, interval) + ' 🔥';
+  document.getElementById('st-total').textContent  = waterings.length + ' 💧';
+  document.getElementById('st-next').textContent   = urgency === 'overwatered'
+    ? days_remaining + 'g bekle'
+    : (days_remaining <= 0 ? 'Bugün!' : days_remaining + ' gün');
+
+  /* ── 7-day timeline ── */
+  buildTimeline(schedule, interval, waterings);
+
+  /* ── Task list ── */
+  buildTaskList(schedule);
+
+  /* ── Info grid ── */
+  document.getElementById('info-grid').innerHTML = [
+    ['☀️ Işık', info.light || '—'],
+    ['💧 Sulama', interval + ' günde bir'],
+    ['💦 Nem', info.humidity || '—'],
+    ['🌡️ Sıcaklık', info.temp || '—'],
+  ].map(([k,v]) => `
+    <div style="background:#fff;padding:14px 18px">
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:800;margin-bottom:3px">${k}</div>
+      <div style="font-weight:800;font-size:.9rem">${v}</div>
+    </div>
+  `).join('') + (info.fertilizer ? `
+    <div style="background:#fff;padding:14px 18px;grid-column:1 / -1">
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:800;margin-bottom:3px">🌱 Gübre & Besin</div>
+      <div style="font-weight:800;font-size:.88rem;color:#1e5c34">${info.fertilizer}</div>
+    </div>
+  ` : '');
+
+  /* ── Tips ── */
+  const tips = info.tips || [];
+  document.getElementById('tips-card').innerHTML = tips.length
+    ? tips.map((t,i) => `
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:13px 20px;border-bottom:1px solid var(--border)${i===tips.length-1?';border:none':''}">
+        <span style="font-size:1rem;flex-shrink:0;margin-top:1px">${['💡','🌟','✨','🔑','🎯'][i%5]}</span>
+        <span style="font-size:.88rem;color:#555;line-height:1.45;font-weight:600">${t}</span>
+      </div>`).join('')
+    : '';
+
+  /* ── History bars ── */
+  buildHistoryBars(waterings);
+
+  /* ── Water button ── */
+  updateWaterBtn(urgency);
+}
+
+/* ── Takvim günü yardımcıları (00:00 gece yarısında gün atlar) ── */
+function localDayStart(d) {
+  const x = new Date(d);
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+
+function calendarDaysSince(isoStr, refNow = new Date()) {
+  if (!isoStr) return null;
+  const a = localDayStart(refNow);
+  const b = localDayStart(new Date(isoStr));
+  return Math.max(0, Math.round((a - b) / 86400000));
+}
+
+function taskDaysRemaining(task, refNow = new Date()) {
+  if (!task.last_done_at) return 0;
+  const elapsed = calendarDaysSince(task.last_done_at, refNow);
+  return Math.max(0, task.interval_days - elapsed);
+}
+
+/* ── Mood system ── */
+function calcWaterStatus(waterings, interval) {
+  const windowDays = Math.max(2, Math.floor(interval * 0.6));
+  if (!waterings.length) {
+    return { days_elapsed: null, hours_elapsed: null, days_remaining: 0, urgency: 'thirsty', recentCount: 0, windowDays };
+  }
+  const now  = new Date();
+  const last = new Date(waterings[0]);
+  const hours_elapsed  = Math.max(0, (now - last) / 3600000);
+  const days_elapsed   = calendarDaysSince(waterings[0], now);
+  const days_remaining = interval - days_elapsed;
+
+  // Son windowDays takvim günü içinde kaç kez sulandı?
+  const recentCount = waterings.filter(w => {
+    const diffDays = calendarDaysSince(w, now);
+    return diffDays < windowDays;
+  }).length;
+
+  let urgency;
+  if (recentCount >= 2 && days_elapsed < Math.max(2, Math.floor(interval * 0.5))) {
+    urgency = 'overwatered'; // fazla sulama!
+  } else if (days_elapsed === 0) {
+    urgency = 'happy';       // bugün sulandı
+  } else if (days_remaining > 2) {
+    urgency = 'happy';       // zaman var
+  } else if (days_remaining > 0) {
+    urgency = 'okay';        // yakında
+  } else if (days_remaining >= -2) {
+    urgency = 'thirsty';     // geç kaldı
+  } else {
+    urgency = 'dying';       // çok geç
+  }
+
+  return { days_elapsed, hours_elapsed, days_remaining, urgency, recentCount, windowDays };
+}
+
+const MOOD_CFG = {
+  happy: {
+    ring: '#2d9e56', bg: 'mood-happy', btn: 'chill',
+    wIcon: '💧', wLabel: 'Suya Gerek Yok · Yine de Sula',
+    potMain: '#e07a5f', potRim: '#eb8f74', potShadow: '#c76147',
+    ambient: ['✨', '💚', '🌿'],
+    pokeEmoji: '💚',
+    quotes: [
+      'Keyfim gıcır! Şu an suya hiç gerek yok 😎',
+      'Mis gibiyim, yapraklarım ışıl ışıl! ✨',
+      'Çok iyi bakıyorsun bana, sağ ol kanka 💚',
+      'Köklerim serin, keyfim yerinde 🌿'
+    ]
+  },
+  okay: {
+    ring: '#f9c846', bg: 'mood-okay', btn: 'happy',
+    wIcon: '💧', wLabel: 'Suladım!',
+    potMain: '#d98a5b', potRim: '#e79e72', potShadow: '#be7143',
+    ambient: ['🌤️', '👀', '🌱'],
+    pokeEmoji: '🌱',
+    quotes: [
+      'İyiyim ama 1–2 güne su isterim ha 👀',
+      'Toprağım yavaş yavaş kuruyor, haberin olsun 🌤️',
+      'Şimdilik idare ederim ama beni unutma! 😊'
+    ]
+  },
+  thirsty: {
+    ring: '#4aa8f0', bg: 'mood-thirsty', btn: 'urgent',
+    wIcon: '💧', wLabel: 'Hemen Suluyorum!',
+    potMain: '#b88367', potRim: '#c99579', potShadow: '#9a684e',
+    ambient: ['💧', '🥺', '💦'],
+    pokeEmoji: '💧',
+    quotes: [
+      'Susadım ya... Bir yudum su yok mu? 🥺💧',
+      'Sevgi karın doyurmuyor, su ver artık! 😢',
+      'Boğazım kurudu, aşağıdaki mavi butona bas! 💧'
+    ]
+  },
+  dying: {
+    ring: '#e05c5c', bg: 'mood-dying', btn: 'urgent',
+    wIcon: '🆘', wLabel: 'ACİL SULAMA!',
+    potMain: '#9c7868', potRim: '#ae8a7a', potShadow: '#7f5e4f',
+    ambient: ['🆘', '😭', '🌵'],
+    pokeEmoji: '🆘',
+    quotes: [
+      'KURUDUM GİTTİM! ACİL SU VER!! 😭🆘',
+      'Beni unuttun mu?! Çöle döndüm burada!! 🏜️',
+      'Son nefesimi veriyorum, hemen suuu!! 😭💧'
+    ]
+  },
+  overwatered: {
+    ring: '#f97316', bg: 'mood-overwatered', btn: 'warn',
+    wIcon: '🚫', wLabel: 'Çok Suladım — Su Verme!',
+    potMain: '#d97745', potRim: '#ea8c5c', potShadow: '#b85b2c',
+    ambient: ['🫧', '🌊', '😵‍💫'],
+    pokeEmoji: '🫧',
+    quotes: [
+      'GLUK GLUK! Boğuluyorum, su verme!! 🌊😵‍💫',
+      'Dokunma midem bulanıyor, çok su içtim 🫧',
+      'Akvaryum değilim ben, birkaç gün bırak kuruyayım! 🐠'
+    ]
+  },
+};
+
+let currentUrgency = 'happy';
+let quoteIdx = 0;
+
+function renderPotSVG(urgency, cfg) {
+  let face = '';
+  let extra = '';
+
+  if (urgency === 'happy') {
+    face = `
+      <!-- Mutlu kıvrık gözler -->
+      <path d="M52 67 Q59 58 66 67" fill="none" stroke="#2c1810" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M94 67 Q101 58 108 67" fill="none" stroke="#2c1810" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Pembe yanaklar -->
+      <ellipse cx="47" cy="76" rx="8" ry="4.5" fill="#ff7aa2" opacity=".55"/>
+      <ellipse cx="113" cy="76" rx="8" ry="4.5" fill="#ff7aa2" opacity=".55"/>
+      <!-- Kocaman gülümseme -->
+      <path d="M67 74 Q80 91 93 74 Z" fill="#2c1810"/>
+      <path d="M73 82 Q80 87 87 82" fill="none" stroke="#ff7aa2" stroke-width="3.5" stroke-linecap="round"/>
+    `;
+  } else if (urgency === 'okay') {
+    face = `
+      <!-- Meraklı parlak gözler -->
+      <circle cx="59" cy="66" r="5.5" fill="#2c1810"/>
+      <circle cx="61" cy="64" r="2" fill="#fff"/>
+      <circle cx="101" cy="66" r="5.5" fill="#2c1810"/>
+      <circle cx="103" cy="64" r="2" fill="#fff"/>
+      <!-- Hafif yanaklar -->
+      <ellipse cx="48" cy="75" rx="7" ry="3.8" fill="#ff9ebb" opacity=".4"/>
+      <ellipse cx="112" cy="75" rx="7" ry="3.8" fill="#ff9ebb" opacity=".4"/>
+      <!-- Hafif tebessüm -->
+      <path d="M70 79 Q80 84 90 79" fill="none" stroke="#2c1810" stroke-width="3.8" stroke-linecap="round"/>
+    `;
+  } else if (urgency === 'thirsty') {
+    face = `
+      <!-- Üzgün kaşlar -->
+      <path d="M49 57 L66 53" stroke="#2c1810" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M111 57 L94 53" stroke="#2c1810" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Üzgün gözler + parıltı -->
+      <circle cx="59" cy="67" r="6" fill="#2c1810"/>
+      <circle cx="61.5" cy="64.5" r="2.3" fill="#fff"/>
+      <circle cx="101" cy="67" r="6" fill="#2c1810"/>
+      <circle cx="103.5" cy="64.5" r="2.3" fill="#fff"/>
+      <!-- Gözyaşı damlası -->
+      <path d="M51 74 Q47 83 51 86 Q55 83 51 74 Z" fill="#60c5ff"/>
+      <path d="M116 55 Q112 63 116 66 Q120 63 116 55 Z" fill="#60c5ff"/>
+      <!-- Üzgün ağız -->
+      <path d="M68 86 Q80 76 92 86" fill="none" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+    `;
+  } else if (urgency === 'dying') {
+    face = `
+      <!-- X X gözler -->
+      <path d="M52 60 L66 72 M66 60 L52 72" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+      <path d="M94 60 L108 72 M108 60 L94 72" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+      <!-- Akan gözyaşları -->
+      <rect x="53" y="73" width="6" height="22" rx="3" fill="#60c5ff" opacity=".85"/>
+      <rect x="101" y="73" width="6" height="22" rx="3" fill="#60c5ff" opacity=".85"/>
+      <!-- Titreyen üzgün ağız -->
+      <path d="M67 87 Q73 79 80 85 Q87 79 93 87" fill="none" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+    `;
+  } else {
+    // overwatered
+    face = `
+      <!-- Baş dönmesi spiral gözler -->
+      <circle cx="59" cy="66" r="7.5" fill="none" stroke="#2c1810" stroke-width="3"/>
+      <circle cx="59" cy="66" r="3" fill="#2c1810"/>
+      <circle cx="101" cy="66" r="7.5" fill="none" stroke="#2c1810" stroke-width="3"/>
+      <circle cx="101" cy="66" r="3" fill="#2c1810"/>
+      <!-- Şiş yanaklar -->
+      <ellipse cx="47" cy="77" rx="8" ry="5" fill="#7dd3fc" opacity=".65"/>
+      <ellipse cx="113" cy="77" rx="8" ry="5" fill="#7dd3fc" opacity=".65"/>
+      <!-- Dalgalı boğulma ağzı -->
+      <path d="M66 82 Q73 76 80 82 Q87 88 94 82" fill="none" stroke="#2c1810" stroke-width="4" stroke-linecap="round"/>
+    `;
+    extra = `
+      <!-- Saksı üstünden taşan su dalgası -->
+      <path d="M22 33 Q40 24 58 33 T94 33 T138 33 L134 45 L26 45 Z" fill="#38bdf8" opacity=".82"/>
+      <circle cx="38" cy="22" r="5" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="122" cy="18" r="4" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="131" cy="27" r="2.8" fill="#bae6fd"/>
+    `;
+  }
+
+  return `
+    <!-- Toprak -->
+    <ellipse cx="80" cy="26" rx="54" ry="12" fill="#5c3d2e"/>
+    <!-- Saksı gövdesi -->
+    <path d="M28 36 L40 101 Q42 110 52 110 L108 110 Q118 110 120 101 L132 36 Z" fill="${cfg.potMain}"/>
+    <!-- Sağ gölge -->
+    <path d="M112 36 L104 110 L108 110 Q118 110 120 101 L132 36 Z" fill="${cfg.potShadow}" opacity=".35"/>
+    <!-- Sol parıltı -->
+    <path d="M40 46 L46 96" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".25"/>
+    <!-- Saksı ağzı (rim) -->
+    <rect x="20" y="22" width="120" height="20" rx="10" fill="${cfg.potRim}"/>
+    <rect x="26" y="25" width="42" height="5" rx="2.5" fill="#fff" opacity=".25"/>
+    ${extra}
+    ${face}
+  `;
+}
+
+function applyMood(status, plantEmoji, nickname, interval) {
+  const { days_elapsed, days_remaining, urgency, recentCount, windowDays } = status;
+  const cfg = MOOD_CFG[urgency] || MOOD_CFG.happy;
+  currentUrgency = urgency;
+  quoteIdx = 0;
+
+  document.getElementById('mood-plant').textContent = plantEmoji;
+  document.getElementById('mascot-pot-svg').innerHTML = renderPotSVG(urgency, cfg);
+  document.getElementById('mood-title').textContent = nickname;
+  document.getElementById('mood-species').textContent =
+    (STATE.plant_name && STATE.plant_name !== nickname) ? `${STATE.plant_name} · ${interval} günde bir sulama` : `${interval} günde bir sulama`;
+  document.getElementById('mood-ring').style.borderColor = cfg.ring;
+
+  const hero = document.getElementById('mood-hero');
+  hero.className = 'mood-hero ' + cfg.bg;
+
+  // Ambient floating mood icons
+  const ambPositions = [
+    'top:10px;left:10px;animation-delay:0s',
+    'top:16px;right:12px;animation-delay:.9s',
+    'bottom:38px;left:6px;animation-delay:1.6s',
+  ];
+  document.getElementById('mascot-ambient').innerHTML = cfg.ambient.map((em, i) =>
+    `<span class="amb-item" style="${ambPositions[i]}">${em}</span>`
+  ).join('');
+
+  // Speech bubble text
+  let speech = '';
+  if (urgency === 'overwatered') {
+    speech = '🌊 GLUK GLUK! Boğuluyorum, birkaç gün hiç su verme! 😵‍💫';
+  } else if (urgency === 'happy' && days_elapsed === 0) {
+    speech = '✨ Bugün sulandım, keyfim gıcır! Şu an suya gerek yok 😎';
+  } else if (urgency === 'happy') {
+    speech = `😊 Çok iyiyim! ${days_remaining} gün daha suya gerek yok`;
+  } else if (urgency === 'okay') {
+    speech = `👀 İyiyim ama ${days_remaining} gün sonra su isterim ha!`;
+  } else if (urgency === 'thirsty') {
+    speech = days_elapsed === null
+      ? '🥺 Merhaba! İlk sulamamı bekliyorum, su verir misin?'
+      : '🥺 Susadım ya... Bir yudum su yok mu? 💧';
+  } else {
+    speech = `😭 ${Math.abs(days_remaining)} gündür su bekliyorum! ACİL SU VER! 🆘`;
+  }
+  setSpeech(speech);
+
+  // Visual hydration meter
+  let pct, hydLabel, hydColor, hydText;
+  if (urgency === 'overwatered') {
+    pct = 100;
+    hydLabel = '🌊 Su Seviyesi';
+    hydText = 'TAŞTI! Fazla Su ⚠️';
+    hydColor = 'linear-gradient(90deg,#38bdf8,#f97316)';
+  } else if (days_elapsed === null) {
+    pct = 15;
+    hydLabel = '💧 Toprak Nemi';
+    hydText = 'Sulama Bekliyor';
+    hydColor = 'linear-gradient(90deg,#ef4444,#f59e0b)';
+  } else {
+    pct = Math.max(6, Math.min(100, Math.round((days_remaining / interval) * 100)));
+    hydLabel = '💧 Toprak Nemi';
+    if (pct >= 65) {
+      hydText = `Harika · %${pct}`;
+      hydColor = 'linear-gradient(90deg,#2d9e56,#5fcc82)';
+    } else if (pct >= 30) {
+      hydText = `Azalıyor · %${pct}`;
+      hydColor = 'linear-gradient(90deg,#f59e0b,#f9c846)';
+    } else {
+      hydText = `Kuru! · %${pct}`;
+      hydColor = 'linear-gradient(90deg,#dc2626,#4aa8f0)';
+    }
+  }
+  document.getElementById('hyd-label').textContent = hydLabel;
+  document.getElementById('hyd-pct').textContent = hydText;
+  const fill = document.getElementById('hyd-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = hydColor;
+
+  // Overwater banner
+  const banner = document.getElementById('ow-banner');
+  if (urgency === 'overwatered') {
+    banner.classList.add('show');
+    const waitDays = Math.max(2, days_remaining);
+    document.getElementById('ow-banner-text').textContent =
+      `Son ${windowDays} günde ${recentCount} kez sulandı! Normalde ${interval} günde bir sulanması gerekir. Fazla su kök çürümesine yol açabilir — toprak tamamen kuruyana kadar en az ${waitDays} gün su verme.`;
+  } else {
+    banner.classList.remove('show');
+  }
+
+  // Last watered (00:00 gece yarısına göre takvim günü)
+  if (days_elapsed === null) {
+    document.getElementById('mood-last').textContent = '🌱 Henüz sulanmadı';
+  } else if (days_elapsed === 0) {
+    document.getElementById('mood-last').textContent =
+      recentCount >= 2 ? `⚠️ Bugün ${recentCount}. sulama!` : '✅ Son sulama: Bugün';
+  } else if (days_elapsed === 1) {
+    document.getElementById('mood-last').textContent = '💧 Son sulama: Dün';
+  } else {
+    document.getElementById('mood-last').textContent = `💧 Son sulama: ${days_elapsed} gün önce`;
+  }
+
+  // Blobs
+  const blobs = document.getElementById('mood-blobs');
+  blobs.innerHTML = '';
+  [[cfg.ring, '220px','25%','22%'], [cfg.ring, '180px','78%','72%']].forEach(([c,s,l,t]) => {
+    const b = document.createElement('div');
+    b.className = 'mood-blob';
+    b.style.cssText = `width:${s};height:${s};background:${c};left:${l};top:${t};transform:translate(-50%,-50%)`;
+    blobs.appendChild(b);
+  });
+}
+
+function setSpeech(text) {
+  const el = document.getElementById('mood-speech');
+  el.textContent = text;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = 'bubblePop .35s cubic-bezier(.34,1.56,.64,1)';
+}
+
+function pokePlant(evt) {
+  const body = document.getElementById('mascot-body');
+  body.classList.remove('poke');
+  void body.offsetWidth;
+  body.classList.add('poke');
+  if (navigator.vibrate) navigator.vibrate(18);
+
+  const cfg = MOOD_CFG[currentUrgency] || MOOD_CFG.happy;
+  const q = cfg.quotes[quoteIdx % cfg.quotes.length];
+  quoteIdx++;
+  setSpeech(q);
+
+  // Floating reaction emoji where user tapped
+  const fx = document.createElement('div');
+  fx.className = 'poke-float';
+  fx.textContent = cfg.pokeEmoji;
+  const x = evt?.clientX || window.innerWidth / 2;
+  const y = evt?.clientY || 240;
+  fx.style.left = x + 'px';
+  fx.style.top = y + 'px';
+  document.body.appendChild(fx);
+  setTimeout(() => fx.remove(), 1000);
+}
+
+/* ── Bitki Değiştir (Reassign NFC) ── */
+function openChangeModal() {
+  document.getElementById('change-modal').classList.add('open');
+}
+
+function closeChangeModal() {
+  document.getElementById('change-modal').classList.remove('open');
+}
+
+async function confirmChangePlant() {
+  closeChangeModal();
+  if (!Object.keys(CATALOG).length) {
+    try {
+      const data = await loadCatalogData();
+      CATALOG = data.plants || data;
+      CATEGORIES = data.categories || [];
+    } catch (e) {
+      showToast('❌ Bitki listesi yüklenemedi');
+      return;
+    }
+  }
+  selectedKey = null;
+  activeCat = 'all';
+  const search = document.getElementById('search-input');
+  if (search) search.value = '';
+  const nick = document.getElementById('nickname-input');
+  if (nick) nick.value = '';
+  resetLastWaterPicker();
+  const btn = document.getElementById('pick-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>🌿</span><span id="pick-btn-label">Önce bir bitki seç</span>';
+  document.getElementById('pick-back-btn').classList.add('show');
+  buildPlantPicker();
+  goTo('s-pick');
+}
+
+function cancelChangePlant() {
+  document.getElementById('pick-back-btn').classList.remove('show');
+  goTo('s-dash');
+}
+
+/* ── Arkadaşına Paylaş (Promo Page) ── */
+function getPromoUrl() {
+  const nick = (STATE.nickname || STATE.plant_name || '').trim();
+  const baseUrl = `${location.origin}${BASE}/tanitim`;
+  return nick ? `${baseUrl}?bitki=${encodeURIComponent(nick)}` : baseUrl;
+}
+
+function openShareModal() {
+  const url = getPromoUrl();
+  document.getElementById('share-link-preview').textContent = url;
+  document.getElementById('share-preview-link').href = url;
+  document.getElementById('share-modal').classList.add('open');
+}
+
+function closeShareModal() {
+  document.getElementById('share-modal').classList.remove('open');
+}
+
+async function sharePromoNative() {
+  const url = getPromoUrl();
+  const nick = STATE.nickname || STATE.plant_name || 'bitkim';
+  const text = `🌿 "${nick}" artık konuşuyor! Saksıya dikilen yeni Pozitron Bitki Kimliği ile su isteyince yüzü asılıyor, sulayınca gülüyor. Sen de bak:`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '🌿 Pozitron · Bitki Kimliği', text, url });
+      closeShareModal();
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  await copyPromoLink();
+}
+
+async function copyPromoLink() {
+  const url = getPromoUrl();
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('📋 Tanıtım linki kopyalandı!');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('📋 Tanıtım linki kopyalandı!');
+  }
+  closeShareModal();
+}
+
+function updateWaterBtn(urgency) {
+  const cfg = MOOD_CFG[urgency] || MOOD_CFG.happy;
+  const btn = document.getElementById('water-btn');
+  btn.className = 'water-main-btn ' + cfg.btn;
+  document.getElementById('water-icon').textContent  = cfg.wIcon;
+  document.getElementById('water-label').textContent = cfg.wLabel;
+}
+
+/* ── 7-day timeline ── */
+function buildTimeline(schedule, waterInterval, waterings) {
+  const wrap = document.getElementById('tl-days');
+  wrap.innerHTML = '';
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  // Calculate what tasks fall on which day (next 7)
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    const isToday = i === 0;
+
+    const col = document.createElement('div');
+    col.className = 'tl-day' + (isToday ? ' today-col' : '');
+
+    const dayName = isToday ? 'Bug.' : ['Pz','Pt','Sa','Ça','Pe','Cu','Ct'][d.getDay()];
+    const dayNum  = d.getDate();
+
+    // Which tasks fall on this day?
+    const dots = [];
+    schedule.forEach(task => {
+      const rem = taskDaysRemaining(task);
+      const daysUntil = rem - i;
+      if (daysUntil === 0 || (!task.last_done_at && i === 0)) {
+        const isWater = task.task === 'Sulama';
+        const isFert  = task.task === 'Gübre';
+        dots.push(`<div class="tl-dot ${isWater ? 'water' : isFert ? 'fertilize' : 'other'}" title="${task.task}">${isWater ? '💧' : isFert ? '🌱' : '📋'}</div>`);
+      }
+    });
+
+    col.innerHTML = `
+      <div class="tl-day-label${isToday?' today':''}">${dayName}</div>
+      <div class="tl-dot-stack">${dots.join('') || '<div class="tl-dot"></div>'}</div>
+      <div class="tl-today-line"></div>
+      <div class="tl-day-num">${dayNum}</div>
+    `;
+    wrap.appendChild(col);
+  }
+}
+
+/* ── Task list ── */
+function buildTaskList(schedule) {
+  const list = document.getElementById('task-list');
+  if (!schedule.length) {
+    list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">Yükleniyor...</div>';
+    return;
+  }
+
+  function getTaskIcon(name) {
+    const n = name.toLowerCase();
+    if (n.includes('sulama')) return '💧';
+    if (n.includes('gübre') || n.includes('besin')) return '🌱';
+    if (n.includes('budama') || n.includes('hasat') || n.includes('uç')) return '✂️';
+    if (n.includes('temizl') || n.includes('silme') || n.includes('duş')) return '🧹';
+    if (n.includes('nem') || n.includes('fısfıs')) return '💨';
+    if (n.includes('döndür')) return '🔄';
+    if (n.includes('saksı')) return '🪴';
+    if (n.includes('yavru')) return '🌿';
+    return '🔍';
+  }
+
+  list.innerHTML = schedule.map(task => {
+    const icon = getTaskIcon(task.task);
+    const days = taskDaysRemaining(task);
+
+    let urgColor, urgDot, urgText, btnStyle, btnText;
+    if (!task.last_done_at || days <= 0) {
+      urgColor='#fce8e8'; urgDot='var(--red)';
+      urgText = days <= 0 ? '🚨 Bugün yapılmalı!' : '🚨 Henüz yapılmadı';
+      btnStyle='background:var(--red);color:#fff'; btnText='Yaptım ✓';
+    } else if (days <= 2) {
+      urgColor='#fef9e8'; urgDot='var(--yellow)';
+      urgText=`⚠️ ${days} gün sonra`;
+      btnStyle='background:var(--yellow);color:#1a2e21'; btnText='Yaptım ✓';
+    } else {
+      urgColor='#edf8f1'; urgDot='var(--g2)';
+      urgText=`✅ ${days} gün sonra`;
+      btnStyle='background:var(--border);color:var(--muted)'; btnText='Yaptım ✓';
+    }
+
+    return `
+      <div class="task-item" style="background:${urgColor}10">
+        <div class="task-left">
+          <div class="task-icon-wrap" style="background:${urgColor}">${icon}</div>
+          <div class="task-urgency" style="background:${urgDot}"></div>
+        </div>
+        <div class="task-body">
+          <div class="task-name">${task.task}</div>
+          <div class="task-desc">${urgText} · her ${task.interval_days} günde bir</div>
+        </div>
+        <button class="task-btn" style="${btnStyle}" onclick="${task.task === 'Sulama' ? 'doWater()' : `markDone(${task.id}, this)`}">${btnText}</button>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ── History bars ── */
+function buildHistoryBars(waterings) {
+  const wrap = document.getElementById('history-bars');
+  const counts = Array(30).fill(0);
+  const now = new Date();
+  waterings.forEach(w => {
+    const diff = calendarDaysSince(w, now);
+    if (diff !== null && diff < 30) counts[29 - diff]++;
+  });
+  const max = Math.max(...counts, 1);
+  wrap.innerHTML = counts.map((c, i) => {
+    const h = Math.max(4, (c / max) * 52);
+    const isToday = i === 29;
+    return `<div title="${c} sulama" style="flex:1;border-radius:3px 3px 0 0;height:${h}px;background:${c>0?(isToday?'var(--g1)':'var(--g2)'):'var(--border)'};opacity:${c>0?1:.5};cursor:default"></div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════
+   ACTIONS
+═══════════════════════════════════════ */
+async function doWater(force = false) {
+  const interval = STATE.info?.water_interval || 7;
+  const waterings = STATE.waterings || [];
+  const status = calcWaterStatus(waterings, interval);
+
+  // Erken veya fazla sulama kontrolü
+  if (!force && waterings.length > 0 && (status.urgency === 'overwatered' || status.days_remaining > 1)) {
+    openOverwaterModal(status, interval);
+    return;
+  }
+
+  const btn = document.getElementById('water-btn');
+  btn.classList.add('splash-anim');
+  btn.disabled = true;
+  setTimeout(() => btn.classList.remove('splash-anim'), 600);
+
+  const willBeOverwatered = waterings.length > 0 && (status.urgency === 'overwatered' || status.days_remaining > 1);
+  if (navigator.vibrate) navigator.vibrate(willBeOverwatered ? [80, 50, 80] : [20, 40, 20]);
+
+  // Water drop particles
+  spawnDrops();
+
+  try {
+    const data = localRecordWater();
+    if (data.ok) {
+      STATE = await localGetState();
+      buildDashboard();
+      if (willBeOverwatered) {
+        showToast('⚠️ Fazla sulama! Bir süre hiç su verme!');
+      } else {
+        launchConfetti(18);
+        showToast('💧 Sulama kaydedildi! Bravo!');
+      }
+    }
+  } catch (e) {
+    showToast('❌ Kayıt edilemedi, tekrar dene');
+  }
+  btn.disabled = false;
+}
+
+function openOverwaterModal(status, interval) {
+  const emojiEl = document.getElementById('ow-modal-emoji');
+  const titleEl = document.getElementById('ow-modal-title');
+  const bodyEl  = document.getElementById('ow-modal-body');
+  const isDesert = STATE.info?.category === 'kaktus_sukulent' || interval >= 14;
+
+  if (status.urgency === 'overwatered') {
+    emojiEl.textContent = '🌊😵‍💫';
+    titleEl.textContent = 'Dur! Boğuluyorum!!';
+    bodyEl.innerHTML =
+      `Son ${status.windowDays} günde <b>${status.recentCount} kez</b> suladın! ` +
+      `Daha fazla su köklerimin çürümesine yol açabilir. En az <b>${Math.max(2, status.days_remaining)} gün</b> su vermemelisin!`;
+  } else if (status.days_elapsed === 0) {
+    emojiEl.textContent = isDesert ? '🌵🫧' : '🫧';
+    titleEl.textContent = 'Bugün zaten suladın!';
+    bodyEl.innerHTML = isDesert
+      ? `Ben su depolayan bir bitkiyim, akvaryum değilim! 😅<br>Normalde <b>${interval} günde bir</b> sulanmam yeterli. Fazla su köklerimi çürütebilir.`
+      : `Şu an suya hiç ihtiyacım yok! Normalde <b>${interval} günde bir</b> su istiyorum — <b>${status.days_remaining} gün</b> daha bekleyebilirsin.`;
+  } else {
+    emojiEl.textContent = '⚠️💧';
+    titleEl.textContent = 'Biraz erken değil mi?';
+    bodyEl.innerHTML =
+      `En son <b>${status.days_elapsed === 1 ? 'dün' : status.days_elapsed + ' gün önce'}</b> suladın. Normalde <b>${interval} günde bir</b> sulanmam gerekir — daha <b>${status.days_remaining} gün</b> var! Toprağım hâlâ nemli olabilir.`;
+  }
+
+  if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+  document.getElementById('ow-modal').classList.add('open');
+}
+
+function closeOverwaterModal(showRelieved) {
+  document.getElementById('ow-modal').classList.remove('open');
+  if (showRelieved) {
+    showToast('🌿 Oh be! Köklerim kurtuldu!');
+  }
+}
+
+function confirmForceWater() {
+  document.getElementById('ow-modal').classList.remove('open');
+  doWater(true);
+}
+
+async function undoLastWater() {
+  try {
+    const data = localUndoWater();
+    if (data.ok) {
+      STATE = await localGetState();
+      buildDashboard();
+      showToast('↩️ Son sulama geri alındı!');
+    }
+  } catch (e) {
+    showToast('❌ Geri alınamadı');
+  }
+}
+
+async function markDone(taskId, btn) {
+  btn.disabled = true;
+  const orig = btn.textContent;
+  btn.textContent = '...';
+  try {
+    const data = localCompleteTask(taskId);
+    if (data.ok) {
+      showToast('✅ Kayıt edildi!');
+      if (navigator.vibrate) navigator.vibrate(30);
+      STATE = await localGetState();
+      buildTaskList(STATE.schedule);
+      buildTimeline(STATE.schedule, STATE.info?.water_interval || 7, STATE.waterings || []);
+    }
+  } catch(e) {}
+  btn.disabled = false;
+  btn.textContent = orig;
+}
+
+/* ═══════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════ */
+function calcStreak(waterings, interval) {
+  if (!waterings.length) return 0;
+  let streak = 0;
+  const sorted = [...waterings].sort((a,b) => new Date(b)-new Date(a));
+  let prev = new Date();
+  for (const w of sorted) {
+    const d = new Date(w);
+    const diff = (prev - d) / 86400000;
+    if (diff <= interval * 1.5) { streak++; prev = d; } else break;
+  }
+  return streak;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function launchConfetti(n) {
+  const wrap = document.getElementById('confetti');
+  const cols = ['#2d9e56','#f9c846','#4aa8f0','#e8a0bf','#967bb6','#5fcc82','#f07a4a'];
+  for (let i = 0; i < n; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'cp';
+      p.style.cssText = `left:${5+Math.random()*90}%;top:5%;background:${cols[~~(Math.random()*cols.length)]};animation-delay:${Math.random()*0.4}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+      wrap.appendChild(p);
+      setTimeout(() => p.remove(), 1800);
+    }, i * 25);
+  }
+}
+
+function spawnDrops() {
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      const d = document.createElement('div');
+      d.className = 'drop';
+      d.textContent = '💧';
+      d.style.cssText = `left:${20+Math.random()*60}%;top:${30+Math.random()*20}%;animation-delay:${Math.random()*0.3}s`;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 1200);
+    }, i * 80);
+  }
+}
+
+/* ═══════════════════════════════════════
+   BOOT
+═══════════════════════════════════════ */
+function syncLegalBtn() {
+  const ok = !!document.getElementById('legal-check')?.checked;
+  const btn = document.getElementById('wlc-start-btn');
+  if (btn) btn.classList.toggle('locked', !ok);
+}
+
+function openLegalModal() {
+  document.getElementById('legal-modal').classList.add('open');
+}
+
+function closeLegalModal() {
+  document.getElementById('legal-modal').classList.remove('open');
+}
+
+function acceptAndCloseLegal() {
+  const cb = document.getElementById('legal-check');
+  if (cb) cb.checked = true;
+  syncLegalBtn();
+  closeLegalModal();
+}
+
+function openSupportModal() {
+  const nick = (STATE?.nickname || STATE?.plant_name || '').trim();
+  const sub = encodeURIComponent(`Pozitron Bitki Kimliği Destek (${PLANT_ID}${nick ? ' - ' + nick : ''})`);
+  const ml = document.getElementById('sup-mailto-link');
+  if (ml) ml.href = `mailto:pozitronkurumsal@gmail.com?subject=${sub}`;
+  document.getElementById('support-modal').classList.add('open');
+}
+
+function closeSupportModal() {
+  document.getElementById('support-modal').classList.remove('open');
+}
+
+async function submitSupport() {
+  const msgEl = document.getElementById('sup-msg');
+  const msg = (msgEl?.value || '').trim();
+  if (msg.length < 5) {
+    showToast('✏️ Lütfen en az birkaç kelimelik mesaj yaz');
+    return;
+  }
+  const topicVal = document.getElementById('sup-topic')?.value || 'Genel Destek';
+  const contactVal = (document.getElementById('sup-contact')?.value || '').trim();
+  msgEl.value = '';
+  closeSupportModal();
+  showToast('✉️ E-posta uygulaması açılıyor...');
+  const sub = encodeURIComponent(`[Pozitron Bitki Kimliği] ${topicVal} (${PLANT_ID})`);
+  const body = encodeURIComponent(`Konu: ${topicVal}\nBitki ID: ${PLANT_ID}\nBitki: ${STATE?.plant_name || '-'}\nİletişim: ${contactVal || '-'}\n\n${msg}`);
+  setTimeout(() => { location.href = `mailto:pozitronkurumsal@gmail.com?subject=${sub}&body=${body}`; }, 350);
+}
+
+function startSetup() {
+  const cb = document.getElementById('legal-check');
+  if (cb && !cb.checked) {
+    const box = document.getElementById('wlc-legal-box');
+    if (box) {
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+    }
+    showToast('📋 Devam etmek için KVKK ve Kullanım Koşullarını onaylayın');
+    return;
+  }
+  document.getElementById('pick-back-btn').classList.remove('show');
+  resetLastWaterPicker();
+  buildPlantPicker();
+  goTo('s-pick');
+}
+
+function scheduleMidnightRefresh() {
+  const now = new Date();
+  const nextMidnight = new Date(now);
+  nextMidnight.setHours(24, 0, 1, 0); // 00:00:01 yerel saat
+  setTimeout(() => {
+    if (STATE && STATE.setup_done) buildDashboard();
+    scheduleMidnightRefresh();
+  }, Math.max(1000, nextMidnight - now));
+}
+
+init();
+scheduleMidnightRefresh();
+</script>
+</body>
+</html>

@@ -32,6 +32,8 @@ node_modules/
 
 # Local Backups
 backups/
+nfc-bitki.zip
+nfc-tasma.zip
 
 
 # Generated social-media archives (existing tracked assets remain published)

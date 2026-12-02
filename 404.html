@@ -28,6 +28,21 @@
       }
     }
 
+    // 1b. GitHub Pages SPA Fallback for /nfc/bitki/<token>
+    if (path.startsWith("/nfc/bitki/")) {
+      const parts = path.split("/").filter(Boolean);
+      if (parts.length === 3) {
+        const seg = parts[2];
+        if (seg === "kvkk") {
+          window.location.replace("/nfc/bitki/yasal");
+        } else if (seg === "kesfet") {
+          window.location.replace("/nfc/bitki/tanitim");
+        } else if (!["tanitim", "yasal", "app", "index", "catalog.json"].includes(seg)) {
+          window.location.replace("/nfc/bitki/app?id=" + encodeURIComponent(seg));
+        }
+      }
+    }
+
     // 2. GitHub Pages Smart Product Fuzzy Resolver for /products/<slug>
     if (path.includes("/products/")) {
       const slugRaw = path.split("/products/")[1].split("?")[0].split("#")[0].replace(/\.html$/, "");

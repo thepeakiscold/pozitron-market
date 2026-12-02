@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>🌿 Pozitron · Bitki Kimliği — NFC Akıllı Yaprak</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Nunito',system-ui,sans-serif;min-height:100vh;background:#f4faf6;color:#1a2e21}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(155deg,#0d3d22 0%,#1a7a45 55%,#2aa85e 100%);padding:48px 20px 56px;text-align:center;overflow:hidden}
+  .leaves{position:absolute;inset:0;pointer-events:none}
+  .leaf{position:absolute;font-size:2rem;animation:float 6s ease-in-out infinite;opacity:.14}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(10deg)}}
+  .hero-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+  .logo{font-size:3.6rem;margin-bottom:10px;display:inline-block;animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .logo-photo{width:116px;height:116px;border-radius:50%;overflow:hidden;margin:0 auto 14px;border:3px solid rgba(250,204,21,.75);box-shadow:0 12px 32px rgba(0,0,0,.28);background:#123821}
+  .logo-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .promo-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:10px 22px;border-radius:50px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#143620;font-weight:900;font-size:.88rem;text-decoration:none;box-shadow:0 6px 20px rgba(250,204,21,.32)}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);color:#fff;border-radius:50px;padding:6px 18px;font-size:.82rem;font-weight:800;margin-bottom:16px;letter-spacing:.4px}
+  .hero h1{font-size:2.1rem;font-weight:900;color:#fff;margin-bottom:10px;line-height:1.2}
+  .hero .subtitle{color:rgba(255,255,255,.82);font-size:1rem;line-height:1.5;max-width:480px;margin:0 auto 24px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:0 auto}
+  .step{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:18px;padding:14px 10px;color:#fff}
+  .step-num{width:28px;height:28px;background:#f9c846;color:#1a2e21;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;margin-bottom:8px}
+  .step-text{font-size:.8rem;font-weight:700;line-height:1.35;color:rgba(255,255,255,.92)}
+
+  /* CATALOG SECTION */
+  .catalog-wrap{max-width:960px;margin:-24px auto 48px;padding:0 16px;position:relative;z-index:2}
+  .catalog-box{background:#fff;border-radius:28px;padding:24px 20px 28px;box-shadow:0 16px 48px rgba(13,61,34,.1)}
+  .cat-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .cat-head h2{font-size:1.35rem;font-weight:900;color:#1a5c33}
+  .cat-pill-count{background:#e8f8ef;color:#1e7a40;padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:800}
+  .search-wrap{position:relative;margin-bottom:14px}
+  .search-wrap input{width:100%;padding:13px 18px 13px 44px;border-radius:50px;border:2px solid #dff0e5;background:#f8fcf9;font-family:inherit;font-size:.95rem;font-weight:600;outline:none;color:#1a2e21}
+  .search-wrap input:focus{border-color:#2d9e56;background:#fff}
+  .search-wrap::before{content:'🔍';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:.95rem}
+
+  .cat-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+  .cat-tabs::-webkit-scrollbar{display:none}
+  .cat-tab{flex-shrink:0;padding:8px 14px;border-radius:50px;border:2px solid #dff0e5;background:#fff;color:#3d5a47;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s}
+  .cat-tab.active{background:linear-gradient(135deg,#1e7a40,#2d9e56);border-color:#2d9e56;color:#fff}
+  .cat-tab .cnt{font-size:.72rem;opacity:.75}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+  .pcard{background:#f8fcf9;border:1.5px solid #dff0e5;border-radius:18px;padding:16px 14px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+  .pcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(30,122,64,.12);border-color:#5fcc82}
+  .pem{font-size:2.4rem;display:block;margin-bottom:8px}
+  .pname{font-weight:900;font-size:.9rem;color:#1a2e21;line-height:1.25;margin-bottom:6px}
+  .pwater{display:inline-block;background:#e0f2fe;color:#0369a1;padding:3px 10px;border-radius:50px;font-size:.75rem;font-weight:800;margin-bottom:6px}
+  .plight{font-size:.72rem;color:#6c8b76;font-weight:700}
+
+  /* DETAIL MODAL */
+  .modal-bg{position:fixed;inset:0;background:rgba(15,30,22,.55);backdrop-filter:blur(6px);z-index:999;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:26px;padding:26px 22px;max-width:420px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.3);text-align:center}
+  .modal .m-em{font-size:3.5rem;margin-bottom:8px;display:block}
+  .modal .m-name{font-size:1.3rem;font-weight:900;color:#1a2e21;margin-bottom:12px}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;text-align:left}
+  .m-cell{background:#f4faf6;border-radius:14px;padding:10px 12px}
+  .m-cell small{display:block;font-size:.68rem;font-weight:800;color:#7a9a84;text-transform:uppercase}
+  .m-cell strong{font-size:.85rem;color:#1a2e21}
+  .m-tips{text-align:left;background:#fefce8;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;margin-bottom:16px}
+  .m-tips li{font-size:.82rem;color:#713f12;font-weight:700;margin-left:16px;margin-bottom:4px;line-height:1.4}
+  .m-tips li:last-child{margin-bottom:0}
+  .m-close{width:100%;padding:13px;border-radius:50px;border:none;background:linear-gradient(135deg,#1e7a40,#2d9e56);color:#fff;font-family:inherit;font-size:.95rem;font-weight:900;cursor:pointer}
+
+  .footer{text-align:center;padding:0 16px 32px;font-size:.82rem;color:#7a9a84;font-weight:700}
+  @media(max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:1.7rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="leaves" id="leaves"></div>
+  <div class="hero-inner">
+    <div class="logo-photo"><img src="/nfc/bitki/img/leaf_stake.jpg?v=4" alt="Pozitron Bitki Kimliği v4"></div>
+    <div class="badge">✨ Pozitron Market · Bitki Kimliği</div>
+    <h1>Dijital Bitki Kimliğin</h1>
+    <p class="subtitle">Zengin damarlı çift renkli yaprak NFC'ni toprağa dik, üzerindeki <strong>((NFC))</strong> halkasına telefonunu dokundur; 300 bitkiye özel sulama çizelgesi ve ruh hali takibi anında açılsın!</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">8 cm sivri sapla toprağa dik</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">((NFC)) halkasına dokundur</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Çizelge ve ruh halini takip et</div></div>
+    </div>
+    <a class="promo-link" href="/nfc/bitki/tanitim">✨ Ürünü İncele →</a>
+  </div>
+</div>
+
+<div class="catalog-wrap">
+  <div class="catalog-box">
+    <div class="cat-head">
+      <h2>🪴 Türkiye Bitki Kataloğu & Sulama Rehberi</h2>
+      <span class="cat-pill-count" id="total-badge">Yükleniyor...</span>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="q" placeholder="Bitki ara... (paşa kılıcı, orkide, kaktüs, fesleğen, sardunya...)" oninput="render()">
+    </div>
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="footer">pozitronmarket.com · NFC Bitki Serisi · Kendi bitkine özel link NFC etiketinde tanımlıdır. · <a href="mailto:pozitronkurumsal@gmail.com?subject=Pozitron%20Bitki%20Kimli%C4%9Fi%20Destek" style="color:#557361;text-decoration:underline">Destek</a></div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <span class="m-em" id="m-em">🌿</span>
+    <div class="m-name" id="m-name"></div>
+    <div class="m-grid" id="m-grid"></div>
+    <ul class="m-tips" id="m-tips"></ul>
+    <button class="m-close" onclick="closeModal()">Tamam</button>
+  </div>
+</div>
+
+<script>
+const emojis=['🌿','🍃','🌱','🪴','🌾','🍀','🌵','🌸'];
+const l=document.getElementById('leaves');
+for(let i=0;i<14;i++){
+  const d=document.createElement('div');
+  d.className='leaf';
+  d.textContent=emojis[i%emojis.length];
+  d.style.left=Math.random()*100+'%';
+  d.style.top=Math.random()*100+'%';
+  d.style.animationDelay=Math.random()*5+'s';
+  d.style.animationDuration=(4+Math.random()*4)+'s';
+  l.appendChild(d);
+}
+
+let PLANTS = {};
+let CATS = [];
+let activeCat = 'all';
+
+function normTR(s){
+  return (s||'').toLowerCase()
+    .replace(/ı/g,'i').replace(/İ/g,'i').replace(/ğ/g,'g')
+    .replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').trim();
+}
+
+async function loadCatalog(){
+  try{
+    const res = await fetch('/nfc/bitki/catalog.json');
+    const data = await res.json();
+    PLANTS = data.plants || data;
+    CATS = data.categories || [];
+    document.getElementById('total-badge').textContent = `${Object.keys(PLANTS).length} Bitki`;
+    renderTabs();
+    render();
+  }catch(e){
+    document.getElementById('total-badge').textContent = 'Bağlantı hatası';
+  }
+}
+
+function renderTabs(){
+  const entries = Object.entries(PLANTS);
+  document.getElementById('cat-tabs').innerHTML = CATS.map(c => {
+    const cnt = c.key === 'all' ? entries.length : entries.filter(([,p]) => p.category === c.key).length;
+    return `<button class="cat-tab${c.key===activeCat?' active':''}" onclick="setCat('${c.key}')"><span>${c.emoji}</span><span>${c.label}</span><span class="cnt">${cnt}</span></button>`;
+  }).join('');
+}
+
+function setCat(k){
+  activeCat = k;
+  renderTabs();
+  render();
+}
+
+function render(){
+  const q = normTR(document.getElementById('q').value);
+  const entries = Object.entries(PLANTS).filter(([k,p]) => {
+    if(activeCat !== 'all' && p.category !== activeCat) return false;
+    if(!q) return true;
+    return normTR(`${p.name} ${k} ${p.aliases||''}`).includes(q);
+  });
+  const grid = document.getElementById('grid');
+  if(!entries.length){
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px;color:#7a9a84;font-weight:700">🔍 Aradığın bitki bulunamadı.</div>';
+    return;
+  }
+  grid.innerHTML = entries.map(([k,p]) => `
+    <div class="pcard" onclick="openModal('${k}')">
+      <span class="pem">${p.emoji}</span>
+      <div class="pname">${p.name}</div>
+      <div class="pwater">💧 ${p.water_interval} günde bir</div>
+      <div class="plight">☀️ ${p.light}</div>
+    </div>
+  `).join('');
+}
+
+function openModal(k){
+  const p = PLANTS[k];
+  if(!p) return;
+  document.getElementById('m-em').textContent = p.emoji;
+  document.getElementById('m-name').textContent = p.name;
+  document.getElementById('m-grid').innerHTML = `
+    <div class="m-cell"><small>💧 Sulama</small><strong>${p.water_interval} günde bir</strong></div>
+    <div class="m-cell"><small>☀️ Işık</small><strong>${p.light}</strong></div>
+    <div class="m-cell"><small>💦 Nem</small><strong>${p.humidity}</strong></div>
+    <div class="m-cell"><small>🌡️ Sıcaklık</small><strong>${p.temp}</strong></div>
+    ${p.fertilizer ? `<div class="m-cell" style="grid-column:1/-1"><small>🌱 Gübre & Besin</small><strong>${p.fertilizer}</strong></div>` : ''}
+  `;
+  document.getElementById('m-tips').innerHTML = (p.tips||[]).map(t => `<li>${t}</li>`).join('');
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('open');
+}
+
+loadCatalog();
+</script>
+</body>
+</html>
