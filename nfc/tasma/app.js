@@ -195,6 +195,10 @@
             veya bulduğunuz bir evcil hayvanın sahibine ulaşmak için telefonunuzu doğrudan tasmadaki <strong>NFC</strong>
             bölgesine yaklaştırın.
           </p>
+          <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="/products/pozitron-akilli-nfc-tasma-kimligi" class="btn btn-primary">🛒 Ürünü İncele &amp; Satın Al</a>
+            <a href="https://iyzi.link/AK7uPw" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💳 iyzico ile Hemen Öde</a>
+          </div>
         </section>
 
         <section class="card">
@@ -506,7 +510,10 @@
           <p class="page-subtitle" style="margin-bottom:18px;">
             Aradığınız tasma bağlantısı sistemde bulunamadı. Lütfen evcil hayvanın tasmasındaki NFC etiketini telefonunuza tekrar yaklaştırarak okutun.
           </p>
-          <a href="/" rel="nofollow" class="btn btn-outline" data-nav>Ana Sayfaya Dön</a>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="/products/pozitron-akilli-nfc-tasma-kimligi" class="btn btn-primary">🐾 PatiNFC Tasmasını İncele</a>
+            <a href="/" rel="nofollow" class="btn btn-outline" data-nav>Ana Sayfaya Dön</a>
+          </div>
         </div>
       </main>
       ${renderFooter()}

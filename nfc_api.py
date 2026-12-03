@@ -20,12 +20,14 @@ NFC_DB_PATH = os.path.join(BASE_DIR, "data", "nfc.db")
 BITKI_CATALOG_PATH = os.path.join(BASE_DIR, "nfc", "bitki", "catalog.json")
 BITKI_ALLOWED_HASHES_PATH = os.path.join(BASE_DIR, "nfc", "bitki", "allowed_hashes.json")
 TASMA_LEGAL_PATH = os.path.join(BASE_DIR, "nfc", "tasma", "legal.json")
+TASMA_ALLOWED_HASHES_PATH = os.path.join(BASE_DIR, "nfc", "tasma", "allowed_hashes.json")
 
 TR_TZ = timezone(timedelta(hours=3))
 MAX_NFC_BODY_BYTES = 4 * 1024 * 1024  # 4 MB (supports base64 pet photos)
 
 _catalog_cache = None
 _allowed_bitki_hashes_cache = None
+_allowed_tasma_hashes_cache = None
 _legal_cache = None
 _db_initialized = False
 _pin_failures = {}  # (ip, tag_id) -> list[timestamp]
@@ -147,6 +149,26 @@ def _is_bitki_token_allowed(plant_id: str) -> bool:
     if not allowed:
         return False
     digest = hashlib.sha256(plant_id.encode("utf-8")).hexdigest()
+    return digest in allowed
+
+
+def _load_allowed_tasma_hashes():
+    global _allowed_tasma_hashes_cache
+    if _allowed_tasma_hashes_cache is None:
+        if os.path.isfile(TASMA_ALLOWED_HASHES_PATH):
+            with open(TASMA_ALLOWED_HASHES_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            _allowed_tasma_hashes_cache = set(data.get("hashes") or [])
+        else:
+            _allowed_tasma_hashes_cache = set()
+    return _allowed_tasma_hashes_cache
+
+
+def _is_tasma_token_allowed(tag_id: str) -> bool:
+    allowed = _load_allowed_tasma_hashes()
+    if not allowed:
+        return False
+    digest = hashlib.sha256(tag_id.encode("utf-8")).hexdigest()
     return digest in allowed
 
 
@@ -574,6 +596,9 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
     m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})$", clean_path)
     if m and method == "GET":
         tag_id = m.group(1)
+        if not _is_tasma_token_allowed(tag_id):
+            handler.send_json(404, {"ok": False, "code": "INVALID_TAG", "error": "Geçersiz veya kayıtlı olmayan NFC Tasma etiketi."})
+            return True
         count_flag = (query.get("count") or [""])[0] == "1"
         con = _get_db()
         try:
@@ -594,6 +619,9 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
     m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/activate$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
+        if not _is_tasma_token_allowed(tag_id):
+            handler.send_json(404, {"ok": False, "code": "INVALID_TAG", "error": "Geçersiz veya kayıtlı olmayan NFC Tasma etiketi."})
+            return True
         body, err = _read_json_body(handler)
         if err:
             handler.send_json(*err)
@@ -682,6 +710,9 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
     m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/verify-pin$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
+        if not _is_tasma_token_allowed(tag_id):
+            handler.send_json(404, {"ok": False, "code": "INVALID_TAG", "error": "Geçersiz veya kayıtlı olmayan NFC Tasma etiketi."})
+            return True
         body, err = _read_json_body(handler)
         if err:
             handler.send_json(*err)
@@ -712,6 +743,9 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
     m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})$", clean_path)
     if m and method == "PUT":
         tag_id = m.group(1)
+        if not _is_tasma_token_allowed(tag_id):
+            handler.send_json(404, {"ok": False, "code": "INVALID_TAG", "error": "Geçersiz veya kayıtlı olmayan NFC Tasma etiketi."})
+            return True
         body, err = _read_json_body(handler)
         if err:
             handler.send_json(*err)
@@ -789,6 +823,9 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
     m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/consent-receipt$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
+        if not _is_tasma_token_allowed(tag_id):
+            handler.send_json(404, {"ok": False, "code": "INVALID_TAG", "error": "Geçersiz veya kayıtlı olmayan NFC Tasma etiketi."})
+            return True
         body, err = _read_json_body(handler)
         if err:
             handler.send_json(*err)
@@ -813,6 +850,9 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
     m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/erase$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
+        if not _is_tasma_token_allowed(tag_id):
+            handler.send_json(404, {"ok": False, "code": "INVALID_TAG", "error": "Geçersiz veya kayıtlı olmayan NFC Tasma etiketi."})
+            return True
         body, err = _read_json_body(handler)
         if err:
             handler.send_json(*err)
