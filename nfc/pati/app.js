@@ -688,7 +688,7 @@
 
             <div style="margin-top:18px;">
               <button type="submit" id="activate-submit-btn" class="btn btn-primary btn-full">
-                ✓ Yasal Metinleri Onayla ve Pati #${esc(tagId)}'i Aktive Et
+                ✓ Yasal Metinleri Onayla ve PatiNFC'yi Aktive Et
               </button>
             </div>
 
@@ -806,7 +806,7 @@
       } catch (err) {
         showToast(err.message, "error");
         btn.disabled = false;
-        btn.textContent = `✓ Yasal Metinleri Onayla ve Pati #${tagId}'i Aktive Et`;
+        btn.textContent = "✓ Yasal Metinleri Onayla ve PatiNFC'yi Aktive Et";
       }
     };
   }
