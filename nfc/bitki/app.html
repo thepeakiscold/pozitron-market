@@ -682,6 +682,11 @@ async function localGetState() {
     fetch(`${API_BASE}/${encodeURIComponent(PLANT_ID)}`, { signal: AbortSignal.timeout(10000) }),
     loadCatalogData()
   ]);
+  if (res.status === 404) {
+    const err = new Error('INVALID_TAG');
+    err.code = 'INVALID_TAG';
+    throw err;
+  }
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const state = await res.json();
   if (!state.setup_done) {
@@ -765,9 +770,19 @@ async function init() {
       goTo('s-dash');
     }
   } catch (e) {
-    document.getElementById('err-msg').innerHTML =
-      `Bitki kataloğu yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.<br><br>` +
-      `<small style="opacity:.6">${e.message}</small>`;
+    if (e && e.code === 'INVALID_TAG') {
+      document.querySelector('#s-error .err-emoji').textContent = '🔒';
+      document.querySelector('#s-error .err-title').textContent = 'Geçersiz NFC Etiketi';
+      document.getElementById('err-msg').innerHTML =
+        `Bu bağlantı kayıtlı bir <b>Pozitron Bitki Kimliği</b> NFC etiketine ait değil.<br><br>` +
+        `<a href="${BASE}/tanitim" style="display:inline-block;margin-top:8px;padding:10px 20px;border-radius:50px;background:#2d9e56;color:#fff;text-decoration:none;font-weight:800">🌿 Ürünü İncele →</a>`;
+      const retryBtn = document.querySelector('#s-error .err-btn');
+      if (retryBtn) retryBtn.style.display = 'none';
+    } else {
+      document.getElementById('err-msg').innerHTML =
+        `Bitki kataloğu yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.<br><br>` +
+        `<small style="opacity:.6">${e.message}</small>`;
+    }
     goTo('s-error');
   }
 }

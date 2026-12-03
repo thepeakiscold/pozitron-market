@@ -13,6 +13,7 @@ __pycache__/
 data/users.json
 data/*users*
 *.csv
+*.xlsx
 *orders.json
 *secret*
 *cookie*
