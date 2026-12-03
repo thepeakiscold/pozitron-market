@@ -43,15 +43,15 @@
       }
     }
 
-    // 1c. GitHub Pages SPA Fallback for /nfc/tasma/<token>
-    if (path.startsWith("/nfc/tasma/")) {
+    // 1c. GitHub Pages SPA Fallback for /nfc/pati/<token>
+    if (path.startsWith("/nfc/pati/")) {
       const parts = path.split("/").filter(Boolean);
       if (parts.length === 3) {
         const seg = parts[2];
         if (["kvkk", "acik-riza", "kullanim-kosullari", "gizlilik", "admin"].includes(seg)) {
-          window.location.replace("/nfc/tasma/?p=" + encodeURIComponent(seg));
+          window.location.replace("/nfc/pati/?p=" + encodeURIComponent(seg));
         } else if (!["app", "index", "styles.css", "app.js", "legal.json", "preview.png"].includes(seg)) {
-          window.location.replace("/nfc/tasma/app?id=" + encodeURIComponent(seg));
+          window.location.replace("/nfc/pati/app?id=" + encodeURIComponent(seg));
         }
       }
     }

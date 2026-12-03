@@ -5,7 +5,7 @@
   const modalRoot = document.getElementById("modal-root");
   const toastRoot = document.getElementById("toast-root");
 
-  const BASE = "/nfc/tasma";
+  const BASE = "/nfc/pati";
   const API_ORIGIN = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ? window.location.origin
     : "https://api.pozitronmarket.com";
@@ -37,7 +37,7 @@
     if (url === "/api/legal") {
       targetUrl = `${BASE}/legal.json`;
     } else if (url.startsWith("/api/")) {
-      targetUrl = `${API_ORIGIN}/api/nfc/tasma${url.slice(4)}`;
+      targetUrl = `${API_ORIGIN}/api/nfc/pati${url.slice(4)}`;
     }
     const res = await fetch(targetUrl, {
       headers: { "Content-Type": "application/json", ...(options.headers || {}) },
@@ -163,7 +163,7 @@
           <a href="/kullanim-kosullari" rel="nofollow" data-nav>Kullanım Koşulları</a>
           <a href="/gizlilik" rel="nofollow" data-nav>Gizlilik Politikası</a>
         </div>
-        <div>PatiNFC • 6698 Sayılı KVKK Uyumlu Akıllı Evcil Hayvan Tasma Sistemi</div>
+        <div>PatiNFC • 6698 Sayılı KVKK Uyumlu Akıllı Evcil Hayvan Pati Sistemi</div>
       </footer>
     `;
   }
@@ -182,21 +182,21 @@
   // VIEW: HOME PAGE (/) — NO PUBLIC TAG DIRECTORY (PRIVACY PROTECTION)
   // ============================================================================
   async function renderHome() {
-    document.title = "PatiNFC — Akıllı NFC Evcil Hayvan Tasması";
+    document.title = "PatiNFC — Akıllı NFC Evcil Hayvan Patisı";
 
     appEl.innerHTML = `
       ${renderHeader()}
       <main class="container">
         <section class="card" style="text-align:center;padding:30px 22px;">
-          <span class="badge badge-primary">📡 NFC Akıllı Evcil Hayvan Tasması</span>
-          <h1 class="page-title" style="margin-top:12px;">Tasmadaki NFC Etiketini Okutun</h1>
+          <span class="badge badge-primary">📡 NFC Akıllı Evcil Hayvan Patisı</span>
+          <h1 class="page-title" style="margin-top:12px;">Künyedeki NFC Etiketini Okutun</h1>
           <p class="page-subtitle" style="max-width:480px;margin:8px auto 0;">
-            Her PatiNFC tasma kendine özel gizli bağlantıya sahiptir. Evcil hayvanınızın tasmasını aktive etmek
-            veya bulduğunuz bir evcil hayvanın sahibine ulaşmak için telefonunuzu doğrudan tasmadaki <strong>NFC</strong>
+            Her PatiNFC pati kendine özel gizli bağlantıya sahiptir. Evcil hayvanınızın NFC Pati kimliğini aktive etmek
+            veya bulduğunuz bir evcil hayvanın sahibine ulaşmak için telefonunuzu doğrudan künyedeki <strong>NFC</strong>
             bölgesine yaklaştırın.
           </p>
           <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <a href="/products/pozitron-akilli-nfc-tasma-kimligi" class="btn btn-primary">🛒 Ürünü İncele &amp; Satın Al</a>
+            <a href="/products/pozitron-akilli-nfc-pati-kimligi" class="btn btn-primary">🛒 Ürünü İncele &amp; Satın Al</a>
             <a href="https://iyzi.link/AK7uPw" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💳 iyzico ile Hemen Öde</a>
           </div>
         </section>
@@ -207,19 +207,19 @@
             <div class="detail-item" style="justify-content:flex-start;text-align:left;">
               <span class="step-num">1</span>
               <div>
-                <strong>İlk Okutma (Tasma Sahibi):</strong> Yasal KVKK ve açık rıza onayları verilerek evcil hayvan ve iletişim bilgileri kaydedilir.
+                <strong>İlk Okutma (Pati Sahibi):</strong> Yasal KVKK ve açık rıza onayları verilerek evcil hayvan ve iletişim bilgileri kaydedilir.
               </div>
             </div>
             <div class="detail-item" style="justify-content:flex-start;text-align:left;">
               <span class="step-num">2</span>
               <div>
-                <strong>Kayıp Durumunda (Bulan Kişi):</strong> Aynı tasma bağlantısı okutulduğunda tek dokunuşla arama, WhatsApp ve konum paylaşımı ekranı açılır.
+                <strong>Kayıp Durumunda (Bulan Kişi):</strong> Aynı NFC Pati bağlantısı okutulduğunda tek dokunuşla arama, WhatsApp ve konum paylaşımı ekranı açılır.
               </div>
             </div>
             <div class="detail-item" style="justify-content:flex-start;text-align:left;">
               <span class="step-num">3</span>
               <div>
-                <strong>Gizlilik & Arama Motoru Koruması:</strong> Tüm tasma sayfaları arama motorlarına kapalıdır (<code>noindex, nofollow</code>) ve başka kullanıcıların tasmaları listelenmez.
+                <strong>Gizlilik & Arama Motoru Koruması:</strong> Tüm NFC Pati sayfaları arama motorlarına kapalıdır (<code>noindex, nofollow</code>) ve başka kullanıcıların patiları listelenmez.
               </div>
             </div>
           </div>
@@ -260,7 +260,7 @@
           <span class="badge badge-primary">🔒 Korumalı Yönetim Paneli</span>
           <h1 class="page-title">Yönetici Girişi</h1>
           <p class="page-subtitle" style="margin-bottom:16px;">
-            Başka kullanıcıların tasma bağlantılarının gizliliğini korumak için tasma listesi ve yeni kod üretimi şifre ile korunmaktadır.
+            Başka kullanıcıların pati bağlantılarının gizliliğini korumak için pati listesi ve yeni kod üretimi şifre ile korunmaktadır.
           </p>
           <form id="admin-login-form" class="form-grid">
             <div class="field">
@@ -295,7 +295,7 @@
       return;
     }
 
-    document.title = "Tasma Yönetimi — PatiNFC";
+    document.title = "Pati Yönetimi — PatiNFC";
     let tags = [];
     try {
       const res = await api("/api/tags", { headers: { "X-Admin-Key": adminKey } });
@@ -316,15 +316,15 @@
       ${renderHeader("Yönetim", true)}
       <main class="container-wide">
         <section class="card">
-          <h1 class="page-title">NFC Tasma Kodları Yönetimi</h1>
+          <h1 class="page-title">NFC Pati Kodları Yönetimi</h1>
           <p class="page-subtitle">
-            Ürettiğiniz yeni 3D NFC tasmaları için kod oluşturun. Gerçek satışlarda başkalarının link tahmin edememesi için
+            Ürettiğiniz yeni 3D NFC patiları için kod oluşturun. Gerçek satışlarda başkalarının link tahmin edememesi için
             <strong>Rastgele Güvenli Kod</strong> (ör. <code>/k8p3m2x7</code>) seçeneğini kullanmanız önerilir.
           </p>
           <div class="form-row-2" style="margin-top:16px;">
             <form id="add-single-form" class="card-soft">
               <div class="field">
-                <label for="new-tag-id">Özel Tasma Kodu Ekle</label>
+                <label for="new-tag-id">Özel Pati Kodu Ekle</label>
                 <div style="display:flex;gap:8px;">
                   <input id="new-tag-id" type="text" placeholder="ör. 5 veya pati-05" required maxlength="24" />
                   <button type="submit" class="btn btn-primary btn-sm">Ekle</button>
@@ -333,7 +333,7 @@
             </form>
             <form id="add-batch-form" class="card-soft">
               <div class="field">
-                <label for="batch-count">Toplu Tasma Kodu Üret</label>
+                <label for="batch-count">Toplu Pati Kodu Üret</label>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <input id="batch-count" type="number" min="1" max="50" value="4" style="width:74px;" required />
                   <select id="batch-mode" style="flex:1;min-width:130px;">
@@ -348,7 +348,7 @@
         </section>
 
         <section class="card">
-          <h2 class="section-title">Kayıtlı Tasmalar (${tags.length})</h2>
+          <h2 class="section-title">Kayıtlı Patilar (${tags.length})</h2>
           <div class="tag-grid">
             ${tags
               .map((t) => {
@@ -358,7 +358,7 @@
                 return `
                   <div class="tag-tile">
                     <div class="tag-tile-head">
-                      <strong>Tasma #${esc(t.id)}</strong>
+                      <strong>Pati #${esc(t.id)}</strong>
                       ${
                         isAct
                           ? t.lost_mode
@@ -404,10 +404,10 @@
           body: JSON.stringify({ id }),
         });
         if (res.created.length) {
-          showToast(`Tasma #${res.created[0]} oluşturuldu.`, "success");
+          showToast(`Pati #${res.created[0]} oluşturuldu.`, "success");
           renderAdmin();
         } else {
-          showToast("Bu tasma kodu zaten mevcut.", "error");
+          showToast("Bu pati kodu zaten mevcut.", "error");
         }
       } catch (err) {
         showToast(err.message, "error");
@@ -424,7 +424,7 @@
           headers: { "X-Admin-Key": adminKey },
           body: JSON.stringify({ count, mode }),
         });
-        showToast(`${res.created.length} yeni tasma kodu oluşturuldu.`, "success");
+        showToast(`${res.created.length} yeni pati kodu oluşturuldu.`, "success");
         renderAdmin();
       } catch (err) {
         showToast(err.message, "error");
@@ -500,18 +500,18 @@
   }
 
   function renderUnknownTag(tagId) {
-    document.title = `Geçersiz Tasma Kodu — PatiNFC`;
+    document.title = `Geçersiz Pati Kodu — PatiNFC`;
     appEl.innerHTML = `
       ${renderHeader()}
       <main class="container">
         <div class="card" style="text-align:center;padding:34px 22px;">
           <div style="font-size:2.6rem;margin-bottom:8px;">🔎</div>
-          <h1 class="page-title">Geçersiz veya Tanımsız Tasma Kodu</h1>
+          <h1 class="page-title">Geçersiz veya Tanımsız Pati Kodu</h1>
           <p class="page-subtitle" style="margin-bottom:18px;">
-            Aradığınız tasma bağlantısı sistemde bulunamadı. Lütfen evcil hayvanın tasmasındaki NFC etiketini telefonunuza tekrar yaklaştırarak okutun.
+            Aradığınız NFC Pati bağlantısı sistemde bulunamadı. Lütfen evcil hayvanın patisındaki NFC etiketini telefonunuza tekrar yaklaştırarak okutun.
           </p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <a href="/products/pozitron-akilli-nfc-tasma-kimligi" class="btn btn-primary">🐾 PatiNFC Tasmasını İncele</a>
+            <a href="/products/pozitron-akilli-nfc-pati-kimligi" class="btn btn-primary">🐾 PatiNFC Patisını İncele</a>
             <a href="/" rel="nofollow" class="btn btn-outline" data-nav>Ana Sayfaya Dön</a>
           </div>
         </div>
@@ -525,18 +525,18 @@
   // STATE 1: FIRST-TIME ACTIVATION + KVKK CONSENT FORM
   // ============================================================================
   function renderActivationForm(tagId) {
-    document.title = `Tasma #${tagId} Aktivasyon — PatiNFC`;
+    document.title = `Pati #${tagId} Aktivasyon — PatiNFC`;
     let selectedSpecies = "kedi";
     let photoDataUrl = null;
 
     appEl.innerHTML = `
-      ${renderHeader(`Tasma #${tagId}`)}
+      ${renderHeader(`Pati #${tagId}`)}
       <main class="container">
         <section class="card">
           <span class="badge badge-warn">✨ İlk Aktivasyon • Henüz Kayıtlı Değil</span>
-          <h1 class="page-title">NFC Tasmanızı Aktive Edin</h1>
+          <h1 class="page-title">NFC Patinızı Aktive Edin</h1>
           <p class="page-subtitle">
-            Bu tasma (<code>/${esc(tagId)}</code>) ilk kez okutuldu. Yasal onayları tamamlayıp iletişim bilgilerinizi kaydettiğinizde,
+            Bu pati (<code>/${esc(tagId)}</code>) ilk kez okutuldu. Yasal onayları tamamlayıp iletişim bilgilerinizi kaydettiğinizde,
             evcil hayvanınız kaybolursa bu aynı NFC linkini okutan kişiler size doğrudan ulaşabilecektir.
           </p>
         </section>
@@ -594,7 +594,7 @@
             <h2 class="section-title"><span class="step-num">2</span> Sahip İletişim Bilgileri & Yönetim PIN'i</h2>
             <div class="form-grid">
               <div class="notice-box">
-                <strong>KVKK Veri Minimizasyonu Uyarısı:</strong> Bu alana yazdığınız iletişim bilgileri tasmayı okutan herkes tarafından görülür.
+                <strong>KVKK Veri Minimizasyonu Uyarısı:</strong> Bu alana yazdığınız iletişim bilgileri patiyı okutan herkes tarafından görülür.
                 Kişisel güvenliğiniz için <strong>açık ev/daire adresi veya T.C. kimlik numarası girmeyiniz</strong>; yalnızca telefon ve ilçe/mahalle yeterlidir.
               </div>
 
@@ -688,12 +688,12 @@
 
             <div style="margin-top:18px;">
               <button type="submit" id="activate-submit-btn" class="btn btn-primary btn-full">
-                ✓ Yasal Metinleri Onayla ve Tasma #${esc(tagId)}'i Aktive Et
+                ✓ Yasal Metinleri Onayla ve Pati #${esc(tagId)}'i Aktive Et
               </button>
             </div>
 
             <p style="margin:12px 2px 0;font-size:0.76rem;line-height:1.45;color:var(--text-muted);">
-              Yasal bilgilendirme: Dijital tasma platformu ve NFC yönlendirme sisteminin aktif çalışma garantisi ilk aktivasyon tarihinden itibaren 1 (bir) yıl süreyle geçerlidir; 1 yıllık sürenin ardından hizmetin devamı veya yenilenmesi Platform koşullarına tabidir (Kullanım Koşulları m.6, KVKK Aydınlatma Metni m.7). Onaylarınız tarih, saat, IP ve metin sürümü (v1.1) ile hukuki ispat amacıyla kayıt altına alınır.
+              Yasal bilgilendirme: Dijital pati platformu ve NFC yönlendirme sisteminin aktif çalışma garantisi ilk aktivasyon tarihinden itibaren 1 (bir) yıl süreyle geçerlidir; 1 yıllık sürenin ardından hizmetin devamı veya yenilenmesi Platform koşullarına tabidir (Kullanım Koşulları m.6, KVKK Aydınlatma Metni m.7). Onaylarınız tarih, saat, IP ve metin sürümü (v1.1) ile hukuki ispat amacıyla kayıt altına alınır.
             </p>
           </section>
         </form>
@@ -800,13 +800,13 @@
             consent_kullanim_kosullari: cTerms,
           }),
         });
-        showToast("Tasmanız aktive edildi! Artık bu linkte iletişim bilgileriniz görünür.", "success");
+        showToast("NFC Pati kimliğiniz aktive edildi! Artık bu linkte iletişim bilgileriniz görünür.", "success");
         renderPublicPetCard(res.tag);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
         showToast(err.message, "error");
         btn.disabled = false;
-        btn.textContent = `✓ Yasal Metinleri Onayla ve Tasma #${tagId}'i Aktive Et`;
+        btn.textContent = `✓ Yasal Metinleri Onayla ve Pati #${tagId}'i Aktive Et`;
       }
     };
   }
@@ -819,7 +819,7 @@
     document.title = `${tag.pet_name} — Acil İletişim | PatiNFC`;
 
     const waMsg = encodeURIComponent(
-      `Merhaba ${tag.owner_name}, ${tag.pet_name} isimli evcil hayvanınızı buldum ve NFC tasmasını okuttum!`
+      `Merhaba ${tag.owner_name}, ${tag.pet_name} isimli evcil hayvanınızı buldum ve NFC NFC Pati kimliğini okuttum!`
     );
     const waHref = tag.phone_primary_e164 ? `https://wa.me/${tag.phone_primary_e164}?text=${waMsg}` : "";
     const telHref = tag.phone_primary_e164 ? `tel:+${tag.phone_primary_e164}` : "";
@@ -827,7 +827,7 @@
     const secTelHref = tag.phone_secondary_e164 ? `tel:+${tag.phone_secondary_e164}` : "";
 
     appEl.innerHTML = `
-      ${renderHeader(`Tasma #${tag.id}`)}
+      ${renderHeader(`Pati #${tag.id}`)}
       <main class="container">
         ${
           tag.lost_mode
@@ -999,7 +999,7 @@
   // ============================================================================
   function openPinPrompt(tagId) {
     openModal(
-      `Tasma #${tagId} — Sahip Doğrulama`,
+      `Pati #${tagId} — Sahip Doğrulama`,
       `
         <p>Bilgileri güncellemek, Kayıp Alarmını açıp kapatmak veya <strong>KVKK m.11</strong> kapsamında tüm verilerinizi silmek için aktivasyonda belirlediğiniz PIN kodunu girin.</p>
         <form id="pin-verify-form" class="field" style="margin-top:12px;">
@@ -1034,7 +1034,7 @@
   }
 
   function renderOwnerDashboard(tag, pin, lastConsent) {
-    document.title = `Tasma #${tag.id} Yönetimi — PatiNFC`;
+    document.title = `Pati #${tag.id} Yönetimi — PatiNFC`;
     let newPhotoDataUrl = null;
     let removePhoto = false;
 
@@ -1045,7 +1045,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
               <span class="badge badge-success">🔓 Sahip Oturumu Açık</span>
-              <h1 class="page-title" style="margin-top:8px;">Tasma #${esc(tag.id)} Ayarları</h1>
+              <h1 class="page-title" style="margin-top:8px;">Pati #${esc(tag.id)} Ayarları</h1>
             </div>
             <button type="button" id="back-to-card-btn" class="btn btn-outline btn-sm">← Kart Görünümüne Dön</button>
           </div>
@@ -1058,7 +1058,7 @@
           <h2 class="section-title">Profil & Kayıp Alarmı</h2>
           <div class="form-grid">
             <label class="toggle-row" style="border-color:${tag.lost_mode ? "#dc2626" : "var(--border)"};background:${tag.lost_mode ? "#fef2f2" : "var(--surface-soft)"};">
-              <span>🚨 <strong>KAYIP ALARMI MODU</strong> (Tasma sayfasında kırmızı acil uyarı gösterir)</span>
+              <span>🚨 <strong>KAYIP ALARMI MODU</strong> (Pati sayfasında kırmızı acil uyarı gösterir)</span>
               <input id="ed_lost_mode" type="checkbox" ${tag.lost_mode ? "checked" : ""} />
             </label>
 
@@ -1167,7 +1167,7 @@
             <h4>Açık Rızayı Geri Çek ve Tüm Verileri Kalıcı Olarak Sil</h4>
             <p>
               KVKK m.11 uyarınca açık rızanızı dilediğiniz an geri çekebilirsiniz. Bu işlem adınızı, telefon numaralarınızı,
-              fotoğrafı ve tüm profil verilerinizi kalıcı olarak siler ve <code>/${esc(tag.id)}</code> tasma bağlantısını tekrar ilk aktivasyon durumuna sıfırlar.
+              fotoğrafı ve tüm profil verilerinizi kalıcı olarak siler ve <code>/${esc(tag.id)}</code> NFC Pati bağlantısını tekrar ilk aktivasyon durumuna sıfırlar.
             </p>
             <button type="button" id="erase-tag-btn" class="btn btn-danger btn-sm">
               🗑️ Rızayı Geri Çek ve Tüm Verilerimi Sil
@@ -1257,7 +1257,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `kvkk_onay_belgesi_tasma_${tag.id}.json`;
+        a.download = `kvkk_onay_belgesi_pati_${tag.id}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast("KVKK onay belgesi indirildi.", "success");
@@ -1269,7 +1269,7 @@
     document.getElementById("erase-tag-btn").onclick = () => {
       openModal(
         "KVKK Kalıcı Veri Silme Onayı",
-        `<p><strong>${esc(tag.pet_name)}</strong> profiline ait tüm iletişim bilgileriniz, fotoğrafınız ve PIN kodunuz kalıcı olarak silinecek ve <code>/${esc(tag.id)}</code> tasma linki tekrar boş (aktivasyon bekliyor) durumuna dönecektir. Onaylıyor musunuz?</p>`,
+        `<p><strong>${esc(tag.pet_name)}</strong> profiline ait tüm iletişim bilgileriniz, fotoğrafınız ve PIN kodunuz kalıcı olarak silinecek ve <code>/${esc(tag.id)}</code> NFC Pati linki tekrar boş (aktivasyon bekliyor) durumuna dönecektir. Onaylıyor musunuz?</p>`,
         `
           <button type="button" class="btn btn-outline btn-sm" id="erase-cancel-btn">Vazgeç</button>
           <button type="button" class="btn btn-danger btn-sm" id="erase-confirm-btn">Evet, Tüm Verilerimi Sil</button>

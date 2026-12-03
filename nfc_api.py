@@ -19,8 +19,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 NFC_DB_PATH = os.path.join(BASE_DIR, "data", "nfc.db")
 BITKI_CATALOG_PATH = os.path.join(BASE_DIR, "nfc", "bitki", "catalog.json")
 BITKI_ALLOWED_HASHES_PATH = os.path.join(BASE_DIR, "nfc", "bitki", "allowed_hashes.json")
-TASMA_LEGAL_PATH = os.path.join(BASE_DIR, "nfc", "tasma", "legal.json")
-TASMA_ALLOWED_HASHES_PATH = os.path.join(BASE_DIR, "nfc", "tasma", "allowed_hashes.json")
+TASMA_LEGAL_PATH = os.path.join(BASE_DIR, "nfc", "pati", "legal.json")
+TASMA_ALLOWED_HASHES_PATH = os.path.join(BASE_DIR, "nfc", "pati", "allowed_hashes.json")
 
 TR_TZ = timezone(timedelta(hours=3))
 MAX_NFC_BODY_BYTES = 4 * 1024 * 1024  # 4 MB (supports base64 pet photos)
@@ -589,11 +589,11 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
         return True
 
     # ─── NFC TASMA (PATINFC) ROUTES ──────────────────────────────────────────
-    if clean_path == "/api/nfc/tasma/legal" and method == "GET":
+    if clean_path == "/api/nfc/pati/legal" and method == "GET":
         handler.send_json(200, _load_tasma_legal())
         return True
 
-    m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})$", clean_path)
+    m = re.match(r"^/api/nfc/pati/tag/([a-zA-Z0-9_-]{1,40})$", clean_path)
     if m and method == "GET":
         tag_id = m.group(1)
         if not _is_tasma_token_allowed(tag_id):
@@ -616,7 +616,7 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
         handler.send_json(200, payload)
         return True
 
-    m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/activate$", clean_path)
+    m = re.match(r"^/api/nfc/pati/tag/([a-zA-Z0-9_-]{1,40})/activate$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
         if not _is_tasma_token_allowed(tag_id):
@@ -707,7 +707,7 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
         handler.send_json(200, {"ok": True, "tag": pub})
         return True
 
-    m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/verify-pin$", clean_path)
+    m = re.match(r"^/api/nfc/pati/tag/([a-zA-Z0-9_-]{1,40})/verify-pin$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
         if not _is_tasma_token_allowed(tag_id):
@@ -740,7 +740,7 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
         handler.send_json(200, {"ok": True, "tag": pub, "last_consent": last_consent})
         return True
 
-    m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})$", clean_path)
+    m = re.match(r"^/api/nfc/pati/tag/([a-zA-Z0-9_-]{1,40})$", clean_path)
     if m and method == "PUT":
         tag_id = m.group(1)
         if not _is_tasma_token_allowed(tag_id):
@@ -820,7 +820,7 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
         handler.send_json(200, {"ok": True, "tag": pub})
         return True
 
-    m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/consent-receipt$", clean_path)
+    m = re.match(r"^/api/nfc/pati/tag/([a-zA-Z0-9_-]{1,40})/consent-receipt$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
         if not _is_tasma_token_allowed(tag_id):
@@ -847,7 +847,7 @@ def handle_nfc_request(handler, method: str, path: str, query: dict) -> bool:
         handler.send_json(200, receipt)
         return True
 
-    m = re.match(r"^/api/nfc/tasma/tag/([a-zA-Z0-9_-]{1,40})/erase$", clean_path)
+    m = re.match(r"^/api/nfc/pati/tag/([a-zA-Z0-9_-]{1,40})/erase$", clean_path)
     if m and method == "POST":
         tag_id = m.group(1)
         if not _is_tasma_token_allowed(tag_id):
