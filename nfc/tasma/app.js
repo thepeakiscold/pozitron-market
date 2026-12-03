@@ -6,7 +6,9 @@
   const toastRoot = document.getElementById("toast-root");
 
   const BASE = "/nfc/tasma";
-  const STORAGE_PREFIX = "pozitron_nfc_tasma_v1_";
+  const API_ORIGIN = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ? window.location.origin
+    : "https://api.pozitronmarket.com";
   let legalCache = null;
 
   // ============================================================================
@@ -30,254 +32,25 @@
     setTimeout(() => el.remove(), 3800);
   }
 
-  function _utcNowIso() {
-    return new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-  }
-
-  function _normalizePhone(raw) {
-    const s = String(raw || "").trim();
-    if (!s) return ["", ""];
-    let digits = s.replace(/[^\d+]/g, "");
-    if (digits.startsWith("00")) digits = "+" + digits.slice(2);
-    const onlyDigits = digits.replace(/\D/g, "");
-    if (onlyDigits.length === 10 && onlyDigits.startsWith("5")) {
-      return ["0" + onlyDigits, "+90" + onlyDigits];
-    }
-    if (onlyDigits.length === 11 && onlyDigits.startsWith("05")) {
-      return [onlyDigits, "+90" + onlyDigits.slice(1)];
-    }
-    if (onlyDigits.length === 12 && onlyDigits.startsWith("905")) {
-      return ["0" + onlyDigits.slice(2), "+" + onlyDigits];
-    }
-    return [s, digits.startsWith("+") ? digits : (onlyDigits ? "+" + onlyDigits : "")];
-  }
-
-  async function _hashPin(pin, salt) {
-    const text = `${salt}:${pin}`;
-    if (window.crypto && window.crypto.subtle) {
-      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-      return `${salt}$${hex}`;
-    }
-    return `${salt}$${btoa(text)}`;
-  }
-
-  async function _verifyPin(pin, stored) {
-    if (!stored || !stored.includes("$")) return false;
-    const salt = stored.split("$")[0];
-    return (await _hashPin(pin, salt)) === stored;
-  }
-
-  function _readTagRecord(tagId) {
-    try {
-      const raw = localStorage.getItem(STORAGE_PREFIX + tagId);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return {
-      id: tagId,
-      status: "unclaimed",
-      pet_name: "",
-      pet_species: "kedi",
-      pet_breed: "",
-      pet_notes: "",
-      microchip_no: "",
-      photo_path: "",
-      owner_name: "",
-      phone_primary: "",
-      phone_secondary: "",
-      whatsapp_enabled: true,
-      sms_enabled: true,
-      district: "",
-      reward_note: "",
-      lost_mode: false,
-      pin_hash: "",
-      legal_version: "1.0",
-      activated_at: null,
-      updated_at: null,
-      scan_count: 0,
-      last_consent: null,
-    };
-  }
-
-  function _writeTagRecord(tagId, rec) {
-    localStorage.setItem(STORAGE_PREFIX + tagId, JSON.stringify(rec));
-  }
-
-  function _toPublicTag(rec) {
-    const [dispP, e164P] = _normalizePhone(rec.phone_primary || "");
-    const [dispS, e164S] = _normalizePhone(rec.phone_secondary || "");
-    return {
-      exists: true,
-      id: rec.id,
-      status: rec.status || "unclaimed",
-      pet_name: rec.pet_name || "",
-      pet_species: rec.pet_species || "kedi",
-      pet_breed: rec.pet_breed || "",
-      pet_notes: rec.pet_notes || "",
-      microchip_no: rec.microchip_no || "",
-      photo_path: rec.photo_path || "",
-      owner_name: rec.owner_name || "",
-      phone_primary: dispP || (rec.phone_primary || ""),
-      phone_primary_e164: e164P || "",
-      phone_secondary: dispS || (rec.phone_secondary || ""),
-      phone_secondary_e164: e164S || "",
-      whatsapp_enabled: Boolean(rec.whatsapp_enabled),
-      sms_enabled: Boolean(rec.sms_enabled),
-      district: rec.district || "",
-      reward_note: rec.reward_note || "",
-      lost_mode: Boolean(rec.lost_mode),
-      legal_version: rec.legal_version || "1.0",
-      activated_at: rec.activated_at || null,
-      updated_at: rec.updated_at || null,
-      scan_count: rec.scan_count || 0,
-    };
-  }
-
-  function _apiErr(msg, status = 400) {
-    const err = new Error(msg);
-    err.status = status;
-    err.data = { error: msg };
-    throw err;
-  }
-
   async function api(url, options = {}) {
-    const method = (options.method || "GET").toUpperCase();
-    const parsed = new URL(url, window.location.origin);
-    const path = parsed.pathname;
-    const body = options.body ? JSON.parse(options.body) : {};
-
-    if (path === "/api/legal" && method === "GET") {
-      const res = await fetch(`${BASE}/legal.json`);
-      if (!res.ok) _apiErr("Yasal metinler yüklenemedi.", res.status);
-      return await res.json();
+    let targetUrl = url;
+    if (url === "/api/legal") {
+      targetUrl = `${BASE}/legal.json`;
+    } else if (url.startsWith("/api/")) {
+      targetUrl = `${API_ORIGIN}/api/nfc/tasma${url.slice(4)}`;
     }
-
-    // GET /api/tag/<id>
-    let m = path.match(/^\/api\/tag\/([a-zA-Z0-9_-]{1,24})$/);
-    if (m && method === "GET") {
-      const tagId = decodeURIComponent(m[1]);
-      const rec = _readTagRecord(tagId);
-      if (rec.status === "active" && parsed.searchParams.get("count") === "1") {
-        rec.scan_count = (rec.scan_count || 0) + 1;
-        _writeTagRecord(tagId, rec);
-      }
-      return _toPublicTag(rec);
+    const res = await fetch(targetUrl, {
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      ...options,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || `Sunucu hatası (${res.status})`);
+      err.status = res.status;
+      err.data = data;
+      throw err;
     }
-
-    // POST /api/tag/<id>/activate
-    m = path.match(/^\/api\/tag\/([a-zA-Z0-9_-]{1,24})\/activate$/);
-    if (m && method === "POST") {
-      const tagId = decodeURIComponent(m[1]);
-      const rec = _readTagRecord(tagId);
-      if (rec.status === "active") _apiErr("Bu tasma zaten aktive edilmiş.", 409);
-      const pin = String(body.pin || "").trim();
-      if (!/^\d{4,6}$/.test(pin)) _apiErr("PIN kodu 4 ile 6 rakam arasında olmalıdır.");
-      if (!(body.consent_kvkk_aydinlatma && body.consent_acik_riza && body.consent_kullanim_kosullari)) {
-        _apiErr("Tüm KVKK ve yasal onaylar zorunludur.");
-      }
-      const salt = Math.random().toString(36).slice(2, 12);
-      const now = _utcNowIso();
-      const legal = await getLegal().catch(() => ({ version: "1.0" }));
-      rec.status = "active";
-      rec.pet_name = String(body.pet_name || "").trim().slice(0, 80);
-      rec.pet_species = String(body.pet_species || "kedi").trim();
-      rec.pet_breed = String(body.pet_breed || "").trim().slice(0, 80);
-      rec.pet_notes = String(body.pet_notes || "").trim().slice(0, 600);
-      rec.microchip_no = String(body.microchip_no || "").trim().slice(0, 40);
-      rec.photo_path = body.photo_data_url || "";
-      rec.owner_name = String(body.owner_name || "").trim().slice(0, 80);
-      rec.phone_primary = String(body.phone_primary || "").trim().slice(0, 30);
-      rec.phone_secondary = String(body.phone_secondary || "").trim().slice(0, 30);
-      rec.whatsapp_enabled = Boolean(body.whatsapp_enabled);
-      rec.sms_enabled = Boolean(body.sms_enabled);
-      rec.district = String(body.district || "").trim().slice(0, 80);
-      rec.reward_note = String(body.reward_note || "").trim().slice(0, 200);
-      rec.lost_mode = false;
-      rec.pin_hash = await _hashPin(pin, salt);
-      rec.legal_version = legal.version || "1.0";
-      rec.activated_at = now;
-      rec.updated_at = now;
-      rec.scan_count = 0;
-      rec.last_consent = {
-        tag_id: tagId,
-        action: "activate",
-        legal_version: rec.legal_version,
-        consented_at: now,
-        kvkk_aydinlatma: true,
-        acik_riza: true,
-        kullanim_kosullari: true,
-      };
-      _writeTagRecord(tagId, rec);
-      return { ok: true, tag: _toPublicTag(rec) };
-    }
-
-    // POST /api/tag/<id>/verify-pin
-    m = path.match(/^\/api\/tag\/([a-zA-Z0-9_-]{1,24})\/verify-pin$/);
-    if (m && method === "POST") {
-      const tagId = decodeURIComponent(m[1]);
-      const rec = _readTagRecord(tagId);
-      if (rec.status !== "active") _apiErr("Tasma henüz aktive edilmemiş.", 404);
-      const ok = await _verifyPin(String(body.pin || "").trim(), rec.pin_hash);
-      if (!ok) _apiErr("PIN kodu hatalı.", 403);
-      return { ok: true, tag: _toPublicTag(rec), last_consent: rec.last_consent };
-    }
-
-    // PUT /api/tag/<id>
-    m = path.match(/^\/api\/tag\/([a-zA-Z0-9_-]{1,24})$/);
-    if (m && method === "PUT") {
-      const tagId = decodeURIComponent(m[1]);
-      const rec = _readTagRecord(tagId);
-      if (rec.status !== "active") _apiErr("Tasma bulunamadı.", 404);
-      const ok = await _verifyPin(String(body.pin || "").trim(), rec.pin_hash);
-      if (!ok) _apiErr("PIN kodu hatalı.", 403);
-      const newPin = String(body.new_pin || "").trim();
-      if (newPin) {
-        if (!/^\d{4,6}$/.test(newPin)) _apiErr("Yeni PIN 4 ile 6 rakam arasında olmalıdır.");
-        const salt = Math.random().toString(36).slice(2, 12);
-        rec.pin_hash = await _hashPin(newPin, salt);
-      }
-      rec.lost_mode = Boolean(body.lost_mode);
-      rec.pet_name = String(body.pet_name || rec.pet_name).trim().slice(0, 80);
-      rec.pet_species = String(body.pet_species || rec.pet_species).trim();
-      rec.pet_breed = String(body.pet_breed ?? rec.pet_breed).trim().slice(0, 80);
-      rec.microchip_no = String(body.microchip_no ?? rec.microchip_no).trim().slice(0, 40);
-      rec.pet_notes = String(body.pet_notes ?? rec.pet_notes).trim().slice(0, 600);
-      rec.owner_name = String(body.owner_name || rec.owner_name).trim().slice(0, 80);
-      rec.district = String(body.district ?? rec.district).trim().slice(0, 80);
-      rec.phone_primary = String(body.phone_primary || rec.phone_primary).trim().slice(0, 30);
-      rec.phone_secondary = String(body.phone_secondary ?? rec.phone_secondary).trim().slice(0, 30);
-      rec.whatsapp_enabled = Boolean(body.whatsapp_enabled);
-      rec.sms_enabled = Boolean(body.sms_enabled);
-      rec.reward_note = String(body.reward_note ?? rec.reward_note).trim().slice(0, 200);
-      if (body.remove_photo) rec.photo_path = "";
-      else if (body.photo_data_url) rec.photo_path = body.photo_data_url;
-      rec.updated_at = _utcNowIso();
-      _writeTagRecord(tagId, rec);
-      return { ok: true, tag: _toPublicTag(rec) };
-    }
-
-    // POST /api/tag/<id>/consent-receipt
-    m = path.match(/^\/api\/tag\/([a-zA-Z0-9_-]{1,24})\/consent-receipt$/);
-    if (m && method === "POST") {
-      const tagId = decodeURIComponent(m[1]);
-      const rec = _readTagRecord(tagId);
-      const ok = await _verifyPin(String(body.pin || "").trim(), rec.pin_hash);
-      if (!ok) _apiErr("PIN kodu hatalı.", 403);
-      return rec.last_consent || { tag_id: tagId, legal_version: rec.legal_version, consented_at: rec.activated_at };
-    }
-
-    // POST /api/tag/<id>/erase
-    m = path.match(/^\/api\/tag\/([a-zA-Z0-9_-]{1,24})\/erase$/);
-    if (m && method === "POST") {
-      const tagId = decodeURIComponent(m[1]);
-      const rec = _readTagRecord(tagId);
-      const ok = await _verifyPin(String(body.pin || "").trim(), rec.pin_hash);
-      if (!ok) _apiErr("PIN kodu hatalı.", 403);
-      localStorage.removeItem(STORAGE_PREFIX + tagId);
-      return { ok: true };
-    }
-
-    _apiErr("Bu özellik yalnızca sunucu modunda kullanılabilir.", 501);
+    return data;
   }
 
   async function getLegal() {

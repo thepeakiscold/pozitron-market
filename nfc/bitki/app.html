@@ -661,62 +661,13 @@ let   CATEGORIES = [];
 let   activeCat  = 'all';
 
 /* ═══════════════════════════════════════
-   STATIC LOCAL STORAGE ADAPTER (GitHub Pages)
+   CLOUD API ADAPTER (api.pozitronmarket.com)
 ═══════════════════════════════════════ */
-const STORAGE_KEY = `pozitron_nfc_bitki_v1_${PLANT_ID}`;
+const API_ORIGIN = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? location.origin
+  : 'https://api.pozitronmarket.com';
+const API_BASE = `${API_ORIGIN}/api/nfc/bitki`;
 let _catalogCache = null;
-
-function _nowIso() {
-  return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-}
-
-function _trDateParts(dateObj) {
-  const trMs = dateObj.getTime() + 3 * 3600 * 1000;
-  const d = new Date(trMs);
-  return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
-}
-
-function _calendarDaysSince(isoStr) {
-  if (!isoStr) return null;
-  const last = new Date(isoStr);
-  if (isNaN(last.getTime())) return null;
-  const nowP = _trDateParts(new Date());
-  const lastP = _trDateParts(last);
-  const nowUtc = Date.UTC(nowP.y, nowP.m, nowP.d);
-  const lastUtc = Date.UTC(lastP.y, lastP.m, lastP.d);
-  return Math.max(0, Math.round((nowUtc - lastUtc) / 86400000));
-}
-
-function _daysUntil(lastDoneIso, intervalDays) {
-  if (!lastDoneIso) return 0;
-  const elapsed = _calendarDaysSince(lastDoneIso);
-  if (elapsed === null) return 0;
-  return Math.max(intervalDays - elapsed, 0);
-}
-
-function _isoFromSetupWatering(daysAgo, dateStr) {
-  const nowP = _trDateParts(new Date());
-  const todayUtc = Date.UTC(nowP.y, nowP.m, nowP.d);
-  let targetUtc = null;
-
-  if (dateStr) {
-    const m = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) {
-      const candidate = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      if (candidate <= todayUtc) targetUtc = candidate;
-    }
-  } else if (daysAgo !== null && daysAgo !== undefined && String(daysAgo) !== '') {
-    const n = parseInt(daysAgo, 10);
-    if (!isNaN(n) && n >= 0 && n <= 365) {
-      targetUtc = todayUtc - n * 86400000;
-    }
-  }
-
-  if (targetUtc === null) return null;
-  if (targetUtc === todayUtc) return _nowIso();
-  // TR 12:00 noon = 09:00 UTC
-  return new Date(targetUtc + 9 * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
-}
 
 async function loadCatalogData() {
   if (_catalogCache) return _catalogCache;
@@ -726,113 +677,60 @@ async function loadCatalogData() {
   return _catalogCache;
 }
 
-function _readRecord() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  return {
-    plant_id: PLANT_ID,
-    plant_key: null,
-    plant_name: null,
-    nickname: null,
-    setup_done: false,
-    legal_accepted_at: null,
-    schedule: [],
-    waterings: []
-  };
-}
-
-function _writeRecord(rec) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(rec));
-}
-
 async function localGetState() {
-  const cat = await loadCatalogData();
-  const rec = _readRecord();
-  const plants = cat.plants || {};
-  const info = (rec.plant_key && plants[rec.plant_key]) ? plants[rec.plant_key] : null;
-  const schedule = (rec.schedule || []).map(item => ({
-    ...item,
-    days_remaining: _daysUntil(item.last_done_at, item.interval_days)
-  }));
-  return {
-    plant_id: PLANT_ID,
-    setup_done: Boolean(rec.setup_done && info),
-    plant_key: rec.plant_key,
-    plant_name: rec.plant_name,
-    nickname: rec.nickname,
-    catalog: !(rec.setup_done && info) ? plants : null,
-    categories: !(rec.setup_done && info) ? (cat.categories || []) : null,
-    info,
-    schedule,
-    waterings: (rec.waterings || []).slice(0, 30)
-  };
+  const [res, cat] = await Promise.all([
+    fetch(`${API_BASE}/${encodeURIComponent(PLANT_ID)}`, { signal: AbortSignal.timeout(10000) }),
+    loadCatalogData()
+  ]);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const state = await res.json();
+  if (!state.setup_done) {
+    state.catalog = state.catalog || cat.plants || {};
+    state.categories = state.categories || cat.categories || [];
+  } else if (!state.info && state.plant_key && cat.plants && cat.plants[state.plant_key]) {
+    state.info = cat.plants[state.plant_key];
+  }
+  return state;
 }
 
 async function localSaveSetup(payload) {
-  const cat = await loadCatalogData();
-  const plants = cat.plants || {};
-  const plantKey = payload.plant_key || '';
-  const info = plants[plantKey];
-  if (!info) return { ok: false, error: 'Geçersiz bitki türü' };
-
-  const rec = _readRecord();
-  const nickname = (payload.nickname || '').trim() || null;
-  const initialWaterTs = _isoFromSetupWatering(payload.last_watered_days_ago, payload.last_watered_date);
-  const tasks = Array.isArray(info.tasks) ? info.tasks : [];
-
-  rec.plant_key = plantKey;
-  rec.plant_name = info.name;
-  rec.nickname = nickname;
-  rec.setup_done = true;
-  if (payload.legal_accepted && !rec.legal_accepted_at) {
-    rec.legal_accepted_at = _nowIso();
-  }
-  rec.waterings = initialWaterTs ? [initialWaterTs] : [];
-  rec.schedule = tasks.map(([task, interval], idx) => ({
-    id: idx + 1,
-    plant_id: PLANT_ID,
-    task,
-    interval_days: interval,
-    last_done_at: (initialWaterTs && task === 'Sulama') ? initialWaterTs : null
-  }));
-  _writeRecord(rec);
-  return { ok: true, initial_watered_at: initialWaterTs };
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(PLANT_ID)}/setup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10000)
+  });
+  return await res.json();
 }
 
-function localRecordWater() {
-  const rec = _readRecord();
-  const ts = _nowIso();
-  rec.waterings = [ts, ...(rec.waterings || [])].slice(0, 30);
-  rec.schedule = (rec.schedule || []).map(item =>
-    item.task === 'Sulama' ? { ...item, last_done_at: ts } : item
-  );
-  _writeRecord(rec);
-  return { ok: true, watered_at: ts };
+async function localRecordWater() {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(PLANT_ID)}/water`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+    signal: AbortSignal.timeout(10000)
+  });
+  return await res.json();
 }
 
-function localUndoWater() {
-  const rec = _readRecord();
-  if (rec.waterings && rec.waterings.length > 0) {
-    rec.waterings = rec.waterings.slice(1);
-    const prevTs = rec.waterings.length > 0 ? rec.waterings[0] : null;
-    rec.schedule = (rec.schedule || []).map(item =>
-      item.task === 'Sulama' ? { ...item, last_done_at: prevTs } : item
-    );
-    _writeRecord(rec);
-  }
-  return { ok: true };
+async function localUndoWater() {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(PLANT_ID)}/water/undo`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+    signal: AbortSignal.timeout(10000)
+  });
+  return await res.json();
 }
 
-function localCompleteTask(taskId) {
-  const rec = _readRecord();
-  const ts = _nowIso();
-  rec.schedule = (rec.schedule || []).map(item =>
-    Number(item.id) === Number(taskId) ? { ...item, last_done_at: ts } : item
-  );
-  _writeRecord(rec);
-  return { ok: true };
+async function localCompleteTask(taskId) {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(PLANT_ID)}/task/${encodeURIComponent(taskId)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{}',
+    signal: AbortSignal.timeout(10000)
+  });
+  return await res.json();
 }
 
 /* ═══════════════════════════════════════
@@ -1737,7 +1635,7 @@ async function doWater(force = false) {
   spawnDrops();
 
   try {
-    const data = localRecordWater();
+    const data = await localRecordWater();
     if (data.ok) {
       STATE = await localGetState();
       buildDashboard();
@@ -1797,7 +1695,7 @@ function confirmForceWater() {
 
 async function undoLastWater() {
   try {
-    const data = localUndoWater();
+    const data = await localUndoWater();
     if (data.ok) {
       STATE = await localGetState();
       buildDashboard();
@@ -1813,7 +1711,7 @@ async function markDone(taskId, btn) {
   const orig = btn.textContent;
   btn.textContent = '...';
   try {
-    const data = localCompleteTask(taskId);
+    const data = await localCompleteTask(taskId);
     if (data.ok) {
       showToast('✅ Kayıt edildi!');
       if (navigator.vibrate) navigator.vibrate(30);

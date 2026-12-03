@@ -21,6 +21,7 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.utils import formatdate, make_msgid
+import nfc_api
 from database import (
     get_db, init_db, hash_password, verify_password, get_setting, set_setting, get_all_settings,
     is_subagent_enabled, set_subagent_enabled, get_all_subagents_config
@@ -1074,6 +1075,9 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
         path = parsed.path
         query = urllib.parse.parse_qs(parsed.query)
 
+        if path.startswith('/api/nfc/') and nfc_api.handle_nfc_request(self, 'GET', path, query):
+            return
+
         # SEO Endpoints
         if path == '/robots.txt':
             robots_txt = "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /bots\nSitemap: https://pozitronmarket.com/sitemap.xml\n"
@@ -1593,6 +1597,10 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+        query = urllib.parse.parse_qs(parsed.query)
+
+        if path.startswith('/api/nfc/') and nfc_api.handle_nfc_request(self, 'POST', path, query):
+            return
 
         if path == '/api/iyzico/callback':
             length = int(self.headers.get('Content-Length', 0))
@@ -1679,6 +1687,10 @@ class PozitronRequestHandler(http.server.SimpleHTTPRequestHandler):
     def do_PUT(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+        query = urllib.parse.parse_qs(parsed.query)
+
+        if path.startswith('/api/nfc/') and nfc_api.handle_nfc_request(self, 'PUT', path, query):
+            return
         if path in ('/bots', '/bots.html', '/api/telemetry'):
             try:
                 content_length = int(self.headers.get('Content-Length', 0) or 0)
