@@ -164,6 +164,9 @@
           <a href="/gizlilik" rel="nofollow" data-nav>Gizlilik Politikası</a>
         </div>
         <div>PatiNFC • 6698 Sayılı KVKK Uyumlu Akıllı Evcil Hayvan Pati Sistemi</div>
+        <div style="margin-top:10px;">
+          <a href="mailto:pozitronkurumsal@gmail.com?subject=PatiNFC%20Destek" class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:0.8rem;">✉️ Destek (pozitronkurumsal@gmail.com)</a>
+        </div>
       </footer>
     `;
   }
