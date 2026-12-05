@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Çengel English — Yönetici Paneli</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111c33;
+      --border: #233355;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --sky: #0ea5e9;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    input, button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    input[type="password"], input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 11px 13px;
+      background: #0a1326;
+      border: 1px solid var(--border);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .btn {
+      cursor: pointer;
+      border: none;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--sky);
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .err { color: #fca5a5; font-size: 13px; margin-top: 10px; }
+    header {
+      background: #0f192d;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    main { max-width: 1240px; margin: 22px auto 60px; padding: 0 18px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .toolbar input { max-width: 340px; }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .b-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .b-gold { background: rgba(245,158,11,0.2); color: #fde68a; }
+    .b-sky { background: rgba(14,165,233,0.2); color: #7dd3fc; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <h1>Çengel English Admin</h1>
+      <p class="sub">Yönetici paneline erişmek için şifreyi girin.</p>
+      <input id="pw-input" type="password" placeholder="Yönetici Şifresi" autocomplete="current-password" />
+      <button id="login-btn" class="btn btn-gold" style="width:100%;margin-top:12px;">Giriş Yap</button>
+      <div id="login-err" class="err hidden"></div>
+    </div>
+  </div>
+
+  <div id="app-view" class="hidden">
+    <header>
+      <div>
+        <strong style="font-size:18px;">Çengel English — Yönetici Paneli</strong>
+        <div style="font-size:12px;color:var(--muted);">api.pozitronmarket.com/cengel</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="loadOverview()">Yenile</button>
+        <button class="btn btn-red btn-sm" onclick="logout()">Çıkış</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-label">Toplam Kullanıcı</div><div class="stat-val" id="s-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">Çevrimiçi</div><div class="stat-val" style="color:var(--green);" id="s-online">0</div></div>
+        <div class="stat-card"><div class="stat-label">Google / Kalıcı Hesap</div><div class="stat-val" style="color:var(--sky);" id="s-google">0</div></div>
+        <div class="stat-card"><div class="stat-label">Banlı Kullanıcı</div><div class="stat-val" style="color:var(--red);" id="s-banned">0</div></div>
+        <div class="stat-card"><div class="stat-label">Açık Şikayetler</div><div class="stat-val" style="color:var(--gold);" id="s-reports">0</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar & XP / Ban</button>
+        <button class="tab" id="tab-reports" onclick="switchTab('reports')">Şikayetler</button>
+      </div>
+
+      <section id="panel-users">
+        <div class="toolbar">
+          <input id="user-search" type="text" placeholder="Kullanıcı adı veya e-posta ara..." oninput="renderUsers()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kullanıcı</th>
+                <th>E-posta / Hesap</th>
+                <th>XP (Toplam / Hafta / Gün)</th>
+                <th>Düello</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-reports" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Şikayet Eden</th>
+                <th>Şikayet Edilen</th>
+                <th>Sebep & Not</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="reports-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API = 'https://api.pozitronmarket.com/cengel';
+    let adminPassword = sessionStorage.getItem('cengel_admin_pw') || '';
+    let cachedData = { users: [], reports: [] };
+
+    async function apiFetch(path, opts = {}) {
+      const res = await fetch(API + path, {
+        ...opts,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Password': adminPassword,
+          ...(opts.headers || {})
+        }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.detail || ('HTTP ' + res.status));
+      return json;
+    }
+
+    async function tryLogin(pw) {
+      adminPassword = pw;
+      const errEl = document.getElementById('login-err');
+      errEl.classList.add('hidden');
+      try {
+        const data = await apiFetch('/api/admin/overview');
+        sessionStorage.setItem('cengel_admin_pw', pw);
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        applyOverview(data);
+      } catch (e) {
+        adminPassword = '';
+        sessionStorage.removeItem('cengel_admin_pw');
+        errEl.textContent = e.message || 'Giriş başarısız.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('login-btn').onclick = () => {
+      tryLogin(document.getElementById('pw-input').value.trim());
+    };
+    document.getElementById('pw-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('login-btn').click();
+    });
+
+    function logout() {
+      sessionStorage.removeItem('cengel_admin_pw');
+      adminPassword = '';
+      location.reload();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-users').classList.toggle('active', tab === 'users');
+      document.getElementById('tab-reports').classList.toggle('active', tab === 'reports');
+      document.getElementById('panel-users').classList.toggle('hidden', tab !== 'users');
+      document.getElementById('panel-reports').classList.toggle('hidden', tab !== 'reports');
+    }
+
+    async function loadOverview() {
+      try {
+        const data = await apiFetch('/api/admin/overview');
+        applyOverview(data);
+      } catch (e) {
+        alert('Veri yüklenemedi: ' + e.message);
+      }
+    }
+
+    function applyOverview(data) {
+      cachedData = data;
+      document.getElementById('s-total').textContent = data.totalUsers;
+      document.getElementById('s-online').textContent = data.onlineUsers;
+      document.getElementById('s-google').textContent = data.googleUsers;
+      document.getElementById('s-banned').textContent = data.bannedUsers;
+      document.getElementById('s-reports').textContent = data.openReports;
+      renderUsers();
+      renderReports();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById('user-search').value || '').trim().toLowerCase();
+      const rows = (cachedData.users || []).filter(u =>
+        !q || u.username.toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = rows.map(u => `
+        <tr>
+          <td>
+            <strong>${esc(u.username)}</strong>
+            ${u.isFounder ? '<span class="badge b-gold">Kurucu</span>' : ''}
+            <div style="font-size:11px;color:var(--muted);">${esc(u.preferredCefr)} • ${esc(u.city || '-')} • Seri: ${u.currentStreak}g</div>
+          </td>
+          <td>
+            ${u.email ? `<div>${esc(u.email)}</div>` : '<span style="color:var(--muted);">-</span>'}
+            ${u.hasGoogle ? '<span class="badge b-sky">Google</span>' : ''}
+          </td>
+          <td>
+            <strong>${u.allTimeScore} XP</strong>
+            <div style="font-size:11px;color:var(--muted);">Hafta: ${u.weeklyScore} • Gün: ${u.dailyScore}</div>
+          </td>
+          <td>${u.duelRating} (${u.duelWins}G/${u.duelLosses}M)</td>
+          <td>
+            ${u.isBanned
+              ? `<span class="badge b-red">BANLI</span><div style="font-size:11px;color:#fca5a5;">${esc(u.banReason)}</div>`
+              : (u.isOnline ? '<span class="badge b-green">Çevrimiçi</span>' : '<span style="color:var(--muted);">Çevrimdışı</span>')
+            }
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-green btn-sm" onclick="adjustXp('${esc(u.userId)}','${esc(u.username)}')">XP +/-</button>
+              <button class="btn ${u.isBanned ? 'btn-ghost' : 'btn-gold'} btn-sm" onclick="toggleBan('${esc(u.userId)}','${esc(u.username)}',${!u.isBanned})">${u.isBanned ? 'Ban Kaldır' : 'Banla'}</button>
+              ${!u.isFounder ? `<button class="btn btn-red btn-sm" onclick="deleteUser('${esc(u.userId)}','${esc(u.username)}')">Sil</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderReports() {
+      const tbody = document.getElementById('reports-tbody');
+      const reps = cachedData.reports || [];
+      if (!reps.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Henüz şikayet yok.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = reps.map(r => {
+        const dt = new Date(r.createdAt * 1000).toLocaleString('tr-TR');
+        return `
+          <tr>
+            <td style="font-size:12px;color:var(--muted);">${esc(dt)}</td>
+            <td>${esc(r.reporterUsername)}</td>
+            <td><strong>${esc(r.targetUsername)}</strong></td>
+            <td>
+              <div><strong>${esc(r.reason)}</strong></div>
+              <div style="font-size:12px;color:var(--muted);">${esc(r.note || '-')}</div>
+            </td>
+            <td>${r.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+            <td>
+              ${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.reportId)}')">Çözüldü</button>` : '-'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function adjustXp(userId, username) {
+      const val = prompt(`${username} için XP değişikliği girin (eklemek için örn: 500, azaltmak için örn: -250):`, '100');
+      if (val === null) return;
+      const delta = parseInt(val.trim(), 10);
+      if (isNaN(delta) || delta === 0) return alert('Geçerli bir sayı girin.');
+      try {
+        await apiFetch(`/api/admin/users/${encodeURIComponent(userId)}/xp`, {
+          method: 'POST',
+          body: JSON.stringify({ delta })
+        });
+        await loadOverview();
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
+    }
+
+    async function toggleBan(userId, username, shouldBan) {
+      let reason = '';
+      if (shouldBan) {
+        const r = prompt(`${username} ban sebebi (isteğe bağlı):`, 'Kural ihlali');
+        if (r === null) return;
+        reason = r;
+      }
+      try {
+        await apiFetch(`/api/admin/users/${encodeURIComponent(userId)}/ban`, {
+          method: 'POST',
+          body: JSON.stringify({ banned: shouldBan, reason })
+        });
+        await loadOverview();
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
+    }
+
+    async function deleteUser(userId, username) {
+      if (!confirm(`${username} hesabını KALICI olarak silmek istediğine emin misin?`)) return;
+      try {
+        await apiFetch(`/api/admin/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+        await loadOverview();
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
+    }
+
+    async function resolveReport(reportId) {
+      try {
+        await apiFetch(`/api/admin/reports/${encodeURIComponent(reportId)}/resolve`, { method: 'POST' });
+        await loadOverview();
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
+    }
+
+    if (adminPassword) {
+      tryLogin(adminPassword);
+    }
+  </script>
+</body>
+</html>
