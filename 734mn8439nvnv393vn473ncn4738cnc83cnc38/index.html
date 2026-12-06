@@ -171,6 +171,7 @@
         <div class="stat-card"><div class="stat-label">Google / Kalıcı Hesap</div><div class="stat-val" style="color:var(--sky);" id="s-google">0</div></div>
         <div class="stat-card"><div class="stat-label">Banlı Kullanıcı</div><div class="stat-val" style="color:var(--red);" id="s-banned">0</div></div>
         <div class="stat-card"><div class="stat-label">Açık Şikayetler</div><div class="stat-val" style="color:var(--gold);" id="s-reports">0</div></div>
+        <div class="stat-card"><div class="stat-label">Açık Destek Talepleri</div><div class="stat-val" style="color:var(--sky);" id="s-support">0</div></div>
       </div>
 
       <div class="stat-card" style="margin-bottom:18px;">
@@ -187,6 +188,7 @@
         <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar & XP / Ban</button>
         <button class="tab" id="tab-chats" onclick="switchTab('chats')">Sohbet Takibi (DM)</button>
         <button class="tab" id="tab-reports" onclick="switchTab('reports')">Şikayetler</button>
+        <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri <span id="tab-support-badge" class="badge b-red hidden" style="margin-left:4px;">0</span></button>
       </div>
 
       <section id="panel-users">
@@ -253,6 +255,29 @@
           </table>
         </div>
       </section>
+
+      <section id="panel-support" class="hidden">
+        <div class="toolbar">
+          <input id="support-search" type="text" placeholder="Kullanıcı, konu veya mesaj ara..." oninput="renderSupport()" />
+          <input id="support-date" type="date" style="max-width:190px;" onchange="renderSupport()" />
+          <button class="btn btn-ghost" onclick="document.getElementById('support-search').value='';document.getElementById('support-date').value='';renderSupport()">Filtreyi Temizle</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Gönderen Kullanıcı</th>
+                <th>Konu</th>
+                <th>Destek Mesajı</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="support-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -306,13 +331,21 @@
       location.reload();
     }
 
+    function isSupportTicket(r) {
+      const target = (r.targetUsername || '').toUpperCase();
+      const reason = (r.reason || '').toLowerCase();
+      return target === 'DESTEK TALEBİ' || target === 'DESTEK TALEBI' || reason.startsWith('destek:');
+    }
+
     function switchTab(tab) {
       document.getElementById('tab-users').classList.toggle('active', tab === 'users');
       document.getElementById('tab-chats').classList.toggle('active', tab === 'chats');
       document.getElementById('tab-reports').classList.toggle('active', tab === 'reports');
+      document.getElementById('tab-support').classList.toggle('active', tab === 'support');
       document.getElementById('panel-users').classList.toggle('hidden', tab !== 'users');
       document.getElementById('panel-chats').classList.toggle('hidden', tab !== 'chats');
       document.getElementById('panel-reports').classList.toggle('hidden', tab !== 'reports');
+      document.getElementById('panel-support').classList.toggle('hidden', tab !== 'support');
     }
 
     async function loadOverview() {
@@ -326,14 +359,26 @@
 
     function applyOverview(data) {
       cachedData = data;
+      const allReports = data.reports || [];
+      const openSupport = allReports.filter(r => isSupportTicket(r) && r.status === 'OPEN').length;
+      const openPlayerReports = allReports.filter(r => !isSupportTicket(r) && r.status === 'OPEN').length;
       document.getElementById('s-total').textContent = data.totalUsers;
       document.getElementById('s-online').textContent = data.onlineUsers;
       document.getElementById('s-google').textContent = data.googleUsers;
       document.getElementById('s-banned').textContent = data.bannedUsers;
-      document.getElementById('s-reports').textContent = data.openReports;
+      document.getElementById('s-reports').textContent = openPlayerReports;
+      document.getElementById('s-support').textContent = openSupport;
+      const sBadge = document.getElementById('tab-support-badge');
+      if (openSupport > 0) {
+        sBadge.textContent = '+' + openSupport;
+        sBadge.classList.remove('hidden');
+      } else {
+        sBadge.classList.add('hidden');
+      }
       renderUsers();
       renderChats();
       renderReports();
+      renderSupport();
     }
 
     function esc(s) {
@@ -431,9 +476,11 @@
     function renderReports() {
       const tbody = document.getElementById('reports-tbody');
       const dateFilter = (document.getElementById('report-date').value || '').trim();
-      const reps = (cachedData.reports || []).filter(r => !dateFilter || tsToIsoDate(r.createdAt) === dateFilter);
+      const reps = (cachedData.reports || []).filter(r =>
+        !isSupportTicket(r) && (!dateFilter || tsToIsoDate(r.createdAt) === dateFilter)
+      );
       if (!reps.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Henüz şikayet yok.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Henüz oyuncu şikayeti yok.</td></tr>';
         return;
       }
       const userByName = {};
@@ -455,6 +502,48 @@
               <div class="actions">
                 ${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.reportId)}')">Çözüldü</button>` : ''}
                 ${targetUser && !targetUser.isBanned ? `<button class="btn btn-red btn-sm" onclick="toggleBan('${esc(targetUser.userId)}','${esc(targetUser.username)}',true)">Banla</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderSupport() {
+      const tbody = document.getElementById('support-tbody');
+      const q = (document.getElementById('support-search').value || '').trim().toLowerCase();
+      const dateFilter = (document.getElementById('support-date').value || '').trim();
+      const tickets = (cachedData.reports || []).filter(r => {
+        if (!isSupportTicket(r)) return false;
+        if (dateFilter && tsToIsoDate(r.createdAt) !== dateFilter) return false;
+        if (!q) return true;
+        return (r.reporterUsername || '').toLowerCase().includes(q) ||
+               (r.reason || '').toLowerCase().includes(q) ||
+               (r.note || '').toLowerCase().includes(q);
+      });
+      if (!tickets.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Henüz destek talebi yok.</td></tr>';
+        return;
+      }
+      const userByName = {};
+      (cachedData.users || []).forEach(u => { userByName[(u.username || '').toLowerCase()] = u; });
+      tbody.innerHTML = tickets.map(r => {
+        const dt = new Date(r.createdAt * 1000).toLocaleString('tr-TR');
+        const senderUser = userByName[(r.reporterUsername || '').toLowerCase()];
+        const cleanSubject = (r.reason || '').replace(/^Destek:\s*/i, '');
+        return `
+          <tr>
+            <td style="font-size:12px;color:var(--muted);white-space:nowrap;">${esc(dt)}</td>
+            <td>
+              <strong>${esc(r.reporterUsername)}</strong>
+              ${senderUser && senderUser.email ? `<div style="font-size:11px;color:var(--muted);">${esc(senderUser.email)}</div>` : ''}
+            </td>
+            <td><span class="badge b-sky">${esc(cleanSubject || 'Genel Destek')}</span></td>
+            <td style="max-width:440px;word-break:break-word;">${esc(r.note || '-')}</td>
+            <td>${r.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+            <td>
+              <div class="actions">
+                ${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.reportId)}')">Çözüldü</button>` : '<span style="color:var(--muted);font-size:12px;">Tamamlandı</span>'}
               </div>
             </td>
           </tr>
