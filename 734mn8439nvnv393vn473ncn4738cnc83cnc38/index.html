@@ -346,12 +346,22 @@
         !q || u.username.toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)
       );
       const tbody = document.getElementById('users-tbody');
-      tbody.innerHTML = rows.map(u => `
+      tbody.innerHTML = rows.map(u => {
+        const avatarHtml = u.avatarUrl
+          ? `<a href="${API}${esc(u.avatarUrl)}" target="_blank" rel="noopener"><img src="${API}${esc(u.avatarUrl)}" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex-shrink:0;" /></a>`
+          : `<div style="width:38px;height:38px;border-radius:50%;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--sky);flex-shrink:0;">${esc((u.username || '?')[0].toUpperCase())}</div>`;
+        return `
         <tr>
           <td>
-            <strong>${esc(u.username)}</strong>
-            ${u.isFounder ? '<span class="badge b-gold">Kurucu</span>' : ''}
-            <div style="font-size:11px;color:var(--muted);">${esc(u.preferredCefr)} • ${esc(u.city || '-')} • Seri: ${u.currentStreak}g</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${avatarHtml}
+              <div>
+                <strong>${esc(u.username)}</strong>
+                ${u.isFounder ? '<span class="badge b-gold">Kurucu</span>' : ''}
+                <div style="font-size:11px;color:var(--muted);">${esc(u.preferredCefr)} • ${esc(u.city || '-')} • Seri: ${u.currentStreak}g</div>
+                ${u.bio ? `<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">“${esc(u.bio)}”</div>` : ''}
+              </div>
+            </div>
           </td>
           <td>
             ${u.email ? `<div>${esc(u.email)}</div>` : '<span style="color:var(--muted);">-</span>'}
@@ -376,7 +386,8 @@
             </div>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function tsToIsoDate(ts) {
