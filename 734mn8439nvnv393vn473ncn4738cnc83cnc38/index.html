@@ -185,6 +185,7 @@
 
       <div class="tabs">
         <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar & XP / Ban</button>
+        <button class="tab" id="tab-chats" onclick="switchTab('chats')">Sohbet Takibi (DM)</button>
         <button class="tab" id="tab-reports" onclick="switchTab('reports')">Şikayetler</button>
       </div>
 
@@ -210,7 +211,32 @@
         </div>
       </section>
 
+      <section id="panel-chats" class="hidden">
+        <div class="toolbar">
+          <input id="chat-search" type="text" placeholder="Kullanıcı adı veya mesaj içeriği ara..." oninput="renderChats()" />
+          <input id="chat-date" type="date" style="max-width:190px;" onchange="renderChats()" />
+          <button class="btn btn-ghost" onclick="document.getElementById('chat-date').value='';document.getElementById('chat-search').value='';renderChats()">Filtreyi Temizle</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih & Saat</th>
+                <th>Gönderen → Alıcı</th>
+                <th>Mesaj</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="chats-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="panel-reports" class="hidden">
+        <div class="toolbar">
+          <input id="report-date" type="date" style="max-width:190px;" onchange="renderReports()" />
+          <button class="btn btn-ghost" onclick="document.getElementById('report-date').value='';renderReports()">Tüm Tarihler</button>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -282,8 +308,10 @@
 
     function switchTab(tab) {
       document.getElementById('tab-users').classList.toggle('active', tab === 'users');
+      document.getElementById('tab-chats').classList.toggle('active', tab === 'chats');
       document.getElementById('tab-reports').classList.toggle('active', tab === 'reports');
       document.getElementById('panel-users').classList.toggle('hidden', tab !== 'users');
+      document.getElementById('panel-chats').classList.toggle('hidden', tab !== 'chats');
       document.getElementById('panel-reports').classList.toggle('hidden', tab !== 'reports');
     }
 
@@ -304,6 +332,7 @@
       document.getElementById('s-banned').textContent = data.bannedUsers;
       document.getElementById('s-reports').textContent = data.openReports;
       renderUsers();
+      renderChats();
       renderReports();
     }
 
@@ -350,18 +379,60 @@
       `).join('');
     }
 
+    function tsToIsoDate(ts) {
+      const d = new Date(ts * 1000);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function renderChats() {
+      const tbody = document.getElementById('chats-tbody');
+      const q = (document.getElementById('chat-search').value || '').trim().toLowerCase();
+      const dateFilter = (document.getElementById('chat-date').value || '').trim();
+      const msgs = (cachedData.messages || []).filter(m => {
+        if (dateFilter && tsToIsoDate(m.createdAt) !== dateFilter) return false;
+        if (!q) return true;
+        return (m.fromUsername || '').toLowerCase().includes(q) ||
+               (m.toUsername || '').toLowerCase().includes(q) ||
+               (m.body || '').toLowerCase().includes(q);
+      });
+      if (!msgs.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:24px;">Seçilen kriterlerde sohbet mesajı bulunamadı.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = msgs.map(m => {
+        const dt = new Date(m.createdAt * 1000).toLocaleString('tr-TR');
+        return `
+          <tr>
+            <td style="font-size:12px;color:var(--muted);white-space:nowrap;">${esc(dt)}</td>
+            <td><strong>${esc(m.fromUsername)}</strong> <span style="color:var(--muted);">→</span> ${esc(m.toUsername)}</td>
+            <td style="max-width:420px;word-break:break-word;">${esc(m.body)}</td>
+            <td>
+              <button class="btn btn-red btn-sm" onclick="toggleBan('${esc(m.fromUserId)}','${esc(m.fromUsername)}',true)">Göndereni Banla</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderReports() {
       const tbody = document.getElementById('reports-tbody');
-      const reps = cachedData.reports || [];
+      const dateFilter = (document.getElementById('report-date').value || '').trim();
+      const reps = (cachedData.reports || []).filter(r => !dateFilter || tsToIsoDate(r.createdAt) === dateFilter);
       if (!reps.length) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Henüz şikayet yok.</td></tr>';
         return;
       }
+      const userByName = {};
+      (cachedData.users || []).forEach(u => { userByName[(u.username || '').toLowerCase()] = u; });
       tbody.innerHTML = reps.map(r => {
         const dt = new Date(r.createdAt * 1000).toLocaleString('tr-TR');
+        const targetUser = userByName[(r.targetUsername || '').toLowerCase()];
         return `
           <tr>
-            <td style="font-size:12px;color:var(--muted);">${esc(dt)}</td>
+            <td style="font-size:12px;color:var(--muted);white-space:nowrap;">${esc(dt)}</td>
             <td>${esc(r.reporterUsername)}</td>
             <td><strong>${esc(r.targetUsername)}</strong></td>
             <td>
@@ -370,7 +441,10 @@
             </td>
             <td>${r.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
             <td>
-              ${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.reportId)}')">Çözüldü</button>` : '-'}
+              <div class="actions">
+                ${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.reportId)}')">Çözüldü</button>` : ''}
+                ${targetUser && !targetUser.isBanned ? `<button class="btn btn-red btn-sm" onclick="toggleBan('${esc(targetUser.userId)}','${esc(targetUser.username)}',true)">Banla</button>` : ''}
+              </div>
             </td>
           </tr>
         `;
