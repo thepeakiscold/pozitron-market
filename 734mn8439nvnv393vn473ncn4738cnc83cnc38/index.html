@@ -181,6 +181,7 @@
       <section id="panel-users">
         <div class="toolbar">
           <input id="user-search" type="text" placeholder="Kullanıcı adı veya e-posta ara..." oninput="renderUsers()" />
+          <button class="btn btn-red" onclick="resetAllXp()">Tüm XP'leri 0'la (Senkronize Et)</button>
         </div>
         <div class="table-wrap">
           <table>
@@ -364,6 +365,17 @@
           </tr>
         `;
       }).join('');
+    }
+
+    async function resetAllXp() {
+      if (!confirm("TÜM oyuncuların XP'si hem panelde hem uygulamada 0'lanıp senkronize edilsin mi?")) return;
+      try {
+        const res = await apiFetch('/api/admin/reset-all-xp', { method: 'POST' });
+        alert(`Tamamlandı! ${res.resetCount} oyuncunun XP'si 0'landı ve senkronize edildi.`);
+        await loadOverview();
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
     }
 
     async function adjustXp(userId, username) {
