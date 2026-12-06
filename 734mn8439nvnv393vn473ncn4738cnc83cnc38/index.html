@@ -173,6 +173,16 @@
         <div class="stat-card"><div class="stat-label">Açık Şikayetler</div><div class="stat-val" style="color:var(--gold);" id="s-reports">0</div></div>
       </div>
 
+      <div class="stat-card" style="margin-bottom:18px;">
+        <div style="font-weight:800;font-size:15px;margin-bottom:10px;color:var(--gold);">Tüm Kullanıcılara Bildirim Gönder</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="bc-title" type="text" placeholder="Bildirim başlığı (örn: Yeni Güncelleme!)" style="flex:1;min-width:200px;" />
+          <input id="bc-msg" type="text" placeholder="Tüm oyunculara gidecek bildirim mesajı..." style="flex:2;min-width:260px;" />
+          <button class="btn btn-gold" onclick="sendBroadcast()">Herkese Gönder</button>
+        </div>
+        <div id="bc-status" style="font-size:12px;color:var(--green);margin-top:8px;"></div>
+      </div>
+
       <div class="tabs">
         <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar & XP / Ban</button>
         <button class="tab" id="tab-reports" onclick="switchTab('reports')">Şikayetler</button>
@@ -365,6 +375,27 @@
           </tr>
         `;
       }).join('');
+    }
+
+    async function sendBroadcast() {
+      const title = document.getElementById('bc-title').value.trim() || 'Çengel English Duyuru';
+      const message = document.getElementById('bc-msg').value.trim();
+      const statusEl = document.getElementById('bc-status');
+      if (!message) return alert('Lütfen bildirim mesajını yazın.');
+      if (!confirm(`Tüm kullanıcılara şu bildirim gönderilsin mi?\n\n${title}\n${message}`)) return;
+      statusEl.textContent = 'Gönderiliyor...';
+      try {
+        const res = await apiFetch('/api/admin/broadcast', {
+          method: 'POST',
+          body: JSON.stringify({ title, message })
+        });
+        document.getElementById('bc-title').value = '';
+        document.getElementById('bc-msg').value = '';
+        statusEl.textContent = `✓ Bildirim yayınlandı! (Anlık çevrimiçi: ${res.deliveredLive} kişi + kapalı telefonlara otomatik bildirim kuyruğunda)`;
+      } catch (e) {
+        statusEl.textContent = '';
+        alert('Hata: ' + e.message);
+      }
     }
 
     async function resetAllXp() {
