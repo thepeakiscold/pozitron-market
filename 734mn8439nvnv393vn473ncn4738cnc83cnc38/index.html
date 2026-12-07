@@ -70,6 +70,8 @@
     .btn:hover { opacity: 0.9; }
     .btn-gold { background: var(--gold); color: #0f172a; }
     .btn-green { background: var(--green); }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-sky { background: var(--sky); color: #fff; }
     .btn-red { background: var(--red); }
     .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
@@ -185,7 +187,7 @@
       </div>
 
       <div class="tabs">
-        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar & XP / Ban</button>
+        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar & XP / Bakiye / Ban</button>
         <button class="tab" id="tab-chats" onclick="switchTab('chats')">Sohbet Takibi (DM)</button>
         <button class="tab" id="tab-reports" onclick="switchTab('reports')">Şikayetler</button>
         <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri <span id="tab-support-badge" class="badge b-red hidden" style="margin-left:4px;">0</span></button>
@@ -203,6 +205,7 @@
                 <th>Kullanıcı</th>
                 <th>E-posta / Hesap</th>
                 <th>XP (Toplam / Hafta / Gün)</th>
+                <th>İpucu / Elmas</th>
                 <th>Düello</th>
                 <th>Durum</th>
                 <th>İşlemler</th>
@@ -416,6 +419,10 @@
             <strong>${u.allTimeScore} XP</strong>
             <div style="font-size:11px;color:var(--muted);">Hafta: ${u.weeklyScore} • Gün: ${u.dailyScore}</div>
           </td>
+          <td>
+            <div style="font-weight:700;color:#fbbf24;">${u.hintBalance ?? 5} İpucu</div>
+            <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-top:2px;">${u.diamondBalance ?? 0} Elmas</div>
+          </td>
           <td>${u.duelRating} (${u.duelWins}G/${u.duelLosses}M)</td>
           <td>
             ${u.isBanned
@@ -426,6 +433,8 @@
           <td>
             <div class="actions">
               <button class="btn btn-green btn-sm" onclick="adjustXp('${esc(u.userId)}','${esc(u.username)}')">XP +/-</button>
+              <button class="btn btn-amber btn-sm" onclick="adjustHints('${esc(u.userId)}','${esc(u.username)}')">İpucu +/-</button>
+              <button class="btn btn-sky btn-sm" onclick="adjustDiamonds('${esc(u.userId)}','${esc(u.username)}')">Elmas +/-</button>
               <button class="btn ${u.isBanned ? 'btn-ghost' : 'btn-gold'} btn-sm" onclick="toggleBan('${esc(u.userId)}','${esc(u.username)}',${!u.isBanned})">${u.isBanned ? 'Ban Kaldır' : 'Banla'}</button>
               ${!u.isFounder ? `<button class="btn btn-red btn-sm" onclick="deleteUser('${esc(u.userId)}','${esc(u.username)}')">Sil</button>` : ''}
             </div>
@@ -594,6 +603,40 @@
           body: JSON.stringify({ delta })
         });
         await loadOverview();
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
+    }
+
+    async function adjustHints(userId, username) {
+      const val = prompt(`${username} için İpucu değişikliği girin (eklemek için örn: 20, azaltmak için örn: -5):`, '10');
+      if (val === null) return;
+      const delta = parseInt(val.trim(), 10);
+      if (isNaN(delta) || delta === 0) return alert('Geçerli bir sayı girin.');
+      try {
+        const res = await apiFetch(`/api/admin/users/${encodeURIComponent(userId)}/hints`, {
+          method: 'POST',
+          body: JSON.stringify({ delta })
+        });
+        await loadOverview();
+        alert(`${username} yeni ipucu bakiyesi: ${res.hintBalance} (uygulama ile senkronize edildi)`);
+      } catch (e) {
+        alert('Hata: ' + e.message);
+      }
+    }
+
+    async function adjustDiamonds(userId, username) {
+      const val = prompt(`${username} için Elmas değişikliği girin (eklemek için örn: 100, azaltmak için örn: -50):`, '50');
+      if (val === null) return;
+      const delta = parseInt(val.trim(), 10);
+      if (isNaN(delta) || delta === 0) return alert('Geçerli bir sayı girin.');
+      try {
+        const res = await apiFetch(`/api/admin/users/${encodeURIComponent(userId)}/diamonds`, {
+          method: 'POST',
+          body: JSON.stringify({ delta })
+        });
+        await loadOverview();
+        alert(`${username} yeni elmas bakiyesi: ${res.diamondBalance} (uygulama ile senkronize edildi)`);
       } catch (e) {
         alert('Hata: ' + e.message);
       }
