@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Soru Arena — Yönetici Paneli</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111c33;
+      --border: #233355;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --sky: #0ea5e9;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden { display: none !important; }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    input, button { font-family: inherit; font-size: 14px; border-radius: 10px; }
+    input[type="password"], input[type="text"] { width: 100%; padding: 11px 13px; background: #0a1326; border: 1px solid var(--border); color: var(--text); outline: none; }
+    .btn { cursor: pointer; border: none; padding: 10px 14px; font-weight: 700; color: #fff; background: var(--sky); }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    header { background: #0f192d; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    main { max-width: 1240px; margin: 22px auto 60px; padding: 0 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 9px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-weight: 700; cursor: pointer; }
+    .tab.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .b-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .b-sky { background: rgba(14,165,233,0.2); color: #7dd3fc; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <h1>Soru Arena Admin</h1>
+      <p class="sub">Yönetici paneline erişmek için şifreyi girin.</p>
+      <input id="pw-input" type="password" placeholder="Yönetici Şifresi" />
+      <button id="login-btn" class="btn btn-gold" style="width:100%;margin-top:12px;">Giriş Yap</button>
+      <div id="login-err" style="color:#fca5a5;font-size:13px;margin-top:10px;" class="hidden"></div>
+    </div>
+  </div>
+
+  <div id="app-view" class="hidden">
+    <header>
+      <div>
+        <strong style="font-size:18px;">Soru Arena — Yönetici Paneli</strong>
+        <div style="font-size:12px;color:var(--muted);">api.pozitronmarket.com/soru</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="loadOverview()">Yenile</button>
+        <button class="btn btn-red btn-sm" onclick="logout()">Çıkış</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-label">Toplam Kullanıcı</div><div class="stat-val" id="s-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">Çevrimiçi</div><div class="stat-val" style="color:var(--green);" id="s-online">0</div></div>
+        <div class="stat-card"><div class="stat-label">Google Hesabı</div><div class="stat-val" style="color:var(--sky);" id="s-google">0</div></div>
+        <div class="stat-card"><div class="stat-label">Banlı Kullanıcı</div><div class="stat-val" style="color:var(--red);" id="s-banned">0</div></div>
+        <div class="stat-card"><div class="stat-label">Açık Destek Talepleri</div><div class="stat-val" style="color:var(--gold);" id="s-support">0</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar</button>
+        <button class="tab" id="tab-chats" onclick="switchTab('chats')">Sohbet Takibi</button>
+        <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri</button>
+      </div>
+
+      <section id="panel-users">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kullanıcı</th>
+                <th>E-posta / Şehir</th>
+                <th>XP (Toplam / Hafta / Gün)</th>
+                <th>İpucu / Elmas</th>
+                <th>Düello</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-chats" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarih</th><th>Gönderen → Alıcı</th><th>Mesaj</th></tr></thead>
+            <tbody id="chats-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-support" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Konu</th><th>Mesaj</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody id="support-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API = 'https://api.pozitronmarket.com/soru';
+    let adminPassword = sessionStorage.getItem('soru_admin_pw') || '';
+    let cachedData = { users: [], tickets: [], messages: [] };
+
+    async function apiFetch(path, opts = {}) {
+      const res = await fetch(API + path, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Password': adminPassword, ...(opts.headers || {}) }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.detail || ('HTTP ' + res.status));
+      return json;
+    }
+
+    async function tryLogin(pw) {
+      adminPassword = pw;
+      const errEl = document.getElementById('login-err');
+      errEl.classList.add('hidden');
+      try {
+        const data = await apiFetch('/api/admin/overview');
+        sessionStorage.setItem('soru_admin_pw', pw);
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        applyOverview(data);
+      } catch (e) {
+        errEl.textContent = e.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('login-btn').onclick = () => tryLogin(document.getElementById('pw-input').value.trim());
+    function logout() { sessionStorage.removeItem('soru_admin_pw'); location.reload(); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function switchTab(t) {
+      ['users', 'chats', 'support'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('active', k === t);
+        document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
+      });
+    }
+
+    async function loadOverview() {
+      const data = await apiFetch('/api/admin/overview');
+      applyOverview(data);
+    }
+
+    function applyOverview(data) {
+      cachedData = data;
+      document.getElementById('s-total').textContent = data.totalUsers;
+      document.getElementById('s-online').textContent = data.onlineUsers;
+      document.getElementById('s-google').textContent = data.googleUsers;
+      document.getElementById('s-banned').textContent = data.bannedUsers;
+      document.getElementById('s-support').textContent = data.openSupport;
+
+      document.getElementById('users-tbody').innerHTML = (data.users || []).map(u => `
+        <tr>
+          <td><strong>${esc(u.username)}</strong></td>
+          <td>${esc(u.email || '-')}<div style="font-size:11px;color:var(--muted);">${esc(u.city || '')}</div></td>
+          <td><strong>${u.all_time_score} XP</strong><div style="font-size:11px;color:var(--muted);">H: ${u.weekly_score} • G: ${u.daily_score}</div></td>
+          <td>${u.hint_balance} İpucu • ${u.diamond_balance} Elmas</td>
+          <td>${u.duel_rating} (${u.duel_wins}G/${u.duel_losses}M)</td>
+          <td>${u.is_banned ? '<span class="badge b-red">BANLI</span>' : (u.isOnline ? '<span class="badge b-green">Çevrimiçi</span>' : 'Çevrimdışı')}</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-green btn-sm" onclick="adjust('${esc(u.user_id)}','xp')">XP +/-</button>
+              <button class="btn btn-gold btn-sm" onclick="adjust('${esc(u.user_id)}','hints')">İpucu +/-</button>
+              <button class="btn btn-red btn-sm" onclick="toggleBan('${esc(u.user_id)}',${!u.is_banned})">${u.is_banned ? 'Ban Kaldır' : 'Banla'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('chats-tbody').innerHTML = (data.messages || []).map(m => `
+        <tr>
+          <td>${new Date(m.created_at * 1000).toLocaleString('tr-TR')}</td>
+          <td><strong>${esc(m.from_username)}</strong> → ${esc(m.to_username)}</td>
+          <td>${esc(m.body)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('support-tbody').innerHTML = (data.tickets || []).map(t => `
+        <tr>
+          <td>${new Date(t.created_at * 1000).toLocaleString('tr-TR')}</td>
+          <td>${esc(t.username)}</td>
+          <td><span class="badge b-sky">${esc(t.subject)}</span></td>
+          <td>${esc(t.message)}</td>
+          <td>${t.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+          <td>${t.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveTicket('${esc(t.ticket_id)}')">Çözüldü</button>` : '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function adjust(uid, field) {
+      const val = prompt('Değişiklik miktarı (ör: 100 veya -50):', '50');
+      if (val === null) return;
+      const delta = parseInt(val, 10);
+      if (isNaN(delta)) return;
+      await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/${field}`, { method: 'POST', body: JSON.stringify({ delta }) });
+      await loadOverview();
+    }
+
+    async function toggleBan(uid, banned) {
+      const reason = banned ? (prompt('Ban sebebi:', 'Kural ihlali') || '') : '';
+      await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/ban`, { method: 'POST', body: JSON.stringify({ banned, reason }) });
+      await loadOverview();
+    }
+
+    async function resolveTicket(tid) {
+      await apiFetch(`/api/admin/tickets/${encodeURIComponent(tid)}/resolve`, { method: 'POST' });
+      await loadOverview();
+    }
+
+    if (adminPassword) tryLogin(adminPassword);
+  </script>
+</body>
+</html>
