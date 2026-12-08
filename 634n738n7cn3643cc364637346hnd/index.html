@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Lokma — Yönetici Paneli</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111c33;
+      --border: #233355;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --sky: #0ea5e9;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden { display: none !important; }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    input, select, button { font-family: inherit; font-size: 14px; border-radius: 10px; }
+    input[type="password"], input[type="text"], select { width: 100%; padding: 11px 13px; background: #0a1326; border: 1px solid var(--border); color: var(--text); outline: none; }
+    .btn { cursor: pointer; border: none; padding: 10px 14px; font-weight: 700; color: #fff; background: var(--sky); }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    header { background: #0f192d; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    main { max-width: 1240px; margin: 22px auto 60px; padding: 0 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab { padding: 9px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-weight: 700; cursor: pointer; }
+    .tab.active { background: var(--green); color: #06281c; border-color: var(--green); }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .b-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .b-sky { background: rgba(14,165,233,0.2); color: #7dd3fc; }
+    .b-gold { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .settings-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; max-width: 640px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <h1>Lokma Admin</h1>
+      <p class="sub">POZITRON LAB — Yönetici paneline erişmek için şifreyi girin.</p>
+      <input id="pw-input" type="password" placeholder="Yönetici Şifresi" />
+      <button id="login-btn" class="btn btn-green" style="width:100%;margin-top:12px;">Giriş Yap</button>
+      <div id="login-err" style="color:#fca5a5;font-size:13px;margin-top:10px;" class="hidden"></div>
+    </div>
+  </div>
+
+  <div id="app-view" class="hidden">
+    <header>
+      <div>
+        <strong style="font-size:18px;">Lokma — Yönetici Paneli</strong>
+        <div style="font-size:12px;color:var(--muted);">api.pozitronmarket.com/lokma • POZITRON LAB</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="loadOverview()">Yenile</button>
+        <button class="btn btn-red btn-sm" onclick="logout()">Çıkış</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-label">Toplam Kullanıcı</div><div class="stat-val" id="s-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">Çevrimiçi</div><div class="stat-val" style="color:var(--green);" id="s-online">0</div></div>
+        <div class="stat-card"><div class="stat-label">Bugünkü Öğünler</div><div class="stat-val" style="color:var(--sky);" id="s-meals">0</div></div>
+        <div class="stat-card"><div class="stat-label">Yanlış Kalori Bildirimi</div><div class="stat-val" style="color:var(--gold);" id="s-reports">0</div></div>
+        <div class="stat-card"><div class="stat-label">Açık Destek Talebi</div><div class="stat-val" style="color:var(--red);" id="s-support">0</div></div>
+        <div class="stat-card"><div class="stat-label">Banlı Kullanıcı</div><div class="stat-val" style="color:var(--red);" id="s-banned">0</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar</button>
+        <button class="tab" id="tab-meals" onclick="switchTab('meals')">Öğün Kayıtları</button>
+        <button class="tab" id="tab-reports" onclick="switchTab('reports')">Yanlış Kalori Bildirimleri</button>
+        <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri</button>
+        <button class="tab" id="tab-settings" onclick="switchTab('settings')">AI API Ayarları</button>
+      </div>
+
+      <section id="panel-users">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kullanıcı</th>
+                <th>E-posta</th>
+                <th>Tempo / Günlük Hedef</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-meals" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarih / Saat</th><th>Kullanıcı</th><th>Öğün</th><th>Kalori</th><th>Makrolar (P/K/Y)</th></tr></thead>
+            <tbody id="meals-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-reports" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Yiyecek</th><th>AI / Beklenen</th><th>Not</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody id="reports-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-support" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Konu</th><th>Mesaj</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody id="support-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-settings" class="hidden">
+        <div class="settings-card">
+          <h2 style="margin:0 0 8px;font-size:18px;">Yapay Zeka Fotoğraf Analizi Ayarları</h2>
+          <p class="sub">Uygulama fotoğrafı sunucuya gönderir; sunucu buradaki API anahtarıyla yiyecekleri ve kaloriyi analiz eder.</p>
+          <div class="field">
+            <label>Aktif AI Sağlayıcı</label>
+            <select id="cfg-provider">
+              <option value="gemini">Google Gemini Vision (Önerilen - Ücretsiz Kota Var)</option>
+              <option value="openai">OpenAI GPT-4o-mini Vision</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Gemini API Key (aistudio.google.com)</label>
+            <input id="cfg-gemini" type="text" placeholder="AIza..." />
+          </div>
+          <div class="field">
+            <label>OpenAI API Key (opsiyonel)</label>
+            <input id="cfg-openai" type="text" placeholder="sk-..." />
+          </div>
+          <div class="field">
+            <label>API Anahtarı Yoksa Demo Modu</label>
+            <select id="cfg-demo">
+              <option value="1">Açık (Anahtar yokken örnek analiz döndür)</option>
+              <option value="0">Kapalı (Anahtar yoksa hata döndür)</option>
+            </select>
+          </div>
+          <button class="btn btn-green" onclick="saveSettings()">Ayarları Kaydet</button>
+          <span id="cfg-msg" style="margin-left:12px;font-size:13px;color:var(--green);"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API = 'https://api.pozitronmarket.com/lokma';
+    let adminPassword = sessionStorage.getItem('lokma_admin_pw') || '';
+
+    async function apiFetch(path, opts = {}) {
+      const res = await fetch(API + path, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Password': adminPassword, ...(opts.headers || {}) }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.detail || ('HTTP ' + res.status));
+      return json;
+    }
+
+    async function tryLogin(pw) {
+      adminPassword = pw;
+      const errEl = document.getElementById('login-err');
+      errEl.classList.add('hidden');
+      try {
+        const data = await apiFetch('/api/admin/overview');
+        sessionStorage.setItem('lokma_admin_pw', pw);
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        applyOverview(data);
+      } catch (e) {
+        errEl.textContent = e.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('login-btn').onclick = () => tryLogin(document.getElementById('pw-input').value.trim());
+    document.getElementById('pw-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
+    function logout() { sessionStorage.removeItem('lokma_admin_pw'); location.reload(); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function switchTab(t) {
+      ['users', 'meals', 'reports', 'support', 'settings'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('active', k === t);
+        document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
+      });
+    }
+
+    async function loadOverview() {
+      const data = await apiFetch('/api/admin/overview');
+      applyOverview(data);
+    }
+
+    function applyOverview(data) {
+      document.getElementById('s-total').textContent = data.totalUsers || 0;
+      document.getElementById('s-online').textContent = data.onlineUsers || 0;
+      document.getElementById('s-meals').textContent = data.todayMealsCount || 0;
+      document.getElementById('s-reports').textContent = data.openReports || 0;
+      document.getElementById('s-support').textContent = data.openSupport || 0;
+      document.getElementById('s-banned').textContent = data.bannedUsers || 0;
+
+      document.getElementById('users-tbody').innerHTML = (data.users || []).map(u => `
+        <tr>
+          <td><strong>${esc(u.username)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.user_id)}</div></td>
+          <td>${esc(u.email || '-')}</td>
+          <td><span class="badge b-sky">${esc(u.difficulty_mode)}</span> <strong>${u.daily_calorie_goal} kcal</strong></td>
+          <td>${u.is_banned ? '<span class="badge b-red">BANLI</span>' : (u.isOnline ? '<span class="badge b-green">Çevrimiçi</span>' : 'Çevrimdışı')}</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-gold btn-sm" onclick="editGoal('${esc(u.user_id)}', ${u.daily_calorie_goal}, '${esc(u.difficulty_mode)}')">Hedef Değiştir</button>
+              <button class="btn btn-red btn-sm" onclick="toggleBan('${esc(u.user_id)}', ${!u.is_banned})">${u.is_banned ? 'Ban Kaldır' : 'Banla'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('meals-tbody').innerHTML = (data.meals || []).map(m => `
+        <tr>
+          <td>${esc(m.date_key)} ${esc(m.time_label)}</td>
+          <td><strong>${esc(m.username || m.user_id)}</strong></td>
+          <td>${esc(m.meal_title)}</td>
+          <td><strong style="color:var(--gold);">${m.total_calories} kcal</strong></td>
+          <td>P: ${m.protein_g}g • K: ${m.carbs_g}g • Y: ${m.fat_g}g</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('reports-tbody').innerHTML = (data.reports || []).map(r => `
+        <tr>
+          <td>${new Date(r.created_at * 1000).toLocaleString('tr-TR')}</td>
+          <td>${esc(r.username)}</td>
+          <td><strong>${esc(r.meal_title)}</strong></td>
+          <td>AI: <span class="badge b-red">${r.ai_calories} kcal</span> → Beklenen: <span class="badge b-green">${r.expected_calories || '?'} kcal</span></td>
+          <td>${esc(r.note || '-')}</td>
+          <td>${r.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+          <td>${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.report_id)}')">Çözüldü</button>` : '-'}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('support-tbody').innerHTML = (data.tickets || []).map(t => `
+        <tr>
+          <td>${new Date(t.created_at * 1000).toLocaleString('tr-TR')}</td>
+          <td>${esc(t.username)}</td>
+          <td><span class="badge b-sky">${esc(t.subject)}</span></td>
+          <td>${esc(t.message)}</td>
+          <td>${t.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+          <td>${t.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveTicket('${esc(t.ticket_id)}')">Çözüldü</button>` : '-'}</td>
+        </tr>
+      `).join('');
+
+      const s = data.settings || {};
+      document.getElementById('cfg-provider').value = s.ai_provider || 'gemini';
+      document.getElementById('cfg-gemini').value = s.gemini_api_key || '';
+      document.getElementById('cfg-openai').value = s.openai_api_key || '';
+      document.getElementById('cfg-demo').value = s.demo_fallback || '1';
+    }
+
+    async function editGoal(uid, currentGoal, mode) {
+      const val = prompt('Yeni günlük kalori hedefi (kcal):', String(currentGoal));
+      if (val === null) return;
+      const goal = parseInt(val, 10);
+      if (isNaN(goal)) return;
+      await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/goal`, {
+        method: 'POST',
+        body: JSON.stringify({ daily_calorie_goal: goal, difficulty_mode: mode })
+      });
+      await loadOverview();
+    }
+
+    async function toggleBan(uid, banned) {
+      const reason = banned ? (prompt('Ban sebebi:', 'Kural ihlali') || '') : '';
+      await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/ban`, {
+        method: 'POST',
+        body: JSON.stringify({ banned, reason })
+      });
+      await loadOverview();
+    }
+
+    async function resolveReport(rid) {
+      await apiFetch(`/api/admin/reports/${encodeURIComponent(rid)}/resolve`, { method: 'POST' });
+      await loadOverview();
+    }
+
+    async function resolveTicket(tid) {
+      await apiFetch(`/api/admin/tickets/${encodeURIComponent(tid)}/resolve`, { method: 'POST' });
+      await loadOverview();
+    }
+
+    async function saveSettings() {
+      const msg = document.getElementById('cfg-msg');
+      msg.textContent = 'Kaydediliyor...';
+      await apiFetch('/api/admin/settings', {
+        method: 'POST',
+        body: JSON.stringify({
+          ai_provider: document.getElementById('cfg-provider').value,
+          gemini_api_key: document.getElementById('cfg-gemini').value.trim(),
+          openai_api_key: document.getElementById('cfg-openai').value.trim(),
+          demo_fallback: document.getElementById('cfg-demo').value
+        })
+      });
+      msg.textContent = 'Kaydedildi!';
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    }
+
+    if (adminPassword) tryLogin(adminPassword);
+  </script>
+</body>
+</html>
