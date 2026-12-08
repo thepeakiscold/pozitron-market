@@ -168,8 +168,11 @@
               <option value="0">Kapalı (Anahtar yoksa hata döndür)</option>
             </select>
           </div>
-          <button class="btn btn-green" onclick="saveSettings()">Ayarları Kaydet</button>
-          <span id="cfg-msg" style="margin-left:12px;font-size:13px;color:var(--green);"></span>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-green" onclick="saveSettings()">Ayarları Kaydet</button>
+            <button class="btn btn-gold" onclick="testAi()">Gemini API Test Et</button>
+            <span id="cfg-msg" style="font-size:13px;color:var(--green);"></span>
+          </div>
         </div>
       </section>
     </main>
@@ -328,8 +331,23 @@
           demo_fallback: document.getElementById('cfg-demo').value
         })
       });
+      msg.style.color = 'var(--green)';
       msg.textContent = 'Kaydedildi!';
       setTimeout(() => { msg.textContent = ''; }, 3000);
+    }
+
+    async function testAi() {
+      const msg = document.getElementById('cfg-msg');
+      msg.style.color = 'var(--sky)';
+      msg.textContent = 'Gemini API test ediliyor...';
+      try {
+        const res = await apiFetch('/api/admin/test-ai', { method: 'POST' });
+        msg.style.color = 'var(--green)';
+        msg.textContent = res.message || 'Bağlantı başarılı!';
+      } catch (e) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = 'Hata: ' + e.message;
+      }
     }
 
     if (adminPassword) tryLogin(adminPassword);
