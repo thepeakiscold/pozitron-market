@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /api/
 Disallow: /nfc/
+Disallow: /634n738n7cn3643cc364637346hnd/
 Allow: /nfc/bitki/tanitim
 Allow: /nfc/bitki/img/
 Allow: /nfc/pati/$
