@@ -95,6 +95,7 @@
         <button class="tab" id="tab-meals" onclick="switchTab('meals')">Öğün Kayıtları</button>
         <button class="tab" id="tab-reports" onclick="switchTab('reports')">Yanlış Kalori Bildirimleri</button>
         <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri</button>
+        <button class="tab" id="tab-water" onclick="switchTab('water')">Su Bildirimi (Otomatik)</button>
         <button class="tab" id="tab-settings" onclick="switchTab('settings')">AI API Ayarları</button>
       </div>
 
@@ -105,7 +106,9 @@
               <tr>
                 <th>Kullanıcı</th>
                 <th>E-posta</th>
-                <th>Tempo / Günlük Hedef</th>
+                <th>Tempo / Kalori</th>
+                <th>Boy / Kilo / VKİ</th>
+                <th>Su &amp; Adım (Bugün)</th>
                 <th>Durum</th>
                 <th>İşlemler</th>
               </tr>
@@ -138,6 +141,42 @@
           <table>
             <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Konu</th><th>Mesaj</th><th>Durum</th><th>İşlem</th></tr></thead>
             <tbody id="support-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-water" class="hidden">
+        <div class="settings-card" style="margin-bottom:16px;">
+          <h2 style="margin:0 0 8px;font-size:18px;">Otomatik Az Su İçen Kullanıcı Bildirimi</h2>
+          <p class="sub">Günlük su hedefinin belirlenen yüzdesinin altında kalan kullanıcılara otomatik bildirim kuralı tanımlar ve tetikler.</p>
+          <div class="field">
+            <label>Otomatik Su Bildirim Kuralı</label>
+            <select id="w-enabled">
+              <option value="1">Açık (Az su içenlere otomatik uyarı gönder)</option>
+              <option value="0">Kapalı</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Hedef Altı Eşik Yüzdesi (% — örn: 50 yazılırsa hedefinin %50 altındakiler uyarılır)</label>
+            <input id="w-pct" type="text" value="50" />
+          </div>
+          <div class="field">
+            <label>Bildirim Başlığı</label>
+            <input id="w-title" type="text" placeholder="Su İçmeyi Unutma!" />
+          </div>
+          <div class="field">
+            <label>Bildirim Mesajı</label>
+            <input id="w-body" type="text" placeholder="Bugün hedefinin altında su içtin..." />
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-green" onclick="triggerWaterNotify()">Kuralı Kaydet &amp; Az Su İçenlere Gönder</button>
+            <span id="w-msg" style="font-size:13px;color:var(--green);"></span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kullanıcı</th><th>Bugünkü Su</th><th>Hedef</th><th>Oran</th></tr></thead>
+            <tbody id="low-water-tbody"></tbody>
           </table>
         </div>
       </section>
@@ -214,7 +253,7 @@
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
     function switchTab(t) {
-      ['users', 'meals', 'reports', 'support', 'settings'].forEach(k => {
+      ['users', 'meals', 'reports', 'support', 'water', 'settings'].forEach(k => {
         document.getElementById('tab-' + k).classList.toggle('active', k === t);
         document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
       });
@@ -233,11 +272,20 @@
       document.getElementById('s-support').textContent = data.openSupport || 0;
       document.getElementById('s-banned').textContent = data.bannedUsers || 0;
 
-      document.getElementById('users-tbody').innerHTML = (data.users || []).map(u => `
+      document.getElementById('users-tbody').innerHTML = (data.users || []).map(u => {
+        const phys = (u.height_cm > 0 && u.weight_kg > 0)
+          ? `${u.height_cm} cm / ${Number(u.weight_kg).toFixed(1)} kg` + (u.bmi ? ` <span class="badge b-sky">VKİ ${u.bmi}</span>` : '')
+          : '<span style="color:var(--muted);">Girilmedi</span>';
+        const wGoal = u.daily_water_goal_ml || 2400;
+        const wNow = u.today_water_ml || 0;
+        const sNow = u.today_steps || 0;
+        return `
         <tr>
           <td><strong>${esc(u.username)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.user_id)}</div></td>
           <td>${esc(u.email || '-')}</td>
           <td><span class="badge b-sky">${esc(u.difficulty_mode)}</span> <strong>${u.daily_calorie_goal} kcal</strong></td>
+          <td>${phys}</td>
+          <td>💧 ${wNow}/${wGoal} ml<br><span style="color:var(--muted);font-size:12px;">👟 ${sNow} adım</span></td>
           <td>${u.is_banned ? '<span class="badge b-red">BANLI</span>' : (u.isOnline ? '<span class="badge b-green">Çevrimiçi</span>' : 'Çevrimdışı')}</td>
           <td>
             <div class="actions">
@@ -246,7 +294,7 @@
             </div>
           </td>
         </tr>
-      `).join('');
+      `}).join('');
 
       document.getElementById('meals-tbody').innerHTML = (data.meals || []).map(m => `
         <tr>
@@ -286,6 +334,49 @@
       document.getElementById('cfg-gemini').value = s.gemini_api_key || '';
       document.getElementById('cfg-openai').value = s.openai_api_key || '';
       document.getElementById('cfg-demo').value = s.demo_fallback || '1';
+
+      const thPct = parseInt(s.auto_water_threshold_pct || '50', 10);
+      document.getElementById('w-enabled').value = s.auto_water_notif_enabled || '1';
+      document.getElementById('w-pct').value = String(isNaN(thPct) ? 50 : thPct);
+      document.getElementById('w-title').value = s.auto_water_notif_title || 'Su İçmeyi Unutma!';
+      document.getElementById('w-body').value = s.auto_water_notif_body || 'Bugün hedefinin altında su içtin.';
+
+      const lowUsers = (data.users || []).filter(u => {
+        const g = u.daily_water_goal_ml || 2400;
+        const pct = Math.round(((u.today_water_ml || 0) / g) * 100);
+        return pct < (isNaN(thPct) ? 50 : thPct);
+      });
+      document.getElementById('low-water-tbody').innerHTML = lowUsers.length ? lowUsers.map(u => {
+        const g = u.daily_water_goal_ml || 2400;
+        const nowMl = u.today_water_ml || 0;
+        const pct = Math.round((nowMl / g) * 100);
+        return `<tr><td><strong>${esc(u.username)}</strong></td><td>${nowMl} ml</td><td>${g} ml</td><td><span class="badge b-red">%${pct}</span></td></tr>`;
+      }).join('') : '<tr><td colspan="4" style="color:var(--muted);">Şu an eşik altında az su içen kullanıcı yok.</td></tr>';
+    }
+
+    async function triggerWaterNotify() {
+      const msg = document.getElementById('w-msg');
+      msg.style.color = 'var(--sky)';
+      msg.textContent = 'Gönderiliyor...';
+      try {
+        const pct = parseInt(document.getElementById('w-pct').value, 10) || 50;
+        await apiFetch('/api/admin/water-notify', {
+          method: 'POST',
+          body: JSON.stringify({
+            auto_enabled: document.getElementById('w-enabled').value === '1',
+            threshold_pct: pct,
+            title: document.getElementById('w-title').value.trim(),
+            body: document.getElementById('w-body').value.trim()
+          })
+        });
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Kural kaydedildi ve bildirim tetiklendi!';
+        await loadOverview();
+        setTimeout(() => { msg.textContent = ''; }, 3500);
+      } catch (e) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = 'Hata: ' + e.message;
+      }
     }
 
     async function editGoal(uid, currentGoal, mode) {
