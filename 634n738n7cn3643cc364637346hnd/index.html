@@ -82,14 +82,24 @@
     .info-box { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     /* Toast */
     .toast { position: fixed; bottom: 22px; right: 22px; background: #0f172a; border: 1px solid var(--green); color: var(--text); padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 80; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+    .captcha-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+    .captcha-box { flex: 1; height: 56px; background: #0a1326; border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+    .captcha-box svg { display: block; max-width: 100%; height: 56px; }
   </style>
 </head>
 <body>
   <div id="login-view" class="login-wrap">
     <div class="login-card">
       <h1>Lokma Admin</h1>
-      <p class="sub">POZITRON LAB — Yönetici paneline erişmek için şifreyi girin.</p>
-      <input id="pw-input" type="password" placeholder="Yönetici Şifresi" />
+      <p class="sub">POZITRON LAB — Yönetici paneline erişmek için şifreyi ve güvenlik kodunu girin.</p>
+      <input id="pw-input" type="password" placeholder="Yönetici Şifresi" autocomplete="current-password" />
+      <div class="captcha-row">
+        <div id="captcha-box" class="captcha-box" title="Yenilemek için tıklayın" onclick="loadCaptcha()">
+          <span style="font-size:12px;color:var(--muted);">Yükleniyor...</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" style="height:56px;white-space:nowrap;" onclick="loadCaptcha()">&#x21bb; Yenile</button>
+      </div>
+      <input id="captcha-input" type="text" maxlength="8" placeholder="Yukarıdaki güvenlik kodunu yazın" autocomplete="off" style="margin-top:10px;text-transform:uppercase;letter-spacing:2px;font-weight:700;" />
       <button id="login-btn" class="btn btn-green" style="width:100%;margin-top:12px;">Giriş Yap</button>
       <div id="login-err" style="color:#fca5a5;font-size:13px;margin-top:10px;" class="hidden"></div>
     </div>
@@ -479,7 +489,9 @@
 
   <script>
     const API = 'https://api.pozitronmarket.com/lokma';
-    let adminPassword = sessionStorage.getItem('lokma_admin_pw') || '';
+    sessionStorage.removeItem('lokma_admin_pw');
+    let adminToken = sessionStorage.getItem('lokma_admin_token') || '';
+    let currentCaptchaId = '';
     let overviewData = null;
     let lastOverviewUsers = [];
     let autoRefreshTimer = null;
@@ -511,34 +523,110 @@
     async function apiFetch(path, opts = {}) {
       const res = await fetch(API + path, {
         ...opts,
-        headers: { 'Content-Type': 'application/json', 'X-Admin-Password': adminPassword, ...(opts.headers || {}) }
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken, ...(opts.headers || {}) }
       });
       const json = await res.json().catch(() => ({}));
+      if (res.status === 401 && path !== '/api/admin/login') {
+        adminToken = '';
+        sessionStorage.removeItem('lokma_admin_token');
+        if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+        document.getElementById('app-view').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+        loadCaptcha();
+      }
       if (!res.ok) throw new Error(json.detail || ('HTTP ' + res.status));
       return json;
     }
 
-    async function tryLogin(pw) {
-      adminPassword = pw;
-      const errEl = document.getElementById('login-err');
-      errEl.classList.add('hidden');
+    async function loadCaptcha() {
+      const box = document.getElementById('captcha-box');
+      box.innerHTML = '<span style="font-size:12px;color:var(--muted);">Yükleniyor...</span>';
+      currentCaptchaId = '';
+      try {
+        const res = await fetch(API + '/api/admin/captcha');
+        const json = await res.json();
+        currentCaptchaId = json.captcha_id || '';
+        box.innerHTML = json.svg || '<span style="font-size:12px;color:#fca5a5;">Kod alınamadı</span>';
+      } catch (e) {
+        box.innerHTML = '<span style="font-size:12px;color:#fca5a5;">Bağlantı hatası</span>';
+      }
+    }
+
+    async function tryExistingToken() {
       try {
         const data = await apiFetch('/api/admin/overview');
-        sessionStorage.setItem('lokma_admin_pw', pw);
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        applyOverview(data);
+      } catch (e) {
+        adminToken = '';
+        sessionStorage.removeItem('lokma_admin_token');
+        loadCaptcha();
+      }
+    }
+
+    async function tryLogin(pw, captchaAnswer) {
+      const errEl = document.getElementById('login-err');
+      const btn = document.getElementById('login-btn');
+      errEl.classList.add('hidden');
+      if (!pw) {
+        errEl.textContent = 'Lütfen yönetici şifresini girin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!currentCaptchaId || !captchaAnswer) {
+        errEl.textContent = 'Lütfen güvenlik kodunu girin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Kontrol ediliyor...';
+      try {
+        const loginRes = await fetch(API + '/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            password: pw,
+            captcha_id: currentCaptchaId,
+            captcha_answer: captchaAnswer
+          })
+        });
+        const loginJson = await loginRes.json().catch(() => ({}));
+        if (!loginRes.ok) throw new Error(loginJson.detail || ('HTTP ' + loginRes.status));
+        adminToken = loginJson.token || '';
+        sessionStorage.setItem('lokma_admin_token', adminToken);
+        const data = await apiFetch('/api/admin/overview');
         document.getElementById('login-view').classList.add('hidden');
         document.getElementById('app-view').classList.remove('hidden');
         applyOverview(data);
       } catch (e) {
         errEl.textContent = e.message;
         errEl.classList.remove('hidden');
+        document.getElementById('captcha-input').value = '';
+        await loadCaptcha();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Giriş Yap';
       }
     }
 
-    document.getElementById('login-btn').onclick = () => tryLogin(document.getElementById('pw-input').value.trim());
-    document.getElementById('pw-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
+    document.getElementById('login-btn').onclick = () => tryLogin(
+      document.getElementById('pw-input').value.trim(),
+      document.getElementById('captcha-input').value.trim()
+    );
+    document.getElementById('pw-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const capInp = document.getElementById('captcha-input');
+        if (!capInp.value.trim()) capInp.focus();
+        else document.getElementById('login-btn').click();
+      }
+    });
+    document.getElementById('captcha-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('login-btn').click();
+    });
     function logout() {
       if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-      sessionStorage.removeItem('lokma_admin_pw');
+      sessionStorage.removeItem('lokma_admin_token');
       location.reload();
     }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
@@ -1126,7 +1214,8 @@
       }
     }
 
-    if (adminPassword) tryLogin(adminPassword);
+    if (adminToken) tryExistingToken();
+    else loadCaptcha();
   </script>
 </body>
 </html>
