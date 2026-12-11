@@ -10,6 +10,7 @@
     :root {
       --bg: #0b1220;
       --card: #111c33;
+      --card2: #0d1629;
       --border: #233355;
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -17,44 +18,70 @@
       --sky: #0ea5e9;
       --green: #10b981;
       --red: #ef4444;
+      --purple: #a78bfa;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
     .hidden { display: none !important; }
     .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-card { width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; }
+    .login-card { width: 100%; max-width: 390px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
     h1 { margin: 0 0 6px; font-size: 22px; }
     .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
     input, select, button { font-family: inherit; font-size: 14px; border-radius: 10px; }
-    input[type="password"], input[type="text"], select { width: 100%; padding: 11px 13px; background: #0a1326; border: 1px solid var(--border); color: var(--text); outline: none; }
-    .btn { cursor: pointer; border: none; padding: 10px 14px; font-weight: 700; color: #fff; background: var(--sky); }
+    input[type="password"], input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%; padding: 10px 12px; background: #0a1326; border: 1px solid var(--border); color: var(--text); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--sky); }
+    .btn { cursor: pointer; border: none; padding: 10px 14px; font-weight: 700; color: #fff; background: var(--sky); transition: opacity 0.15s; }
+    .btn:hover { opacity: 0.9; }
     .btn-gold { background: var(--gold); color: #0f172a; }
-    .btn-green { background: var(--green); }
-    .btn-red { background: var(--red); }
+    .btn-green { background: var(--green); color: #052e1e; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-purple { background: var(--purple); color: #0f172a; }
     .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    header { background: #0f192d; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
-    main { max-width: 1240px; margin: 22px auto 60px; padding: 0 18px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab { padding: 9px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-weight: 700; cursor: pointer; }
+    header { background: #0f192d; border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+    main { max-width: 1320px; margin: 20px auto 64px; padding: 0 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; }
+    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { padding: 9px 15px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
     .tab.active { background: var(--green); color: #06281c; border-color: var(--green); }
+    .tab-cnt { background: rgba(255,255,255,0.14); padding: 1px 7px; border-radius: 999px; font-size: 11px; }
+    .tab.active .tab-cnt { background: rgba(6,40,28,0.2); color: #06281c; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; background: var(--card); border: 1px solid var(--border); padding: 12px; border-radius: 14px; }
+    .toolbar .grow { flex: 1 1 240px; min-width: 200px; }
+    .toolbar .ctrl { flex: 0 1 180px; min-width: 140px; }
+    .summary-strip { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); padding: 0 4px; }
     .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 780px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
-    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; background: var(--card2); }
+    tr:hover td { background: rgba(255,255,255,0.02); }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .b-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
     .b-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
     .b-sky { background: rgba(14,165,233,0.2); color: #7dd3fc; }
     .b-gold { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .b-purple { background: rgba(167,139,250,0.22); color: #ddd6fe; }
+    .b-muted { background: rgba(148,163,184,0.18); color: #cbd5e1; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .settings-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; max-width: 640px; }
+    .settings-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; max-width: 720px; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    .progress-mini { width: 96px; height: 6px; background: #0a1326; border-radius: 999px; overflow: hidden; margin-top: 4px; border: 1px solid var(--border); }
+    .progress-mini > div { height: 100%; background: var(--green); }
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(4,9,20,0.78); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .info-box { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    /* Toast */
+    .toast { position: fixed; bottom: 22px; right: 22px; background: #0f172a; border: 1px solid var(--green); color: var(--text); padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 80; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -72,41 +99,100 @@
     <header>
       <div>
         <strong style="font-size:18px;">Lokma — Yönetici Paneli</strong>
-        <div style="font-size:12px;color:var(--muted);">api.pozitronmarket.com/lokma • POZITRON LAB</div>
+        <div style="font-size:12px;color:var(--muted);">
+          api.pozitronmarket.com/lokma • Son Güncelleme: <span id="last-sync-at">-</span> • Sunucu Günü: <span id="tr-today-key">-</span>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn btn-ghost btn-sm" onclick="loadOverview()">Yenile</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;background:var(--card);border:1px solid var(--border);padding:6px 10px;border-radius:8px;">
+          <input type="checkbox" id="auto-refresh-chk" onchange="toggleAutoRefresh(this.checked)" />
+          Oto-Yenile (30s)
+        </label>
+        <button class="btn btn-ghost btn-sm" onclick="loadOverview(true)">Yenile</button>
         <button class="btn btn-red btn-sm" onclick="logout()">Çıkış</button>
       </div>
     </header>
 
     <main>
       <div class="stats">
-        <div class="stat-card"><div class="stat-label">Toplam Kullanıcı</div><div class="stat-val" id="s-total">0</div></div>
-        <div class="stat-card"><div class="stat-label">Çevrimiçi</div><div class="stat-val" style="color:var(--green);" id="s-online">0</div></div>
-        <div class="stat-card"><div class="stat-label">Bugünkü Öğünler</div><div class="stat-val" style="color:var(--sky);" id="s-meals">0</div></div>
-        <div class="stat-card"><div class="stat-label">Yanlış Kalori Bildirimi</div><div class="stat-val" style="color:var(--gold);" id="s-reports">0</div></div>
-        <div class="stat-card"><div class="stat-label">Açık Destek Talebi</div><div class="stat-val" style="color:var(--red);" id="s-support">0</div></div>
-        <div class="stat-card"><div class="stat-label">Banlı Kullanıcı</div><div class="stat-val" style="color:var(--red);" id="s-banned">0</div></div>
+        <div class="stat-card">
+          <div class="stat-label">Toplam Kullanıcı</div>
+          <div class="stat-val" id="s-total">0</div>
+          <div class="stat-sub">Banlı: <span id="s-banned">0</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Çevrimiçi (Son 5 dk)</div>
+          <div class="stat-val" style="color:var(--green);" id="s-online">0</div>
+          <div class="stat-sub">Anlık aktif hesap</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bugünkü Öğünler</div>
+          <div class="stat-val" style="color:var(--sky);" id="s-meals">0</div>
+          <div class="stat-sub">Tüm zamanlar: <span id="s-total-meals">0</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ort. Günlük Kalori</div>
+          <div class="stat-val" style="color:var(--purple);" id="s-avg-cal">0</div>
+          <div class="stat-sub">Toplam Su: <span id="s-tot-water">0 L</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Kalori Bildirimi</div>
+          <div class="stat-val" style="color:var(--gold);" id="s-reports">0</div>
+          <div class="stat-sub">Açık inceleme</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Açık Destek Talebi</div>
+          <div class="stat-val" style="color:var(--red);" id="s-support">0</div>
+          <div class="stat-sub">Bekleyen bilet</div>
+        </div>
       </div>
 
       <div class="tabs">
-        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar</button>
-        <button class="tab" id="tab-meals" onclick="switchTab('meals')">Öğün Kayıtları</button>
-        <button class="tab" id="tab-reports" onclick="switchTab('reports')">Yanlış Kalori Bildirimleri</button>
-        <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri</button>
+        <button class="tab active" id="tab-users" onclick="switchTab('users')">Kullanıcılar <span class="tab-cnt" id="cnt-users">0</span></button>
+        <button class="tab" id="tab-meals" onclick="switchTab('meals')">Öğün Kayıtları <span class="tab-cnt" id="cnt-meals">0</span></button>
+        <button class="tab" id="tab-reports" onclick="switchTab('reports')">Kalori Bildirimleri <span class="tab-cnt" id="cnt-reports">0</span></button>
+        <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri <span class="tab-cnt" id="cnt-support">0</span></button>
         <button class="tab" id="tab-water" onclick="switchTab('water')">Bildirim Merkezi</button>
         <button class="tab" id="tab-settings" onclick="switchTab('settings')">AI API Ayarları</button>
       </div>
 
+      <!-- 1. USERS TAB -->
       <section id="panel-users">
+        <div class="toolbar">
+          <div class="grow">
+            <input id="u-search" type="text" placeholder="Kullanıcı ara: İsim, E-posta, ID, Doğum tarihi..." oninput="renderUsersTable()" />
+          </div>
+          <div class="ctrl">
+            <select id="u-filter" onchange="renderUsersTable()">
+              <option value="ALL">Tüm Durumlar</option>
+              <option value="ONLINE">Sadece Çevrimiçi</option>
+              <option value="ACTIVE_TODAY">Bugün Öğün Girenler</option>
+              <option value="LOW_WATER">Az Su İçenler (&lt;50%)</option>
+              <option value="BANNED">Banlı Kullanıcılar</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <select id="u-sort" onchange="renderUsersTable()">
+              <option value="LAST_SEEN">Sırala: Son Görülme</option>
+              <option value="STEPS">Sırala: Bugünkü Adım</option>
+              <option value="WATER">Sırala: Bugünkü Su</option>
+              <option value="CAL_TODAY">Sırala: Bugünkü Kalori</option>
+              <option value="GOAL">Sırala: Kalori Hedefi</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="clearUsersFilters()">Temizle</button>
+          <button class="btn btn-green btn-sm" onclick="exportUsersCsv()">CSV İndir</button>
+        </div>
+        <div class="summary-strip">
+          <span id="u-summary-txt">Yükleniyor...</span>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Kullanıcı</th>
-                <th>E-posta</th>
-                <th>Tempo / Kalori</th>
+                <th>Kullanıcı / Son Görülme</th>
+                <th>E-posta &amp; Doğum</th>
+                <th>Hedef &amp; Bugün Kalori</th>
                 <th>Boy / Kilo / VKİ</th>
                 <th>Su &amp; Adım (Bugün)</th>
                 <th>Durum</th>
@@ -118,16 +204,69 @@
         </div>
       </section>
 
+      <!-- 2. MEALS TAB -->
       <section id="panel-meals" class="hidden">
+        <div class="toolbar">
+          <div class="grow">
+            <input id="m-search" type="text" placeholder="Öğün veya kullanıcı ara: Yemek adı, kullanıcı adı, e-posta..." oninput="renderMealsTable()" />
+          </div>
+          <div class="ctrl">
+            <select id="m-date-preset" onchange="onMealPresetChange()">
+              <option value="ALL">Tarih: Tümü</option>
+              <option value="TODAY">Bugün</option>
+              <option value="YESTERDAY">Dün</option>
+              <option value="CUSTOM">Özel Tarih Seç</option>
+            </select>
+          </div>
+          <div class="ctrl hidden" id="m-date-wrap">
+            <input id="m-date" type="date" onchange="renderMealsTable()" />
+          </div>
+          <div class="ctrl">
+            <select id="m-source" onchange="renderMealsTable()">
+              <option value="ALL">Kaynak: Tümü</option>
+              <option value="CAMERA_AI">Kamera AI</option>
+              <option value="BARCODE">Barkod</option>
+              <option value="MANUAL">Manuel</option>
+              <option value="PREPARE_RECIPE">Hazırla Tarifi</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="clearMealsFilters()">Temizle</button>
+          <button class="btn btn-green btn-sm" onclick="exportMealsCsv()">CSV İndir</button>
+        </div>
+        <div class="summary-strip">
+          <span id="m-summary-txt">Yükleniyor...</span>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Tarih / Saat</th><th>Kullanıcı</th><th>Öğün</th><th>Kalori</th><th>Makrolar (P/K/Y)</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Tarih / Saat</th>
+                <th>Kullanıcı</th>
+                <th>Öğün &amp; Kaynak</th>
+                <th>Kalori</th>
+                <th>Makrolar (P / K / Y)</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
             <tbody id="meals-tbody"></tbody>
           </table>
         </div>
       </section>
 
+      <!-- 3. REPORTS TAB -->
       <section id="panel-reports" class="hidden">
+        <div class="toolbar">
+          <div class="grow">
+            <input id="r-search" type="text" placeholder="Bildirim ara: Yiyecek, kullanıcı, not..." oninput="renderReportsTable()" />
+          </div>
+          <div class="ctrl">
+            <select id="r-filter" onchange="renderReportsTable()">
+              <option value="ALL">Durum: Tümü</option>
+              <option value="OPEN">Sadece Açık</option>
+              <option value="RESOLVED">Çözüldü</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Yiyecek</th><th>AI / Beklenen</th><th>Not</th><th>Durum</th><th>İşlem</th></tr></thead>
@@ -136,7 +275,20 @@
         </div>
       </section>
 
+      <!-- 4. SUPPORT TAB -->
       <section id="panel-support" class="hidden">
+        <div class="toolbar">
+          <div class="grow">
+            <input id="t-search" type="text" placeholder="Destek talebi ara: Kullanıcı, konu, mesaj..." oninput="renderSupportTable()" />
+          </div>
+          <div class="ctrl">
+            <select id="t-filter" onchange="renderSupportTable()">
+              <option value="ALL">Durum: Tümü</option>
+              <option value="OPEN">Sadece Açık</option>
+              <option value="RESOLVED">Çözüldü</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Konu</th><th>Mesaj</th><th>Durum</th><th>İşlem</th></tr></thead>
@@ -145,6 +297,7 @@
         </div>
       </section>
 
+      <!-- 5. CAMPAIGN & WATER NOTIFICATION CENTER -->
       <section id="panel-water" class="hidden">
         <div class="settings-card" style="margin-bottom:16px;">
           <h2 style="margin:0 0 8px;font-size:18px;">Çoklu Bildirim Merkezi (Hedef Kitle Seçimi)</h2>
@@ -153,7 +306,7 @@
             <button class="btn btn-sm" style="background:var(--sky);color:#091522;" onclick="selectCampaignPreset('ALL')">1. Tüm Kullanıcılara Gönder</button>
             <button class="btn btn-sm btn-green" onclick="selectCampaignPreset('LOW_HEALTH_SCORE')">2. Sağlıklı Beslenme Puanı Düşüklere</button>
             <button class="btn btn-sm btn-gold" onclick="selectCampaignPreset('LOW_WATER')">3. Az Su İçenlere</button>
-            <button class="btn btn-sm" style="background:#a78bfa;color:#111;" onclick="selectCampaignPreset('NO_MEALS_TODAY')">4. Bugün Öğün Girmeyenlere</button>
+            <button class="btn btn-sm btn-purple" onclick="selectCampaignPreset('NO_MEALS_TODAY')">4. Bugün Öğün Girmeyenlere</button>
             <button class="btn btn-sm btn-red" onclick="selectCampaignPreset('LOW_STEPS')">5. Az Adım Atanlara</button>
           </div>
           <div class="field">
@@ -226,6 +379,7 @@
         </div>
       </section>
 
+      <!-- 6. AI API SETTINGS -->
       <section id="panel-settings" class="hidden">
         <div class="settings-card">
           <h2 style="margin:0 0 8px;font-size:18px;">Yapay Zeka Fotoğraf Analizi Ayarları</h2>
@@ -239,11 +393,17 @@
           </div>
           <div class="field">
             <label>Gemini API Key (aistudio.google.com)</label>
-            <input id="cfg-gemini" type="text" placeholder="AIza..." />
+            <div style="display:flex;gap:8px;">
+              <input id="cfg-gemini" type="password" placeholder="AIza..." />
+              <button class="btn btn-ghost btn-sm" type="button" onclick="toggleSecret('cfg-gemini', this)">Göster</button>
+            </div>
           </div>
           <div class="field">
             <label>OpenAI API Key (opsiyonel)</label>
-            <input id="cfg-openai" type="text" placeholder="sk-..." />
+            <div style="display:flex;gap:8px;">
+              <input id="cfg-openai" type="password" placeholder="sk-..." />
+              <button class="btn btn-ghost btn-sm" type="button" onclick="toggleSecret('cfg-openai', this)">Göster</button>
+            </div>
           </div>
           <div class="field">
             <label>API Anahtarı Yoksa Demo Modu</label>
@@ -262,9 +422,81 @@
     </main>
   </div>
 
+  <!-- USER DETAIL MODAL -->
+  <div id="user-detail-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUserDetail()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:18px;" id="ud-title">Kullanıcı Detayı</strong>
+          <div style="font-size:12px;color:var(--muted);" id="ud-subtitle"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeUserDetail()">Kapat ✕</button>
+      </div>
+      <div id="ud-body">Yükleniyor...</div>
+    </div>
+  </div>
+
+  <!-- EDIT USER TARGETS MODAL -->
+  <div id="user-edit-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <strong style="font-size:17px;">Kullanıcı Hedeflerini Düzenle</strong>
+        <button class="btn btn-ghost btn-sm" onclick="closeEditModal()">Kapat ✕</button>
+      </div>
+      <input type="hidden" id="ed-uid" />
+      <div class="field"><label>Kullanıcı Adı</label><input id="ed-name" type="text" /></div>
+      <div class="field">
+        <label>Tempo / Zorluk</label>
+        <select id="ed-mode">
+          <option value="KOLAY">KOLAY</option>
+          <option value="ORTA">ORTA</option>
+          <option value="ZOR">ZOR</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Kalori Hedefi (kcal)</label><input id="ed-cal" type="number" /></div>
+        <div class="field"><label>Adım Hedefi</label><input id="ed-steps" type="number" /></div>
+      </div>
+      <div class="field"><label>Su Hedefi (ml)</label><input id="ed-water" type="number" /></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-ghost" onclick="closeEditModal()">Vazgeç</button>
+        <button class="btn btn-green" onclick="saveUserEdit()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
   <script>
     const API = 'https://api.pozitronmarket.com/lokma';
     let adminPassword = sessionStorage.getItem('lokma_admin_pw') || '';
+    let overviewData = null;
+    let lastOverviewUsers = [];
+    let autoRefreshTimer = null;
+
+    function showToast(text, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.style.borderColor = isErr ? 'var(--red)' : 'var(--green)';
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleSecret(id, btn) {
+      const inp = document.getElementById(id);
+      if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Gizle'; }
+      else { inp.type = 'password'; btn.textContent = 'Göster'; }
+    }
+
+    function timeAgo(tsSec) {
+      if (!tsSec) return '-';
+      const diff = Math.max(0, Math.floor(Date.now() / 1000 - tsSec));
+      if (diff < 60) return 'Az önce';
+      if (diff < 3600) return Math.floor(diff / 60) + ' dk önce';
+      if (diff < 86400) return Math.floor(diff / 3600) + ' sa önce';
+      return Math.floor(diff / 86400) + ' gün önce';
+    }
 
     async function apiFetch(path, opts = {}) {
       const res = await fetch(API + path, {
@@ -294,8 +526,20 @@
 
     document.getElementById('login-btn').onclick = () => tryLogin(document.getElementById('pw-input').value.trim());
     document.getElementById('pw-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
-    function logout() { sessionStorage.removeItem('lokma_admin_pw'); location.reload(); }
+    function logout() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      sessionStorage.removeItem('lokma_admin_pw');
+      location.reload();
+    }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function toggleAutoRefresh(on) {
+      if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+      if (on) {
+        autoRefreshTimer = setInterval(() => loadOverview(false), 30000);
+        showToast('Otomatik yenileme açık (30 sn)');
+      }
+    }
 
     function switchTab(t) {
       ['users', 'meals', 'reports', 'support', 'water', 'settings'].forEach(k => {
@@ -304,75 +548,41 @@
       });
     }
 
-    async function loadOverview() {
-      const data = await apiFetch('/api/admin/overview');
-      applyOverview(data);
+    async function loadOverview(notify = false) {
+      try {
+        const data = await apiFetch('/api/admin/overview');
+        applyOverview(data);
+        if (notify) showToast('Veriler güncellendi');
+      } catch (e) {
+        showToast('Yenileme hatası: ' + e.message, true);
+      }
     }
 
     function applyOverview(data) {
+      overviewData = data;
+      lastOverviewUsers = data.users || [];
+
+      document.getElementById('last-sync-at').textContent = new Date().toLocaleTimeString('tr-TR');
+      document.getElementById('tr-today-key').textContent = data.trTodayKey || '-';
       document.getElementById('s-total').textContent = data.totalUsers || 0;
       document.getElementById('s-online').textContent = data.onlineUsers || 0;
       document.getElementById('s-meals').textContent = data.todayMealsCount || 0;
+      document.getElementById('s-total-meals').textContent = data.totalMealsCount || 0;
+      document.getElementById('s-avg-cal').textContent = (data.todayAvgCalories || 0) + ' kcal';
+      document.getElementById('s-tot-water').textContent = ((data.todayTotalWaterMl || 0) / 1000).toFixed(1) + ' L';
       document.getElementById('s-reports').textContent = data.openReports || 0;
       document.getElementById('s-support').textContent = data.openSupport || 0;
       document.getElementById('s-banned').textContent = data.bannedUsers || 0;
 
-      document.getElementById('users-tbody').innerHTML = (data.users || []).map(u => {
-        const phys = (u.height_cm > 0 && u.weight_kg > 0)
-          ? `${u.height_cm} cm / ${Number(u.weight_kg).toFixed(1)} kg` + (u.bmi ? ` <span class="badge b-sky">VKİ ${u.bmi}</span>` : '')
-          : '<span style="color:var(--muted);">Girilmedi</span>';
-        const wGoal = u.daily_water_goal_ml || 2400;
-        const wNow = u.today_water_ml || 0;
-        const sNow = u.today_steps || 0;
-        return `
-        <tr>
-          <td><strong>${esc(u.username)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.user_id)}</div></td>
-          <td>${esc(u.email || '-')}</td>
-          <td><span class="badge b-sky">${esc(u.difficulty_mode)}</span> <strong>${u.daily_calorie_goal} kcal</strong></td>
-          <td>${phys}</td>
-          <td>💧 ${wNow}/${wGoal} ml<br><span style="color:var(--muted);font-size:12px;">👟 ${sNow} adım</span></td>
-          <td>${u.is_banned ? '<span class="badge b-red">BANLI</span>' : (u.isOnline ? '<span class="badge b-green">Çevrimiçi</span>' : 'Çevrimdışı')}</td>
-          <td>
-            <div class="actions">
-              <button class="btn btn-gold btn-sm" onclick="editGoal('${esc(u.user_id)}', ${u.daily_calorie_goal}, '${esc(u.difficulty_mode)}')">Hedef Değiştir</button>
-              <button class="btn btn-red btn-sm" onclick="toggleBan('${esc(u.user_id)}', ${!u.is_banned})">${u.is_banned ? 'Ban Kaldır' : 'Banla'}</button>
-            </div>
-          </td>
-        </tr>
-      `}).join('');
+      document.getElementById('cnt-users').textContent = lastOverviewUsers.length;
+      document.getElementById('cnt-meals').textContent = (data.meals || []).length;
+      document.getElementById('cnt-reports').textContent = data.openReports || 0;
+      document.getElementById('cnt-support').textContent = data.openSupport || 0;
 
-      document.getElementById('meals-tbody').innerHTML = (data.meals || []).map(m => `
-        <tr>
-          <td>${esc(m.date_key)} ${esc(m.time_label)}</td>
-          <td><strong>${esc(m.username || m.user_id)}</strong></td>
-          <td>${esc(m.meal_title)}</td>
-          <td><strong style="color:var(--gold);">${m.total_calories} kcal</strong></td>
-          <td>P: ${m.protein_g}g • K: ${m.carbs_g}g • Y: ${m.fat_g}g</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('reports-tbody').innerHTML = (data.reports || []).map(r => `
-        <tr>
-          <td>${new Date(r.created_at * 1000).toLocaleString('tr-TR')}</td>
-          <td>${esc(r.username)}</td>
-          <td><strong>${esc(r.meal_title)}</strong></td>
-          <td>AI: <span class="badge b-red">${r.ai_calories} kcal</span> → Beklenen: <span class="badge b-green">${r.expected_calories || '?'} kcal</span></td>
-          <td>${esc(r.note || '-')}</td>
-          <td>${r.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
-          <td>${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.report_id)}')">Çözüldü</button>` : '-'}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('support-tbody').innerHTML = (data.tickets || []).map(t => `
-        <tr>
-          <td>${new Date(t.created_at * 1000).toLocaleString('tr-TR')}</td>
-          <td>${esc(t.username)}</td>
-          <td><span class="badge b-sky">${esc(t.subject)}</span></td>
-          <td>${esc(t.message)}</td>
-          <td>${t.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
-          <td>${t.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveTicket('${esc(t.ticket_id)}')">Çözüldü</button>` : '-'}</td>
-        </tr>
-      `).join('');
+      renderUsersTable();
+      renderMealsTable();
+      renderReportsTable();
+      renderSupportTable();
 
       const s = data.settings || {};
       document.getElementById('cfg-provider').value = s.ai_provider || 'gemini';
@@ -386,16 +596,13 @@
       document.getElementById('w-title').value = s.auto_water_notif_title || 'Su İçmeyi Unutma!';
       document.getElementById('w-body').value = s.auto_water_notif_body || 'Bugün hedefinin altında su içtin.';
 
-      lastOverviewUsers = data.users || [];
-      const campTarget = s.notif_campaign_target || 'ALL';
-      const campThresh = s.notif_campaign_threshold || '55';
-      document.getElementById('c-target').value = campTarget;
-      document.getElementById('c-thresh').value = campThresh;
+      document.getElementById('c-target').value = s.notif_campaign_target || 'ALL';
+      document.getElementById('c-thresh').value = s.notif_campaign_threshold || '55';
       if (s.notif_campaign_title) document.getElementById('c-title').value = s.notif_campaign_title;
       if (s.notif_campaign_body) document.getElementById('c-body').value = s.notif_campaign_body;
       renderCampaignPreview();
 
-      const lowUsers = (data.users || []).filter(u => {
+      const lowUsers = lastOverviewUsers.filter(u => {
         const g = u.daily_water_goal_ml || 2400;
         const pct = Math.round(((u.today_water_ml || 0) / g) * 100);
         return pct < (isNaN(thPct) ? 50 : thPct);
@@ -408,7 +615,343 @@
       }).join('') : '<tr><td colspan="4" style="color:var(--muted);">Şu an eşik altında az su içen kullanıcı yok.</td></tr>';
     }
 
-    let lastOverviewUsers = [];
+    function getFilteredUsers() {
+      const q = (document.getElementById('u-search').value || '').trim().toLowerCase();
+      const flt = document.getElementById('u-filter').value;
+      const sort = document.getElementById('u-sort').value;
+      let list = lastOverviewUsers.filter(u => {
+        if (q) {
+          const hay = `${u.username || ''} ${u.email || ''} ${u.user_id || ''} ${u.birth_date || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (flt === 'ONLINE' && !u.isOnline) return false;
+        if (flt === 'BANNED' && !u.is_banned) return false;
+        if (flt === 'ACTIVE_TODAY' && (u.today_meals_count || 0) === 0) return false;
+        if (flt === 'LOW_WATER') {
+          const wPct = ((u.today_water_ml || 0) / (u.daily_water_goal_ml || 2400)) * 100;
+          if (wPct >= 50) return false;
+        }
+        return true;
+      });
+      list.sort((a, b) => {
+        if (sort === 'STEPS') return (b.today_steps || 0) - (a.today_steps || 0);
+        if (sort === 'WATER') return (b.today_water_ml || 0) - (a.today_water_ml || 0);
+        if (sort === 'CAL_TODAY') return (b.today_calories || 0) - (a.today_calories || 0);
+        if (sort === 'GOAL') return (b.daily_calorie_goal || 0) - (a.daily_calorie_goal || 0);
+        return (b.last_seen_at || 0) - (a.last_seen_at || 0);
+      });
+      return list;
+    }
+
+    function clearUsersFilters() {
+      document.getElementById('u-search').value = '';
+      document.getElementById('u-filter').value = 'ALL';
+      document.getElementById('u-sort').value = 'LAST_SEEN';
+      renderUsersTable();
+    }
+
+    function renderUsersTable() {
+      const list = getFilteredUsers();
+      document.getElementById('u-summary-txt').textContent = `Gösterilen: ${list.length} / ${lastOverviewUsers.length} kullanıcı`;
+      document.getElementById('users-tbody').innerHTML = list.length ? list.map(u => {
+        const phys = (u.height_cm > 0 && u.weight_kg > 0)
+          ? `${u.height_cm} cm / ${Number(u.weight_kg).toFixed(1)} kg` + (u.bmi ? ` <span class="badge b-sky">VKİ ${u.bmi}</span>` : '')
+          : '<span style="color:var(--muted);">Girilmedi</span>';
+        const wGoal = u.daily_water_goal_ml || 2400;
+        const wNow = u.today_water_ml || 0;
+        const sNow = u.today_steps || 0;
+        const sGoal = u.daily_step_goal || 8000;
+        const calToday = u.today_calories || 0;
+        const calGoal = u.daily_calorie_goal || 1850;
+        const calPct = Math.min(100, Math.round((calToday / Math.max(1, calGoal)) * 100));
+        const birthStr = u.birth_date ? `🎂 ${esc(u.birth_date)}` : (u.age > 0 ? `Yaş: ${u.age}` : '');
+        return `
+        <tr>
+          <td>
+            <strong>${esc(u.username)}</strong>
+            <div style="font-size:11px;color:var(--muted);">${esc(u.user_id)} • ${timeAgo(u.last_seen_at)}</div>
+          </td>
+          <td>
+            ${esc(u.email || '-')}
+            ${birthStr ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${birthStr}</div>` : ''}
+          </td>
+          <td>
+            <span class="badge b-sky">${esc(u.difficulty_mode)}</span>
+            <strong>${calToday}</strong> / ${calGoal} kcal
+            <div class="progress-mini"><div style="width:${calPct}%;background:${calToday > calGoal ? 'var(--red)' : 'var(--green)'};"></div></div>
+          </td>
+          <td>${phys}</td>
+          <td>
+            💧 ${wNow}/${wGoal} ml
+            <div style="color:var(--muted);font-size:12px;margin-top:2px;">👟 ${sNow}/${sGoal} adım</div>
+          </td>
+          <td>${u.is_banned ? '<span class="badge b-red">BANLI</span>' : (u.isOnline ? '<span class="badge b-green">Çevrimiçi</span>' : '<span class="badge b-muted">Çevrimdışı</span>')}</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-sm" style="background:var(--sky);color:#091522;" onclick="openUserDetail('${esc(u.user_id)}')">Detay</button>
+              <button class="btn btn-gold btn-sm" onclick="openEditModal('${esc(u.user_id)}')">Düzenle</button>
+              <button class="btn btn-red btn-sm" onclick="toggleBan('${esc(u.user_id)}', ${!u.is_banned})">${u.is_banned ? 'Ban Kaldır' : 'Banla'}</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="7" style="color:var(--muted);">Aramaya uygun kullanıcı bulunamadı.</td></tr>';
+    }
+
+    function onMealPresetChange() {
+      const p = document.getElementById('m-date-preset').value;
+      document.getElementById('m-date-wrap').classList.toggle('hidden', p !== 'CUSTOM');
+      renderMealsTable();
+    }
+
+    function getFilteredMeals() {
+      const all = (overviewData && overviewData.meals) || [];
+      const q = (document.getElementById('m-search').value || '').trim().toLowerCase();
+      const preset = document.getElementById('m-date-preset').value;
+      const customDate = document.getElementById('m-date').value;
+      const src = document.getElementById('m-source').value;
+
+      const trToday = (overviewData && overviewData.trTodayKey) || new Date().toISOString().slice(0, 10);
+      const yestDate = new Date(Date.parse(trToday + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+
+      return all.filter(m => {
+        if (q) {
+          const hay = `${m.meal_title || ''} ${m.username || ''} ${m.email || ''} ${m.user_id || ''} ${m.date_key || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (preset === 'TODAY' && m.date_key !== trToday) return false;
+        if (preset === 'YESTERDAY' && m.date_key !== yestDate) return false;
+        if (preset === 'CUSTOM' && customDate && m.date_key !== customDate) return false;
+        if (src !== 'ALL' && (m.source || 'CAMERA_AI') !== src) return false;
+        return true;
+      });
+    }
+
+    function clearMealsFilters() {
+      document.getElementById('m-search').value = '';
+      document.getElementById('m-date-preset').value = 'ALL';
+      document.getElementById('m-date').value = '';
+      document.getElementById('m-date-wrap').classList.add('hidden');
+      document.getElementById('m-source').value = 'ALL';
+      renderMealsTable();
+    }
+
+    function filterMealsByUser(username) {
+      switchTab('meals');
+      document.getElementById('m-search').value = username;
+      renderMealsTable();
+    }
+
+    function renderMealsTable() {
+      const list = getFilteredMeals();
+      const totalCal = list.reduce((acc, m) => acc + (m.total_calories || 0), 0);
+      const avgCal = list.length ? Math.round(totalCal / list.length) : 0;
+      document.getElementById('m-summary-txt').innerHTML =
+        `Gösterilen: <strong>${list.length}</strong> öğün • Toplam: <strong style="color:var(--gold);">${totalCal.toLocaleString('tr-TR')} kcal</strong> • Ortalama: <strong>${avgCal} kcal</strong>`;
+
+      const srcLabels = {
+        CAMERA_AI: ['Kamera AI', 'b-sky'],
+        BARCODE: ['Barkod', 'b-purple'],
+        MANUAL: ['Manuel', 'b-gold'],
+        PREPARE_RECIPE: ['Hazırla', 'b-green']
+      };
+      document.getElementById('meals-tbody').innerHTML = list.length ? list.map(m => {
+        const [slbl, scls] = srcLabels[m.source] || [m.source || 'AI', 'b-muted'];
+        return `
+        <tr>
+          <td>${esc(m.date_key)}<div style="font-size:11px;color:var(--muted);">${esc(m.time_label)}</div></td>
+          <td>
+            <strong style="cursor:pointer;text-decoration:underline;" onclick="openUserDetail('${esc(m.user_id)}')">${esc(m.username || m.user_id)}</strong>
+            <div style="font-size:11px;color:var(--muted);">${esc(m.email || '')}</div>
+          </td>
+          <td>
+            <strong>${esc(m.meal_title)}</strong>
+            <div style="margin-top:3px;"><span class="badge ${scls}">${esc(slbl)}</span></div>
+          </td>
+          <td><strong style="color:var(--gold);">${m.total_calories} kcal</strong></td>
+          <td>P: ${m.protein_g}g • K: ${m.carbs_g}g • Y: ${m.fat_g}g</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-red btn-sm" onclick="deleteAdminMeal('${esc(m.user_id)}','${esc(m.meal_id)}')">Sil</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="6" style="color:var(--muted);">Aramaya uygun öğün kaydı bulunamadı.</td></tr>';
+    }
+
+    function renderReportsTable() {
+      const all = (overviewData && overviewData.reports) || [];
+      const q = (document.getElementById('r-search').value || '').trim().toLowerCase();
+      const flt = document.getElementById('r-filter').value;
+      const list = all.filter(r => {
+        if (flt !== 'ALL' && r.status !== flt) return false;
+        if (q && !`${r.meal_title} ${r.username} ${r.note || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('reports-tbody').innerHTML = list.length ? list.map(r => `
+        <tr>
+          <td>${new Date(r.created_at * 1000).toLocaleString('tr-TR')}</td>
+          <td><strong style="cursor:pointer;text-decoration:underline;" onclick="openUserDetail('${esc(r.user_id)}')">${esc(r.username)}</strong></td>
+          <td><strong>${esc(r.meal_title)}</strong></td>
+          <td>AI: <span class="badge b-red">${r.ai_calories} kcal</span> → Beklenen: <span class="badge b-green">${r.expected_calories || '?'} kcal</span></td>
+          <td>${esc(r.note || '-')}</td>
+          <td>${r.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+          <td>${r.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveReport('${esc(r.report_id)}')">Çözüldü</button>` : '-'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="7" style="color:var(--muted);">Kayıt bulunamadı.</td></tr>';
+    }
+
+    function renderSupportTable() {
+      const all = (overviewData && overviewData.tickets) || [];
+      const q = (document.getElementById('t-search').value || '').trim().toLowerCase();
+      const flt = document.getElementById('t-filter').value;
+      const list = all.filter(t => {
+        if (flt !== 'ALL' && t.status !== flt) return false;
+        if (q && !`${t.subject} ${t.username} ${t.message || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('support-tbody').innerHTML = list.length ? list.map(t => `
+        <tr>
+          <td>${new Date(t.created_at * 1000).toLocaleString('tr-TR')}</td>
+          <td><strong style="cursor:pointer;text-decoration:underline;" onclick="openUserDetail('${esc(t.user_id)}')">${esc(t.username)}</strong></td>
+          <td><span class="badge b-sky">${esc(t.subject)}</span></td>
+          <td>${esc(t.message)}</td>
+          <td>${t.status === 'OPEN' ? '<span class="badge b-red">AÇIK</span>' : '<span class="badge b-green">ÇÖZÜLDÜ</span>'}</td>
+          <td>${t.status === 'OPEN' ? `<button class="btn btn-green btn-sm" onclick="resolveTicket('${esc(t.ticket_id)}')">Çözüldü</button>` : '-'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="color:var(--muted);">Kayıt bulunamadı.</td></tr>';
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function exportUsersCsv() {
+      const list = getFilteredUsers();
+      const rows = [['Kullanici ID', 'Ad', 'E-posta', 'Dogum Tarihi', 'Tempo', 'Kalori Hedefi', 'Bugun Kalori', 'Boy (cm)', 'Kilo (kg)', 'Bugun Su (ml)', 'Bugun Adim', 'Banli']];
+      list.forEach(u => rows.push([u.user_id, u.username, u.email, u.birth_date || '', u.difficulty_mode, u.daily_calorie_goal, u.today_calories || 0, u.height_cm, u.weight_kg, u.today_water_ml || 0, u.today_steps || 0, u.is_banned ? 'Evet' : 'Hayir']));
+      downloadCsv('lokma_kullanicilar.csv', rows);
+      showToast('Kullanıcı listesi CSV indirildi');
+    }
+
+    function exportMealsCsv() {
+      const list = getFilteredMeals();
+      const rows = [['Tarih', 'Saat', 'Kullanici', 'E-posta', 'Ogun', 'Kaynak', 'Kalori', 'Protein (g)', 'Karb (g)', 'Yag (g)']];
+      list.forEach(m => rows.push([m.date_key, m.time_label, m.username || m.user_id, m.email || '', m.meal_title, m.source || '', m.total_calories, m.protein_g, m.carbs_g, m.fat_g]));
+      downloadCsv('lokma_ogun_kayitlari.csv', rows);
+      showToast('Öğün kayıtları CSV indirildi');
+    }
+
+    async function openUserDetail(uid) {
+      const modal = document.getElementById('user-detail-modal');
+      const body = document.getElementById('ud-body');
+      modal.classList.remove('hidden');
+      body.innerHTML = 'Yükleniyor...';
+      try {
+        const res = await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/details`);
+        const u = res.user;
+        const sd = u.sync_data || {};
+        const waterHist = Object.entries(sd.water_by_date || {}).sort((a,b) => b[0].localeCompare(a[0])).slice(0, 7);
+        const stepHist = Object.entries(sd.steps_by_date || {}).sort((a,b) => b[0].localeCompare(a[0])).slice(0, 7);
+        const weightHist = (sd.weight_history || []).slice(-6).reverse();
+
+        document.getElementById('ud-title').textContent = `${u.username} (${u.user_id})`;
+        document.getElementById('ud-subtitle').textContent = `${u.email || '-'} • Son görülme: ${timeAgo(u.last_seen_at)}`;
+
+        body.innerHTML = `
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="info-box">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:700;">FİZİKSEL &amp; HEDEF</div>
+              <div>Doğum: <strong>${esc(u.birth_date || '-')}</strong> • Cinsiyet: <strong>${esc(u.gender)}</strong></div>
+              <div>Boy / Kilo: <strong>${u.height_cm} cm / ${u.weight_kg} kg</strong></div>
+              <div>Mod: <span class="badge b-sky">${esc(u.onboarding_goal)}</span> • Tempo: <strong>${esc(u.difficulty_mode)}</strong></div>
+              <div>Hedefler: <strong>${u.daily_calorie_goal} kcal • ${u.daily_step_goal} adım • ${u.daily_water_goal_ml} ml</strong></div>
+            </div>
+            <div class="info-box">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:700;">SON SU / ADIM / KİLO</div>
+              <div style="font-size:12px;"><strong>Su:</strong> ${waterHist.map(([d,v]) => `${d.slice(5)}: ${v}ml`).join(' | ') || 'Kayıt yok'}</div>
+              <div style="font-size:12px;margin-top:4px;"><strong>Adım:</strong> ${stepHist.map(([d,v]) => `${d.slice(5)}: ${v}`).join(' | ') || 'Kayıt yok'}</div>
+              <div style="font-size:12px;margin-top:4px;"><strong>Kilo:</strong> ${weightHist.map(w => `${w.dateKey?.slice(5) || ''}: ${w.weightKg}kg`).join(' | ') || 'Kayıt yok'}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button class="btn btn-gold btn-sm" onclick="closeUserDetail(); openEditModal('${esc(u.user_id)}')">Hedefleri Düzenle</button>
+            <button class="btn btn-ghost btn-sm" onclick="closeUserDetail(); filterMealsByUser('${esc(u.username)}')">Tüm Öğünlerini Filtrele</button>
+          </div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Son Öğün Kayıtları (${res.meals.length})</div>
+          <div class="table-wrap">
+            <table style="min-width:520px;">
+              <thead><tr><th>Tarih</th><th>Öğün</th><th>Kalori</th><th>Makro</th><th></th></tr></thead>
+              <tbody>
+                ${res.meals.length ? res.meals.slice(0, 25).map(m => `
+                  <tr>
+                    <td>${esc(m.date_key)} ${esc(m.time_label)}</td>
+                    <td><strong>${esc(m.meal_title)}</strong></td>
+                    <td><strong style="color:var(--gold);">${m.total_calories} kcal</strong></td>
+                    <td>P:${m.protein_g} K:${m.carbs_g} Y:${m.fat_g}</td>
+                    <td><button class="btn btn-red btn-sm" onclick="deleteAdminMeal('${esc(u.user_id)}','${esc(m.meal_id)}', true)">Sil</button></td>
+                  </tr>`).join('') : '<tr><td colspan="5" style="color:var(--muted);">Öğün kaydı yok.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } catch (e) {
+        body.innerHTML = `<div style="color:var(--red);">Hata: ${esc(e.message)}</div>`;
+      }
+    }
+    function closeUserDetail() { document.getElementById('user-detail-modal').classList.add('hidden'); }
+
+    function openEditModal(uid) {
+      const u = lastOverviewUsers.find(x => x.user_id === uid);
+      if (!u) return;
+      document.getElementById('ed-uid').value = uid;
+      document.getElementById('ed-name').value = u.username || '';
+      document.getElementById('ed-mode').value = u.difficulty_mode || 'ORTA';
+      document.getElementById('ed-cal').value = u.daily_calorie_goal || 1850;
+      document.getElementById('ed-steps').value = u.daily_step_goal || 8000;
+      document.getElementById('ed-water').value = u.daily_water_goal_ml || 2400;
+      document.getElementById('user-edit-modal').classList.remove('hidden');
+    }
+    function closeEditModal() { document.getElementById('user-edit-modal').classList.add('hidden'); }
+
+    async function saveUserEdit() {
+      const uid = document.getElementById('ed-uid').value;
+      try {
+        await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/goal`, {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('ed-name').value.trim(),
+            difficulty_mode: document.getElementById('ed-mode').value,
+            daily_calorie_goal: parseInt(document.getElementById('ed-cal').value, 10) || 1850,
+            daily_step_goal: parseInt(document.getElementById('ed-steps').value, 10) || 8000,
+            daily_water_goal_ml: parseInt(document.getElementById('ed-water').value, 10) || 2400
+          })
+        });
+        closeEditModal();
+        showToast('Kullanıcı hedefleri kaydedildi');
+        await loadOverview();
+      } catch (e) {
+        showToast('Hata: ' + e.message, true);
+      }
+    }
+
+    async function deleteAdminMeal(uid, mealId, refreshDetail = false) {
+      if (!confirm('Bu öğün kaydını silmek istediğinize emin misiniz?')) return;
+      try {
+        await apiFetch(`/api/admin/meals/${encodeURIComponent(uid)}/${encodeURIComponent(mealId)}`, { method: 'DELETE' });
+        showToast('Öğün silindi');
+        await loadOverview();
+        if (refreshDetail) await openUserDetail(uid);
+      } catch (e) {
+        showToast('Silinemedi: ' + e.message, true);
+      }
+    }
+
     const PRESETS = {
       ALL: { thresh: 100, title: 'Günün Beslenme Hatırlatması', body: 'Bugün yediklerini Lokma ile kaydetmeyi ve su hedefini tamamlamayı unutma!' },
       LOW_HEALTH_SCORE: { thresh: 55, title: 'Sağlıklı Besin Önerisi', body: 'Bugünkü skorunu yükseltmek için Izgara Tavuk Kase, Mercimek Çorbası veya Yoğurtlu Yulaf deneyebilirsin!' },
@@ -447,7 +990,7 @@
           <td>${u.today_water_ml || 0} / ${u.daily_water_goal_ml || 2400} ml (%${wPct})</td>
           <td>${u.today_steps || 0} / ${u.daily_step_goal || 8000} (%${sPct})</td>
           <td>${mCnt} öğün ${hScore >= 0 ? '• Puan: ' + hScore : ''}</td>
-          <td>${match ? '<span class="badge b-green">Hedef Eşleşti ✓</span>' : '<span class="badge" style="background:#334155;">Hariç</span>'}</td>
+          <td>${match ? '<span class="badge b-green">Hedef Eşleşti ✓</span>' : '<span class="badge b-muted">Hariç</span>'}</td>
         </tr>`;
       }).join('');
     }
@@ -468,6 +1011,7 @@
         });
         msg.style.color = 'var(--green)';
         msg.textContent = 'Seçili kitleye bildirim kampanyası gönderildi!';
+        showToast('Bildirim kampanyası tetiklendi');
         await loadOverview();
         setTimeout(() => { msg.textContent = ''; }, 3500);
       } catch (e) {
@@ -493,6 +1037,7 @@
         });
         msg.style.color = 'var(--green)';
         msg.textContent = 'Kural kaydedildi ve bildirim tetiklendi!';
+        showToast('Otomatik su bildirimi güncellendi');
         await loadOverview();
         setTimeout(() => { msg.textContent = ''; }, 3500);
       } catch (e) {
@@ -501,34 +1046,30 @@
       }
     }
 
-    async function editGoal(uid, currentGoal, mode) {
-      const val = prompt('Yeni günlük kalori hedefi (kcal):', String(currentGoal));
-      if (val === null) return;
-      const goal = parseInt(val, 10);
-      if (isNaN(goal)) return;
-      await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/goal`, {
-        method: 'POST',
-        body: JSON.stringify({ daily_calorie_goal: goal, difficulty_mode: mode })
-      });
-      await loadOverview();
-    }
-
     async function toggleBan(uid, banned) {
-      const reason = banned ? (prompt('Ban sebebi:', 'Kural ihlali') || '') : '';
+      let reason = '';
+      if (banned) {
+        const entered = prompt('Ban sebebi:', 'Kural ihlali');
+        if (entered === null) return;
+        reason = entered;
+      }
       await apiFetch(`/api/admin/users/${encodeURIComponent(uid)}/ban`, {
         method: 'POST',
         body: JSON.stringify({ banned, reason })
       });
+      showToast(banned ? 'Kullanıcı banlandı' : 'Ban kaldırıldı');
       await loadOverview();
     }
 
     async function resolveReport(rid) {
       await apiFetch(`/api/admin/reports/${encodeURIComponent(rid)}/resolve`, { method: 'POST' });
+      showToast('Bildirim çözüldü');
       await loadOverview();
     }
 
     async function resolveTicket(tid) {
       await apiFetch(`/api/admin/tickets/${encodeURIComponent(tid)}/resolve`, { method: 'POST' });
+      showToast('Destek talebi kapatıldı');
       await loadOverview();
     }
 
@@ -546,6 +1087,7 @@
       });
       msg.style.color = 'var(--green)';
       msg.textContent = 'Kaydedildi!';
+      showToast('AI ayarları kaydedildi');
       setTimeout(() => { msg.textContent = ''; }, 3000);
     }
 
