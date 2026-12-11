@@ -335,6 +335,7 @@
               <option value="ALL">Tüm Kullanıcılar</option>
               <option value="LOW_HEALTH_SCORE">Sağlıklı Beslenme Puanı Düşük Olanlar</option>
               <option value="LOW_WATER">Az Su İçenler (Su Hedefi Altı)</option>
+              <option value="LOW_PROTEIN">Yetersiz Protein Alanlar</option>
               <option value="NO_MEALS_TODAY">Bugün Henüz Öğün Girmeyenler</option>
               <option value="LOW_STEPS">Az Adım Atanlar (Adım Hedefi Altı)</option>
             </select>
@@ -365,7 +366,46 @@
         </div>
 
         <div class="settings-card" style="margin-bottom:16px;">
-          <h2 style="margin:0 0 8px;font-size:18px;">Otomatik Su Kuralı (Saatlik Arka Plan)</h2>
+          <h2 style="margin:0 0 8px;font-size:18px;">Otomatik Panel Bildirim Kuralları (Su • Protein • Adım • Öğün)</h2>
+          <p class="sub">Uygulama arka planda sunucudaki bu kuralları otomatik kontrol eder ve hedefinin altında kalan kullanıcılara bildirim gönderir.</p>
+          <div class="grid-2" style="gap:12px;">
+            <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <strong style="color:var(--sky);font-size:14px;">💧 Otomatik Su Bildirimi</strong>
+              <div class="field" style="margin-top:8px;"><label>Durum</label><select id="ar-water-en"><option value="1">Açık</option><option value="0">Kapalı</option></select></div>
+              <div class="field"><label>Hedef Altı Eşik (%)</label><input id="ar-water-pct" type="number" value="50" /></div>
+              <div class="field"><label>Başlık</label><input id="ar-water-title" type="text" value="Su İçmeyi Unutma!" /></div>
+              <div class="field"><label>Mesaj</label><input id="ar-water-body" type="text" value="Bugün hedefinin altında su içtin, bir bardak su ekleyebilirsin." /></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <strong style="color:var(--green);font-size:14px;">🥩 Yetersiz Protein Bildirimi</strong>
+              <div class="field" style="margin-top:8px;"><label>Durum</label><select id="ar-prot-en"><option value="1">Açık</option><option value="0">Kapalı</option></select></div>
+              <div class="field"><label>Hedef Altı Eşik (%)</label><input id="ar-prot-pct" type="number" value="55" /></div>
+              <div class="field"><label>Başlık</label><input id="ar-prot-title" type="text" value="Yeterli Protein Almadın!" /></div>
+              <div class="field"><label>Mesaj</label><input id="ar-prot-body" type="text" value="Bugünkü protein hedefinin gerisindesin. Hazırla bölümünden proteinli bir öğün seçebilirsin." /></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <strong style="color:var(--gold);font-size:14px;">👟 Yetersiz Adım Bildirimi</strong>
+              <div class="field" style="margin-top:8px;"><label>Durum</label><select id="ar-steps-en"><option value="1">Açık</option><option value="0">Kapalı</option></select></div>
+              <div class="field"><label>Hedef Altı Eşik (%)</label><input id="ar-steps-pct" type="number" value="45" /></div>
+              <div class="field"><label>Başlık</label><input id="ar-steps-title" type="text" value="Hareket Zamanı! Adım Hedefi Bekliyor" /></div>
+              <div class="field"><label>Mesaj</label><input id="ar-steps-body" type="text" value="Bugün adım hedefinin altındasın, kısa bir yürüyüş harika olur!" /></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <strong style="color:#c084fc;font-size:14px;">🍽️ Öğün Girilmedi Bildirimi</strong>
+              <div class="field" style="margin-top:8px;"><label>Durum</label><select id="ar-meal-en"><option value="1">Açık</option><option value="0">Kapalı</option></select></div>
+              <div class="field"><label>Saat Kaçtan Sonra? (Örn: 14)</label><input id="ar-meal-hour" type="number" value="14" /></div>
+              <div class="field"><label>Başlık</label><input id="ar-meal-title" type="text" value="Öğün Kaydını Unutma!" /></div>
+              <div class="field"><label>Mesaj</label><input id="ar-meal-body" type="text" value="Bugün henüz öğün kaydetmedin. Yediklerini fotoğraf veya barkod ile ekle." /></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-green" onclick="saveAutoNotifyRules()">Otomatik Bildirim Kurallarını Kaydet</button>
+            <span id="ar-msg" style="font-size:13px;color:var(--green);"></span>
+          </div>
+        </div>
+
+        <div class="settings-card" style="margin-bottom:16px;">
+          <h2 style="margin:0 0 8px;font-size:18px;">Anlık Su Bildirimi Tetikle</h2>
           <p class="sub">Günlük su hedefinin belirlenen yüzdesinin altında kalan kullanıcılara otomatik bildirim kuralı tanımlar ve tetikler.</p>
           <div class="field">
             <label>Otomatik Su Bildirim Kuralı</label>
@@ -695,6 +735,26 @@
       document.getElementById('w-pct').value = String(isNaN(thPct) ? 50 : thPct);
       document.getElementById('w-title').value = s.auto_water_notif_title || 'Su İçmeyi Unutma!';
       document.getElementById('w-body').value = s.auto_water_notif_body || 'Bugün hedefinin altında su içtin.';
+
+      document.getElementById('ar-water-en').value = s.auto_water_notif_enabled || '1';
+      document.getElementById('ar-water-pct').value = s.auto_water_threshold_pct || '50';
+      document.getElementById('ar-water-title').value = s.auto_water_notif_title || 'Su İçmeyi Unutma!';
+      document.getElementById('ar-water-body').value = s.auto_water_notif_body || 'Bugün hedefinin altında su içtin, bir bardak su ekleyebilirsin.';
+
+      document.getElementById('ar-prot-en').value = s.auto_protein_notif_enabled || '1';
+      document.getElementById('ar-prot-pct').value = s.auto_protein_threshold_pct || '55';
+      document.getElementById('ar-prot-title').value = s.auto_protein_notif_title || 'Yeterli Protein Almadın!';
+      document.getElementById('ar-prot-body').value = s.auto_protein_notif_body || 'Bugünkü protein hedefinin gerisindesin. Hazırla bölümünden proteinli bir öğün seçebilirsin.';
+
+      document.getElementById('ar-steps-en').value = s.auto_steps_notif_enabled || '1';
+      document.getElementById('ar-steps-pct').value = s.auto_steps_threshold_pct || '45';
+      document.getElementById('ar-steps-title').value = s.auto_steps_notif_title || 'Hareket Zamanı! Adım Hedefi Bekliyor';
+      document.getElementById('ar-steps-body').value = s.auto_steps_notif_body || 'Bugün adım hedefinin altındasın, kısa bir yürüyüş harika olur!';
+
+      document.getElementById('ar-meal-en').value = s.auto_meal_notif_enabled || '1';
+      document.getElementById('ar-meal-hour').value = s.auto_meal_after_hour || '14';
+      document.getElementById('ar-meal-title').value = s.auto_meal_notif_title || 'Öğün Kaydını Unutma!';
+      document.getElementById('ar-meal-body').value = s.auto_meal_notif_body || 'Bugün henüz öğün kaydetmedin. Yediklerini fotoğraf veya barkod ile kolayca ekle.';
 
       document.getElementById('c-target').value = s.notif_campaign_target || 'ALL';
       document.getElementById('c-thresh').value = s.notif_campaign_threshold || '55';
@@ -1086,11 +1146,14 @@
       tbody.innerHTML = lastOverviewUsers.map(u => {
         const wPct = Math.round(((u.today_water_ml || 0) / (u.daily_water_goal_ml || 2400)) * 100);
         const sPct = Math.round(((u.today_steps || 0) / (u.daily_step_goal || 8000)) * 100);
+        const pGoal = Math.max(55, Math.min(160, Math.round(((u.daily_calorie_goal || 1850) * 0.25) / 4)));
+        const pPct = Math.round(((u.today_protein_g || 0) / pGoal) * 100);
         const mCnt = u.today_meals_count || 0;
         const hScore = typeof u.today_health_score === 'number' ? u.today_health_score : -1;
         let match = false;
         if (tgt === 'ALL') match = true;
         else if (tgt === 'LOW_WATER') match = wPct < th;
+        else if (tgt === 'LOW_PROTEIN') match = pPct < th;
         else if (tgt === 'LOW_HEALTH_SCORE') match = mCnt > 0 && hScore >= 0 && hScore < th;
         else if (tgt === 'NO_MEALS_TODAY') match = mCnt === 0;
         else if (tgt === 'LOW_STEPS') match = sPct < th;
@@ -1121,6 +1184,43 @@
         msg.style.color = 'var(--green)';
         msg.textContent = 'Seçili kitleye bildirim kampanyası gönderildi!';
         showToast('Bildirim kampanyası tetiklendi');
+        await loadOverview();
+        setTimeout(() => { msg.textContent = ''; }, 3500);
+      } catch (e) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = 'Hata: ' + e.message;
+      }
+    }
+
+    async function saveAutoNotifyRules() {
+      const msg = document.getElementById('ar-msg');
+      msg.style.color = 'var(--sky)';
+      msg.textContent = 'Kurallar kaydediliyor...';
+      try {
+        await apiFetch('/api/admin/auto-notify-rules', {
+          method: 'POST',
+          body: JSON.stringify({
+            auto_water_enabled: document.getElementById('ar-water-en').value === '1',
+            auto_water_threshold_pct: parseInt(document.getElementById('ar-water-pct').value, 10) || 50,
+            auto_water_title: document.getElementById('ar-water-title').value.trim(),
+            auto_water_body: document.getElementById('ar-water-body').value.trim(),
+            auto_protein_enabled: document.getElementById('ar-prot-en').value === '1',
+            auto_protein_threshold_pct: parseInt(document.getElementById('ar-prot-pct').value, 10) || 55,
+            auto_protein_title: document.getElementById('ar-prot-title').value.trim(),
+            auto_protein_body: document.getElementById('ar-prot-body').value.trim(),
+            auto_steps_enabled: document.getElementById('ar-steps-en').value === '1',
+            auto_steps_threshold_pct: parseInt(document.getElementById('ar-steps-pct').value, 10) || 45,
+            auto_steps_title: document.getElementById('ar-steps-title').value.trim(),
+            auto_steps_body: document.getElementById('ar-steps-body').value.trim(),
+            auto_meal_enabled: document.getElementById('ar-meal-en').value === '1',
+            auto_meal_after_hour: parseInt(document.getElementById('ar-meal-hour').value, 10) || 14,
+            auto_meal_title: document.getElementById('ar-meal-title').value.trim(),
+            auto_meal_body: document.getElementById('ar-meal-body').value.trim()
+          })
+        });
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Otomatik bildirim kuralları kaydedildi!';
+        showToast('Panel otomatik bildirim kuralları güncellendi');
         await loadOverview();
         setTimeout(() => { msg.textContent = ''; }, 3500);
       } catch (e) {
