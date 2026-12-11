@@ -136,6 +136,11 @@
           <div class="stat-sub">Toplam Su: <span id="s-tot-water">0 L</span></div>
         </div>
         <div class="stat-card">
+          <div class="stat-label">Bugün AI Tarama</div>
+          <div class="stat-val" style="color:var(--sky);" id="s-ai-today">0</div>
+          <div class="stat-sub">Toplam: <span id="s-ai-total">0</span></div>
+        </div>
+        <div class="stat-card">
           <div class="stat-label">Kalori Bildirimi</div>
           <div class="stat-val" style="color:var(--gold);" id="s-reports">0</div>
           <div class="stat-sub">Açık inceleme</div>
@@ -166,18 +171,22 @@
             <select id="u-filter" onchange="renderUsersTable()">
               <option value="ALL">Tüm Durumlar</option>
               <option value="ONLINE">Sadece Çevrimiçi</option>
+              <option value="AI_TODAY">Bugün AI Tarayanlar</option>
               <option value="ACTIVE_TODAY">Bugün Öğün Girenler</option>
               <option value="LOW_WATER">Az Su İçenler (&lt;50%)</option>
               <option value="BANNED">Banlı Kullanıcılar</option>
             </select>
           </div>
-          <div class="ctrl">
+          <div class="ctrl" style="flex:0 1 220px;min-width:170px;">
             <select id="u-sort" onchange="renderUsersTable()">
               <option value="LAST_SEEN">Sırala: Son Görülme</option>
-              <option value="STEPS">Sırala: Bugünkü Adım</option>
-              <option value="WATER">Sırala: Bugünkü Su</option>
-              <option value="CAL_TODAY">Sırala: Bugünkü Kalori</option>
+              <option value="AI_SCANS">Sırala: Bugün AI Tarama (Çok→Az)</option>
+              <option value="TOTAL_AI_SCANS">Sırala: Toplam AI Tarama</option>
+              <option value="CAL_TODAY">Sırala: Bugün Kalori</option>
+              <option value="STEPS">Sırala: Bugün Adım</option>
+              <option value="WATER">Sırala: Bugün Su</option>
               <option value="GOAL">Sırala: Kalori Hedefi</option>
+              <option value="NAME">Sırala: İsim (A→Z)</option>
             </select>
           </div>
           <button class="btn btn-ghost btn-sm" onclick="clearUsersFilters()">Temizle</button>
@@ -193,6 +202,7 @@
                 <th>Kullanıcı / Son Görülme</th>
                 <th>E-posta &amp; Doğum</th>
                 <th>Hedef &amp; Bugün Kalori</th>
+                <th>AI Tarama (Gün / Top)</th>
                 <th>Boy / Kilo / VKİ</th>
                 <th>Su &amp; Adım (Bugün)</th>
                 <th>Durum</th>
@@ -570,6 +580,8 @@
       document.getElementById('s-total-meals').textContent = data.totalMealsCount || 0;
       document.getElementById('s-avg-cal').textContent = (data.todayAvgCalories || 0) + ' kcal';
       document.getElementById('s-tot-water').textContent = ((data.todayTotalWaterMl || 0) / 1000).toFixed(1) + ' L';
+      document.getElementById('s-ai-today').textContent = data.todayAiScansTotal || 0;
+      document.getElementById('s-ai-total').textContent = data.totalAiScansTotal || 0;
       document.getElementById('s-reports').textContent = data.openReports || 0;
       document.getElementById('s-support').textContent = data.openSupport || 0;
       document.getElementById('s-banned').textContent = data.bannedUsers || 0;
@@ -626,6 +638,7 @@
         }
         if (flt === 'ONLINE' && !u.isOnline) return false;
         if (flt === 'BANNED' && !u.is_banned) return false;
+        if (flt === 'AI_TODAY' && (u.today_ai_scans || 0) === 0) return false;
         if (flt === 'ACTIVE_TODAY' && (u.today_meals_count || 0) === 0) return false;
         if (flt === 'LOW_WATER') {
           const wPct = ((u.today_water_ml || 0) / (u.daily_water_goal_ml || 2400)) * 100;
@@ -634,10 +647,13 @@
         return true;
       });
       list.sort((a, b) => {
+        if (sort === 'AI_SCANS') return (b.today_ai_scans || 0) - (a.today_ai_scans || 0) || (b.total_ai_scans || 0) - (a.total_ai_scans || 0);
+        if (sort === 'TOTAL_AI_SCANS') return (b.total_ai_scans || 0) - (a.total_ai_scans || 0);
         if (sort === 'STEPS') return (b.today_steps || 0) - (a.today_steps || 0);
         if (sort === 'WATER') return (b.today_water_ml || 0) - (a.today_water_ml || 0);
         if (sort === 'CAL_TODAY') return (b.today_calories || 0) - (a.today_calories || 0);
         if (sort === 'GOAL') return (b.daily_calorie_goal || 0) - (a.daily_calorie_goal || 0);
+        if (sort === 'NAME') return String(a.username || '').localeCompare(String(b.username || ''), 'tr');
         return (b.last_seen_at || 0) - (a.last_seen_at || 0);
       });
       return list;
@@ -680,6 +696,10 @@
             <strong>${calToday}</strong> / ${calGoal} kcal
             <div class="progress-mini"><div style="width:${calPct}%;background:${calToday > calGoal ? 'var(--red)' : 'var(--green)'};"></div></div>
           </td>
+          <td>
+            <span class="badge ${(u.today_ai_scans || 0) > 0 ? 'b-purple' : 'b-muted'}">🤖 ${u.today_ai_scans || 0} bugün</span>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${u.total_ai_scans || 0} toplam tarama</div>
+          </td>
           <td>${phys}</td>
           <td>
             💧 ${wNow}/${wGoal} ml
@@ -694,7 +714,7 @@
             </div>
           </td>
         </tr>`;
-      }).join('') : '<tr><td colspan="7" style="color:var(--muted);">Aramaya uygun kullanıcı bulunamadı.</td></tr>';
+      }).join('') : '<tr><td colspan="8" style="color:var(--muted);">Aramaya uygun kullanıcı bulunamadı.</td></tr>';
     }
 
     function onMealPresetChange() {
@@ -833,8 +853,8 @@
 
     function exportUsersCsv() {
       const list = getFilteredUsers();
-      const rows = [['Kullanici ID', 'Ad', 'E-posta', 'Dogum Tarihi', 'Tempo', 'Kalori Hedefi', 'Bugun Kalori', 'Boy (cm)', 'Kilo (kg)', 'Bugun Su (ml)', 'Bugun Adim', 'Banli']];
-      list.forEach(u => rows.push([u.user_id, u.username, u.email, u.birth_date || '', u.difficulty_mode, u.daily_calorie_goal, u.today_calories || 0, u.height_cm, u.weight_kg, u.today_water_ml || 0, u.today_steps || 0, u.is_banned ? 'Evet' : 'Hayir']));
+      const rows = [['Kullanici ID', 'Ad', 'E-posta', 'Dogum Tarihi', 'Tempo', 'Kalori Hedefi', 'Bugun Kalori', 'Bugun AI Tarama', 'Toplam AI Tarama', 'Boy (cm)', 'Kilo (kg)', 'Bugun Su (ml)', 'Bugun Adim', 'Banli']];
+      list.forEach(u => rows.push([u.user_id, u.username, u.email, u.birth_date || '', u.difficulty_mode, u.daily_calorie_goal, u.today_calories || 0, u.today_ai_scans || 0, u.total_ai_scans || 0, u.height_cm, u.weight_kg, u.today_water_ml || 0, u.today_steps || 0, u.is_banned ? 'Evet' : 'Hayir']));
       downloadCsv('lokma_kullanicilar.csv', rows);
       showToast('Kullanıcı listesi CSV indirildi');
     }
@@ -871,6 +891,7 @@
               <div>Boy / Kilo: <strong>${u.height_cm} cm / ${u.weight_kg} kg</strong></div>
               <div>Mod: <span class="badge b-sky">${esc(u.onboarding_goal)}</span> • Tempo: <strong>${esc(u.difficulty_mode)}</strong></div>
               <div>Hedefler: <strong>${u.daily_calorie_goal} kcal • ${u.daily_step_goal} adım • ${u.daily_water_goal_ml} ml</strong></div>
+              <div>AI Kullanımı: <span class="badge b-purple">🤖 ${u.today_ai_scans || 0} bugün</span> • <strong>${u.total_ai_scans || 0} toplam tarama</strong></div>
             </div>
             <div class="info-box">
               <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:700;">SON SU / ADIM / KİLO</div>
