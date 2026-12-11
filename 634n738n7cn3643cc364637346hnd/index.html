@@ -95,7 +95,7 @@
         <button class="tab" id="tab-meals" onclick="switchTab('meals')">Öğün Kayıtları</button>
         <button class="tab" id="tab-reports" onclick="switchTab('reports')">Yanlış Kalori Bildirimleri</button>
         <button class="tab" id="tab-support" onclick="switchTab('support')">Destek Talepleri</button>
-        <button class="tab" id="tab-water" onclick="switchTab('water')">Su Bildirimi (Otomatik)</button>
+        <button class="tab" id="tab-water" onclick="switchTab('water')">Bildirim Merkezi</button>
         <button class="tab" id="tab-settings" onclick="switchTab('settings')">AI API Ayarları</button>
       </div>
 
@@ -147,7 +147,52 @@
 
       <section id="panel-water" class="hidden">
         <div class="settings-card" style="margin-bottom:16px;">
-          <h2 style="margin:0 0 8px;font-size:18px;">Otomatik Az Su İçen Kullanıcı Bildirimi</h2>
+          <h2 style="margin:0 0 8px;font-size:18px;">Çoklu Bildirim Merkezi (Hedef Kitle Seçimi)</h2>
+          <p class="sub">Hazır senaryolardan birini seçin veya kendi mesajınızı yazıp ilgili kullanıcı grubuna gönderin.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-sm" style="background:var(--sky);color:#091522;" onclick="selectCampaignPreset('ALL')">1. Tüm Kullanıcılara Gönder</button>
+            <button class="btn btn-sm btn-green" onclick="selectCampaignPreset('LOW_HEALTH_SCORE')">2. Sağlıklı Beslenme Puanı Düşüklere</button>
+            <button class="btn btn-sm btn-gold" onclick="selectCampaignPreset('LOW_WATER')">3. Az Su İçenlere</button>
+            <button class="btn btn-sm" style="background:#a78bfa;color:#111;" onclick="selectCampaignPreset('NO_MEALS_TODAY')">4. Bugün Öğün Girmeyenlere</button>
+            <button class="btn btn-sm btn-red" onclick="selectCampaignPreset('LOW_STEPS')">5. Az Adım Atanlara</button>
+          </div>
+          <div class="field">
+            <label>Hedef Kitle</label>
+            <select id="c-target" onchange="renderCampaignPreview()">
+              <option value="ALL">Tüm Kullanıcılar</option>
+              <option value="LOW_HEALTH_SCORE">Sağlıklı Beslenme Puanı Düşük Olanlar</option>
+              <option value="LOW_WATER">Az Su İçenler (Su Hedefi Altı)</option>
+              <option value="NO_MEALS_TODAY">Bugün Henüz Öğün Girmeyenler</option>
+              <option value="LOW_STEPS">Az Adım Atanlar (Adım Hedefi Altı)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Eşik Değeri (Puan / Yüzde — örn: Puan &lt; 55 veya Su/Adım % &lt; 50)</label>
+            <input id="c-thresh" type="text" value="55" oninput="renderCampaignPreview()" />
+          </div>
+          <div class="field">
+            <label>Bildirim Başlığı</label>
+            <input id="c-title" type="text" value="Sağlıklı Beslenme Önerisi" />
+          </div>
+          <div class="field">
+            <label>Bildirim Mesajı</label>
+            <input id="c-body" type="text" value="Bugün dengeni toplamak için Izgara Tavuk Kase veya Mercimek Çorbası tercih edebilirsin!" />
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-green" onclick="triggerCampaignNotify()">Seçili Kitleye Bildirim Gönder</button>
+            <span id="c-msg" style="font-size:13px;color:var(--green);"></span>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead><tr><th>Kullanıcı</th><th>Bugün Su</th><th>Bugün Adım</th><th>Öğün &amp; Sağlık Puanı</th><th>Eşleşme</th></tr></thead>
+            <tbody id="campaign-preview-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="settings-card" style="margin-bottom:16px;">
+          <h2 style="margin:0 0 8px;font-size:18px;">Otomatik Su Kuralı (Saatlik Arka Plan)</h2>
           <p class="sub">Günlük su hedefinin belirlenen yüzdesinin altında kalan kullanıcılara otomatik bildirim kuralı tanımlar ve tetikler.</p>
           <div class="field">
             <label>Otomatik Su Bildirim Kuralı</label>
@@ -341,6 +386,15 @@
       document.getElementById('w-title').value = s.auto_water_notif_title || 'Su İçmeyi Unutma!';
       document.getElementById('w-body').value = s.auto_water_notif_body || 'Bugün hedefinin altında su içtin.';
 
+      lastOverviewUsers = data.users || [];
+      const campTarget = s.notif_campaign_target || 'ALL';
+      const campThresh = s.notif_campaign_threshold || '55';
+      document.getElementById('c-target').value = campTarget;
+      document.getElementById('c-thresh').value = campThresh;
+      if (s.notif_campaign_title) document.getElementById('c-title').value = s.notif_campaign_title;
+      if (s.notif_campaign_body) document.getElementById('c-body').value = s.notif_campaign_body;
+      renderCampaignPreview();
+
       const lowUsers = (data.users || []).filter(u => {
         const g = u.daily_water_goal_ml || 2400;
         const pct = Math.round(((u.today_water_ml || 0) / g) * 100);
@@ -352,6 +406,74 @@
         const pct = Math.round((nowMl / g) * 100);
         return `<tr><td><strong>${esc(u.username)}</strong></td><td>${nowMl} ml</td><td>${g} ml</td><td><span class="badge b-red">%${pct}</span></td></tr>`;
       }).join('') : '<tr><td colspan="4" style="color:var(--muted);">Şu an eşik altında az su içen kullanıcı yok.</td></tr>';
+    }
+
+    let lastOverviewUsers = [];
+    const PRESETS = {
+      ALL: { thresh: 100, title: 'Günün Beslenme Hatırlatması', body: 'Bugün yediklerini Lokma ile kaydetmeyi ve su hedefini tamamlamayı unutma!' },
+      LOW_HEALTH_SCORE: { thresh: 55, title: 'Sağlıklı Besin Önerisi', body: 'Bugünkü skorunu yükseltmek için Izgara Tavuk Kase, Mercimek Çorbası veya Yoğurtlu Yulaf deneyebilirsin!' },
+      LOW_WATER: { thresh: 50, title: 'Su İçmeyi Unutma!', body: 'Günlük su hedefinin altındasın. Şimdi 1 bardak (+200 ml) su içerek serini güçlendir!' },
+      NO_MEALS_TODAY: { thresh: 50, title: 'Bugün Henüz Kayıt Girmedin', body: 'Öğünlerinin fotoğrafını çek veya barkod okut, günlük kalorinin hesabını kaçırma!' },
+      LOW_STEPS: { thresh: 40, title: 'Hareket Zamanı!', body: 'Bugün adım hedefin geride kaldı. Kısa bir 15 dakikalık yürüyüş kalorini dengelemeni sağlar!' }
+    };
+
+    function selectCampaignPreset(t) {
+      const p = PRESETS[t] || PRESETS.ALL;
+      document.getElementById('c-target').value = t;
+      document.getElementById('c-thresh').value = String(p.thresh);
+      document.getElementById('c-title').value = p.title;
+      document.getElementById('c-body').value = p.body;
+      renderCampaignPreview();
+    }
+
+    function renderCampaignPreview() {
+      const tgt = document.getElementById('c-target').value;
+      const th = parseInt(document.getElementById('c-thresh').value, 10) || 50;
+      const tbody = document.getElementById('campaign-preview-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = lastOverviewUsers.map(u => {
+        const wPct = Math.round(((u.today_water_ml || 0) / (u.daily_water_goal_ml || 2400)) * 100);
+        const sPct = Math.round(((u.today_steps || 0) / (u.daily_step_goal || 8000)) * 100);
+        const mCnt = u.today_meals_count || 0;
+        const hScore = typeof u.today_health_score === 'number' ? u.today_health_score : -1;
+        let match = false;
+        if (tgt === 'ALL') match = true;
+        else if (tgt === 'LOW_WATER') match = wPct < th;
+        else if (tgt === 'LOW_HEALTH_SCORE') match = mCnt > 0 && hScore >= 0 && hScore < th;
+        else if (tgt === 'NO_MEALS_TODAY') match = mCnt === 0;
+        else if (tgt === 'LOW_STEPS') match = sPct < th;
+        return `<tr>
+          <td><strong>${esc(u.username)}</strong></td>
+          <td>${u.today_water_ml || 0} / ${u.daily_water_goal_ml || 2400} ml (%${wPct})</td>
+          <td>${u.today_steps || 0} / ${u.daily_step_goal || 8000} (%${sPct})</td>
+          <td>${mCnt} öğün ${hScore >= 0 ? '• Puan: ' + hScore : ''}</td>
+          <td>${match ? '<span class="badge b-green">Hedef Eşleşti ✓</span>' : '<span class="badge" style="background:#334155;">Hariç</span>'}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function triggerCampaignNotify() {
+      const msg = document.getElementById('c-msg');
+      msg.style.color = 'var(--sky)';
+      msg.textContent = 'Gönderiliyor...';
+      try {
+        await apiFetch('/api/admin/campaign-notify', {
+          method: 'POST',
+          body: JSON.stringify({
+            target: document.getElementById('c-target').value,
+            threshold: parseInt(document.getElementById('c-thresh').value, 10) || 50,
+            title: document.getElementById('c-title').value.trim(),
+            body: document.getElementById('c-body').value.trim()
+          })
+        });
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Seçili kitleye bildirim kampanyası gönderildi!';
+        await loadOverview();
+        setTimeout(() => { msg.textContent = ''; }, 3500);
+      } catch (e) {
+        msg.style.color = 'var(--red)';
+        msg.textContent = 'Hata: ' + e.message;
+      }
     }
 
     async function triggerWaterNotify() {
