@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>İstanbul Parking — Gizlilik Politikası &amp; KVKK / Privacy Policy</title>
-  <meta name="description" content="İstanbul Parking – Araba Park Oyunu (com.istanbulstudio.istanbulparking) Android ve iOS uygulamaları için Gizlilik Politikası, KVKK Aydınlatma Metni ve Veri Silme Rehberi." />
+  <title>İstanbul Parking — Gizlilik Politikası, Play Aile Politikası &amp; KVKK</title>
+  <meta name="description" content="İstanbul Parking – Araba Park Oyunu (com.istanbulstudio.istanbulparking) Google Play Aile Politikası (Play Families Policy), COPPA, GDPR-K ve KVKK uyumlu Gizlilik Politikası." />
   <style>
     :root {
       --primary: #162338;
       --primary-dark: #0D1624;
       --accent: #D9822B;
+      --emerald: #0F766E;
+      --emerald-soft: #E6F7F5;
       --bg: #F6F3EC;
       --card: #FFFFFF;
       --text: #1B2430;
@@ -38,6 +40,12 @@
       border-bottom: 4px solid var(--accent);
       box-shadow: 0 10px 28px rgba(13, 22, 36, 0.2);
     }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .badge {
       display: inline-block;
       background: rgba(217, 130, 43, 0.22);
@@ -48,7 +56,11 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.35px;
-      margin-bottom: 10px;
+    }
+    .badge-family {
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.6);
+      color: #99F6E4;
     }
     header h1 {
       font-size: 26px;
@@ -87,11 +99,18 @@
       margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(27, 36, 48, 0.05);
     }
+    section.card-families {
+      border: 2px solid var(--emerald);
+      background: #FFFFFF;
+    }
     h2 {
       font-size: 18px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 10px;
+    }
+    h2.emerald {
+      color: var(--emerald);
     }
     h3 {
       font-size: 15px;
@@ -126,6 +145,15 @@
       color: var(--text);
       font-size: 14px;
     }
+    .notice-family {
+      background: var(--emerald-soft);
+      border-left: 4px solid var(--emerald);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      color: var(--text);
+      font-size: 14px;
+    }
     footer {
       text-align: center;
       margin-top: 24px;
@@ -138,16 +166,33 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">POZITRON LAB • İSTANBUL PARKING</div>
-      <h1>İstanbul Parking — Gizlilik Politikası &amp; KVKK</h1>
-      <p>Son güncelleme: 17 Aralık 2026 • Paket: com.istanbulstudio.istanbulparking • Google Play &amp; App Store Uyumlu</p>
+      <div class="badge-row">
+        <span class="badge">POZITRON LAB • İSTANBUL PARKING</span>
+        <span class="badge badge-family">PLAY AİLE POLİTİKASI UYUMLU • FAMILIES POLICY COMPLIANT</span>
+      </div>
+      <h1>İstanbul Parking — Gizlilik Politikası &amp; Play Aile Politikası</h1>
+      <p>Son güncelleme: 17 Aralık 2026 • Paket: com.istanbulstudio.istanbulparking • Google Play Aile Politikası, COPPA, GDPR-K &amp; KVKK Uyumlu</p>
     </header>
 
     <nav class="lang-nav">
+      <a href="#families">Play Aile Politikası Taahhüdü</a>
       <a href="#tr">Türkçe (KVKK &amp; Gizlilik)</a>
-      <a href="#delete">Veri Silme Rehberi</a>
-      <a href="#en">English (Privacy Policy)</a>
+      <a href="#delete">Ebeveyn Kontrolü &amp; Veri Silme</a>
+      <a href="#en">English (Privacy &amp; Families Policy)</a>
     </nav>
+
+    <section class="card card-families" id="families">
+      <h2 class="emerald">Google Play Aile Politikası'na Uyma Taahhüdü (Play Families Policy)</h2>
+      <div class="notice-family">
+        <strong>Resmi Taahhüt:</strong> <strong>İstanbul Parking – Araba Park Oyunu</strong> (<code>com.istanbulstudio.istanbulparking</code>) ve geliştiricisi <strong>Pozitron Lab / Istanbul Studio</strong>, çocuklar ve aileler dahil tüm yaş gruplarının güvenliğini korumak amacıyla <strong>Google Play Aile Politikası'na (Google Play Families Policy)</strong>, <strong>COPPA</strong> (Çocukların Çevrimiçi Gizliliğini Koruma Yasası), <strong>GDPR-K</strong> ve <strong>6698 sayılı KVKK</strong> hükümlerine tam olarak uymayı taahhüt eder.
+      </div>
+      <ul>
+        <li><strong>Çocuklardan Kişisel veya Hassas Veri Toplanmaz:</strong> Uygulama, 13 yaş altı çocuklar veya yaşı bilinmeyen kullanıcılar dahil hiçbir kullanıcıdan ad, e-posta, telefon numarası, fiziksel adres, kesin veya yaklaşık konum (GPS), kamera/fotoğraf, mikrofon/ses kaydı, kişi listesi veya biyometrik veri toplamaz, saklamaz ve paylaşmaz.</li>
+        <li><strong>Android Reklam Kimliği (<code>AAID / AD_ID</code>) ve Kalıcı Tanımlayıcı Kullanılmaz:</strong> Uygulama paketinde <code>com.google.android.gms.permission.AD_ID</code> izni yer almaz. Çocuklardan veya herhangi bir kullanıcıdan Android Reklam Kimliği (AAID), Apple IDFA, Cihaz Kimliği (IMEI/Android ID) veya IP tabanlı izleme verisi toplanmaz ve üçüncü taraflara aktarılmaz.</li>
+        <li><strong>Aile Sertifikalı SDK ve Yaş Uygunluğu Kuralları:</strong> Mevcut sürümde çocuklara yönelik kullanımı kısıtlanmış hiçbir üçüncü taraf API veya izleme SDK'sı bulunmaz; davranışsal/kişiselleştirilmiş reklamcılık veya yeniden pazarlama (remarketing) yapılmaz. İleride reklam gösterimi eklenmesi halinde <strong>yalnızca Google Play Aile Sertifikalı Reklam SDK'ları (Google Play Families Self-Certified Ads SDKs)</strong> kullanılacak, reklam içerik derecelendirmesi en fazla <strong>G (Genel İzleyici / Aile Dostu)</strong> ile sınırlandırılacak ve çocuk kullanıcılar için <code>tagForChildDirectedTreatment = true</code> / <code>tagForUnderAgeOfConsent = true</code> zorunlu kılınacaktır.</li>
+        <li><strong>Tarafsız Yaş Ekranı (Neutral Age Screen) ve Ebeveyn Kapısı (Parental Gate):</strong> Uygulama içi yaş seçimi ekranı tarafsız biçimde tasarlanmıştır; kullanıcıyı yetişkin seçeneğine yönlendirmez. Çocuk Güvenli Mod etkindir; çocukları uygulama dışına çıkaran korumasız harici web bağlantıları, kullanıcılar arası sohbet (chat) veya ebeveyn doğrulaması (Parental Gate) bulunmayan mağaza işlemleri yer almaz.</li>
+      </ul>
+    </section>
 
     <section class="card" id="tr">
       <h2>1. Veri Sorumlusu ve Kapsam</h2>
@@ -155,87 +200,69 @@
         <strong>İstanbul Parking – Araba Park Oyunu</strong> (İngilizce mağaza adıyla <strong>Istanbul Parking – Real Car Parking</strong>, paket kimliği: <code>com.istanbulstudio.istanbulparking</code>) mobil oyunu, <strong>Pozitron Lab / Istanbul Studio</strong> ("Geliştirici") tarafından geliştirilmekte ve sunulmaktadır.
       </p>
       <p>
-        Bu Gizlilik Politikası ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Aydınlatma Metni; oyunu Android ve iOS cihazlarda kullanırken hangi verilerin işlendiğini, cihaz izinlerinin nasıl kullanıldığını ve kullanıcı haklarınızı şeffaf biçimde açıklar.
+        Bu Gizlilik Politikası ve KVKK Aydınlatma Metni; oyunu Android ve iOS cihazlarda kullanırken cihaz içi verilerin nasıl işlendiğini, izinleri ve ebeveyn/kullanıcı haklarını açıklar.
       </p>
 
       <div class="notice">
-        <strong>Özet Beyan (Kişisel Veri Toplanmaz):</strong> İstanbul Parking çevrimdışı çalışacak şekilde tasarlanmıştır. Uygulama hesap açma zorunluluğu içermez; adınız, e-posta adresiniz, telefon numaranız, rehberiniz, kamera/mikrofon kaydınız veya GPS konumunuz gibi hiçbir kişisel veriyi toplamaz, uzak sunuculara göndermez ve üçüncü taraflara satmaz.
+        <strong>Özet Beyan (Çevrimdışı &amp; Sıfır Veri Paylaşımı):</strong> İstanbul Parking çevrimdışı çalışır. Üyelik veya giriş gerektirmez; hiçbir kişisel veya hassas kullanıcı verisini uzak sunuculara göndermez, üçüncü taraflarla paylaşmaz ve satmaz.
       </div>
 
-      <h2>2. İşlenen Veriler ve Cihaz İçi Yerel Depolama</h2>
+      <h2>2. Cihaz İçi Yerel Depolama (Kişisel Veri İçermez)</h2>
       <ul>
-        <li><strong>Kişisel Kimlik Bilgisi Toplanmaması:</strong> Oyunu oynamak için üyelik veya giriş gerekmez. Tarafımızca işletilen herhangi bir uzak sunucuya kişisel veri aktarımı yapılmaz.</li>
-        <li><strong>Cihaz İçi Oyun Kayıtları (Yerel Depolama):</strong> Tamamlanan seviyeler, kazanılan yıldızlar, en iyi süreler, oyun içi sanal jeton/elmas bakiyesi, açılan araçlar, araç boya/jant/plaka özelleştirmeleri, ses/grafik/kontrol ayarları ve gizlilik/yaş modu tercihiniz yalnızca kendi cihazınızın uygulama içi güvenli depolama alanında (<code>istanbul_parking_save.dat</code>) saklanır.</li>
-        <li><strong>Yerel Performans Günlüğü ve Oyun İçi Ekran Görüntüsü:</strong> Seviye deneme/tamamlama gibi kişisel kimlik içermeyen teknik durumlar ile yalnızca kullanıcı oyun içi Fotoğraf Modu'nda kaydetmeyi seçtiğinde oluşturulan oyun ekran görüntüleri sadece cihaz hafızasında yerel olarak tutulur; dışarı aktarılmaz.</li>
+        <li><strong>Oyun İlerlemesi (Yalnızca Cihazda):</strong> Tamamlanan seviyeler, yıldızlar, en iyi süreler, oyun içi sanal jeton/elmas bakiyesi, açılan araçlar, araç renk/plaka özelleştirmeleri, ses/grafik/kontrol ayarları ve çocuk güvenli mod tercihi yalnızca cihazınızın kendi yerel uygulama alanında (<code>istanbul_parking_save.dat</code>) saklanır.</li>
+        <li><strong>İsteğe Bağlı Oyun İçi Ekran Görüntüsü:</strong> Yalnızca oyuncu oyun içi Fotoğraf Modu'nda sahne görüntüsü kaydetmeyi seçerse, oyun ekranı görüntüsü sadece cihazın kendi uygulama klasörüne kaydedilir; kamera kullanılmaz ve dışarı aktarılmaz.</li>
       </ul>
 
       <h2>3. Cihaz İzinleri ve Sensör Kullanımı</h2>
       <ul>
-        <li><strong>İvmeölçer / Hareket Sensörü:</strong> Yalnızca Ayarlar'dan <em>Eğim (Tilt)</em> direksiyon kontrolünü seçtiğinizde telefonun eğim açısını anlık direksiyon hareketine dönüştürmek için cihaz belleğinde anlık okunur; kaydedilmez veya paylaşılmaz.</li>
-        <li><strong>Titreşim İzni (<code>android.permission.VIBRATE</code>):</strong> Yalnızca çarpışma ve park geri bildirimlerinde isteğe bağlı dokunsal titreşim (haptic feedback) sağlamak amacıyla kullanılır (Ayarlar'dan kapatılabilir).</li>
-        <li><strong>Ağ İzni (<code>android.permission.INTERNET</code>):</strong> Oyun motoru (Unity) çalışma zamanı tarafından standart teknik izin olarak tanımlanır; mevcut sürüm tamamen çevrimdışı oynanır ve arka planda kişisel veri gönderimi yapmaz.</li>
+        <li><strong>İvmeölçer / Hareket Sensörü:</strong> Yalnızca Ayarlar'dan <em>Eğim (Tilt)</em> direksiyon modu seçildiğinde telefonun eğim açısını anlık direksiyon hareketine dönüştürmek için cihaz belleğinde anlık okunur; kaydedilmez veya paylaşılmaz.</li>
+        <li><strong>Titreşim İzni (<code>android.permission.VIBRATE</code>):</strong> Yalnızca çarpışma ve park geri bildirimlerinde isteğe bağlı dokunsal titreşim sağlamak amacıyla kullanılır (Ayarlar'dan kapatılabilir).</li>
+        <li><strong>Ağ İzni (<code>android.permission.INTERNET</code>):</strong> Oyun motoru (Unity) çalışma zamanı tarafından standart teknik izin olarak tanımlanır; uygulama çevrimdışı çalışır ve arka planda hiçbir kişisel veri veya tanımlayıcı göndermez.</li>
       </ul>
-
-      <h2>4. Çocukların Gizliliği ve Çocuk Güvenli Mod</h2>
-      <p>
-        İstanbul Parking genel izleyici kitlesine uygun bir araba park simülasyonudur ve 13 yaş altı çocuklar dahil hiçbir kullanıcıdan bilerek kişisel bilgi toplamaz (COPPA, GDPR-K ve Google Play Aile Politikaları uyumlu). İlk açılışta ve <strong>Ayarlar → Gizlilik &amp; Rıza Ayarları</strong> menüsünde yer alan <strong>13 Yaş Altı / Çocuk Güvenli Mod</strong> seçeneği etkinleştirildiğinde kişiselleştirilmiş içerik/reklam tercihleri devre dışı bırakılır.
-      </p>
-
-      <h2>5. Üçüncü Taraf Hizmetler ve Gelecek Güncellemeler</h2>
-      <p>
-        Uygulamanın mevcut sürümünde üçüncü taraf reklam ağı, takip SDK'sı veya harici analitik sunucusu üzerinden kişisel veri paylaşımı yapılmamaktadır. İlerideki sürümlerde Google Play Games Hizmetleri (skor tablosu/bulut kayıt), Google Play Faturalandırma veya Google AdMob gibi isteğe bağlı platform servislerinin eklenmesi halinde, veri işleme yalnızca kullanıcının açık rızası (GDPR/UMP) ve 13 yaş altı kişiselleştirilmemiş mod kuralları çerçevesinde yürütülecek ve bu sayfa güncellenecektir.
-      </p>
     </section>
 
     <section class="card" id="delete">
-      <h2>6. Veri Saklama, Sıfırlama ve Silme Haklarınız</h2>
+      <h2>4. Ebeveyn Hakları, Veri Sıfırlama ve İletişim</h2>
       <p>
-        Uygulama uzak bir sunucuda kullanıcı hesabı tutmadığı için tüm oyun kayıtlarınız doğrudan kendi kontrolünüzdedir ve dilediğiniz an kalıcı olarak silinebilir:
+        Ebeveynler, yasal vasiler ve tüm kullanıcılar uygulama verileri üzerinde tam kontrole sahiptir. Uzak sunucuda hiçbir hesap veya çocuk verisi tutulmadığından tüm yerel kayıtlar anında sıfırlanabilir:
       </p>
       <ul>
-        <li><strong>Oyun İçinden Tek Dokunuşla Silme:</strong> Ana Menü → <strong>Ayarlar → İlerlemeyi Sıfırla</strong> adımını kullanarak cihazınızdaki tüm oyun kayıtlarını anında silebilirsiniz.</li>
-        <li><strong>Cihaz Ayarlarından veya Kaldırarak Silme:</strong> Android/iOS <strong>Ayarlar → Uygulamalar → İstanbul Parking → Depolamayı Temizle</strong> seçeneğiyle veya uygulamayı cihazınızdan kaldırarak tüm yerel verileri kalıcı olarak silebilirsiniz.</li>
-        <li><strong>İletişim ve KVKK Başvuruları:</strong> KVKK'nın 11. maddesi kapsamındaki her türlü soru ve talebiniz için <a href="mailto:pozitronkurumsal@gmail.com">pozitronkurumsal@gmail.com</a> adresinden bize ulaşabilirsiniz.</li>
+        <li><strong>Oyun İçinden Anında Silme:</strong> Ana Menü → <strong>Ayarlar → İlerlemeyi Sıfırla</strong> adımını izleyerek cihazdaki tüm oyun kayıtlarını tek dokunuşla kalıcı olarak silebilirsiniz.</li>
+        <li><strong>Çocuk Güvenli Mod Kontrolü:</strong> Ana Menü → <strong>Ayarlar → Gizlilik &amp; Rıza Ayarları</strong> üzerinden her zaman <strong>13 Yaş Altı / Çocuk Güvenli Mod</strong> durumunu görüntüleyebilir veya etkinleştirebilirsiniz.</li>
+        <li><strong>Cihaz Ayarlarından veya Kaldırarak Silme:</strong> Cihazınızın <strong>Ayarlar → Uygulamalar → İstanbul Parking → Depolamayı Temizle</strong> menüsünden veya uygulamayı kaldırarak tüm yerel verileri silebilirsiniz.</li>
+        <li><strong>Ebeveyn ve KVKK İletişim Hattı:</strong> Çocukların gizliliği, Google Play Aile Politikası uyumu veya KVKK kapsamındaki her türlü soru ve talebiniz için <a href="mailto:pozitronkurumsal@gmail.com">pozitronkurumsal@gmail.com</a> adresinden doğrudan veri sorumlusuna ulaşabilirsiniz.</li>
       </ul>
     </section>
 
     <section class="card" id="en">
-      <h2>Privacy Policy (English)</h2>
+      <h2>Privacy Policy &amp; Google Play Families Policy Commitment (English)</h2>
       <p>
-        <strong>Istanbul Parking – Real Car Parking</strong> (Turkish title: <strong>İstanbul Parking – Araba Park Oyunu</strong>, package ID: <code>com.istanbulstudio.istanbulparking</code>) is developed and published by <strong>Pozitron Lab / Istanbul Studio</strong> ("Developer", "we", "us"). This Privacy Policy explains how information and device permissions are handled when you play our mobile game on Android and iOS.
+        <strong>Istanbul Parking – Real Car Parking</strong> (Turkish title: <strong>İstanbul Parking – Araba Park Oyunu</strong>, package ID: <code>com.istanbulstudio.istanbulparking</code>) is developed and published by <strong>Pozitron Lab / Istanbul Studio</strong> ("Developer", "we", "us").
       </p>
 
-      <div class="notice">
-        <strong>No Personal Data Collection:</strong> Istanbul Parking operates offline by default. We do not require user registration and we do <strong>not</strong> collect, transmit, store on external servers, or sell any personally identifiable information (such as your name, email address, phone number, contacts, camera/microphone recordings, or GPS location).
+      <div class="notice-family">
+        <strong>Commitment to Follow the Google Play Families Policy:</strong> We are committed to complying fully with the <strong>Google Play Families Policy</strong>, the Children's Online Privacy Protection Act (<strong>COPPA</strong>), <strong>GDPR-K</strong>, and Turkish <strong>KVKK</strong> for all users, including children under the age of 13 and families.
       </div>
 
-      <h3>1. Local On-Device Data Only</h3>
+      <h3>1. Children's Privacy &amp; Zero Identifier Collection</h3>
       <ul>
-        <li><strong>Game Progress &amp; Preferences:</strong> Level progress, stars, best times, virtual coins/gems, unlocked vehicles, vehicle customization (paint, rims, custom plate text), audio/graphics/control settings, and privacy/age consent flags are stored locally on your device only (<code>istanbul_parking_save.dat</code>).</li>
-        <li><strong>Optional Local Screenshots:</strong> If you use the in-game Photo Mode to capture a gameplay screenshot, it is saved only locally in your app directory and is never uploaded to any server.</li>
+        <li><strong>No Personal or Sensitive Data Collected:</strong> We do <strong>not</strong> require accounts and do <strong>not</strong> collect, store, transmit, or share any personal or sensitive information (such as name, email, phone number, address, precise or coarse location, contacts, photos/camera, microphone/audio, or health/biometric data) from children or any other user.</li>
+        <li><strong>No Android Advertising ID (<code>AAID / AD_ID</code>):</strong> The app does <strong>not</strong> declare the <code>com.google.android.gms.permission.AD_ID</code> permission and never accesses, collects, or transmits the Android Advertising ID (AAID), IDFA, Device ID, or persistent identifiers.</li>
+        <li><strong>APIs, SDKs &amp; Families Self-Certified Ads Pledge:</strong> The current release embeds no prohibited APIs, no third-party tracking SDKs, and no behavioral/personalized advertising or remarketing. If advertisements are ever introduced in a future update, we will use <strong>exclusively Google Play Families Self-Certified Ads SDKs</strong>, strictly enforce <code>tagForChildDirectedTreatment = true</code> and <code>tagForUnderAgeOfConsent = true</code>, disable AAID transmission for children, and restrict all ad content to <strong>G (General Audiences)</strong>.</li>
+        <li><strong>Neutral Age Screen &amp; Parental Gate:</strong> Our in-app age screen is presented in a neutral manner without nudging users toward selecting an adult age. The game contains no user-to-user chat, no open webviews, no unprotected external links, and protects store sections in Child-Safe Mode behind an adult Parental Gate.</li>
       </ul>
 
-      <h3>2. Permissions &amp; Device Sensors</h3>
+      <h3>2. Local On-Device Storage &amp; Permissions</h3>
       <ul>
-        <li><strong>Accelerometer (Tilt Steering):</strong> Read transiently on-device only when you select Tilt control mode to calculate steering angle in real time. Sensor readings are never recorded or transmitted.</li>
-        <li><strong>Vibration (<code>android.permission.VIBRATE</code>):</strong> Used exclusively for optional in-game haptic feedback during collisions or parking (can be toggled off in Settings).</li>
-        <li><strong>Internet (<code>android.permission.INTERNET</code>):</strong> Declared automatically by the Unity engine runtime; the current release runs offline and sends no personal or behavioral data to external servers.</li>
+        <li><strong>Local Game Progress Only:</strong> Stars, level times, virtual coins/gems, unlocked vehicles, vehicle paint/plate customization, and control/privacy settings are stored solely locally on your device (<code>istanbul_parking_save.dat</code>).</li>
+        <li><strong>Sensors &amp; Technical Permissions:</strong> Device tilt (accelerometer) is read transiently in memory only when Tilt Steering is enabled and is never saved or transmitted. <code>android.permission.VIBRATE</code> provides optional collision haptics. <code>android.permission.INTERNET</code> is included by the standard Unity engine runtime while gameplay runs completely offline without transmitting user data.</li>
       </ul>
 
-      <h3>3. Children's Privacy (COPPA &amp; GDPR-K)</h3>
-      <p>
-        We do not knowingly collect personal information from anyone, including children under the age of 13. An in-app <strong>Child-Safe Mode (Under 13)</strong> is available on first launch and anytime under <strong>Settings → Privacy &amp; Consent</strong> to ensure non-personalized settings.
-      </p>
-
-      <h3>4. Third-Party Services</h3>
-      <p>
-        The current release does not transmit user data to third-party advertising networks or external analytics servers. Should optional platform services (such as Google Play Games Services, Google Play Billing, or Google AdMob with UMP consent and child-safe non-personalized mode) be introduced in a future update, this Privacy Policy will be updated prior to release and in-app consent controls will govern their use.
-      </p>
-
-      <h3>5. Data Deletion &amp; Contact</h3>
+      <h3>3. Parental Controls, Data Deletion &amp; Contact</h3>
       <ul>
-        <li>Because no cloud account or remote user database exists, you can permanently erase all local app data anytime inside the game via <strong>Settings → Reset Progress</strong>, by clearing app storage in your device settings, or by uninstalling the app.</li>
-        <li>For any privacy questions or requests, please contact us at <a href="mailto:pozitronkurumsal@gmail.com">pozitronkurumsal@gmail.com</a>.</li>
+        <li>Parents, guardians, and players can permanently delete all local game data at any time inside the app via <strong>Settings → Reset Progress</strong>, by clearing app storage in Android/iOS system settings, or by uninstalling the app.</li>
+        <li>Child-Safe Mode can be reviewed or enabled anytime under <strong>Settings → Privacy &amp; Consent</strong>.</li>
+        <li>For any parental inquiry, COPPA/GDPR-K request, or Google Play Families Policy question, please contact us directly at <a href="mailto:pozitronkurumsal@gmail.com">pozitronkurumsal@gmail.com</a>.</li>
       </ul>
     </section>
 
